@@ -38,7 +38,7 @@
     <p class="subtitle">Vote per il migliore in pista nel GP appena concluso!</p>
 
     <div class="card">
-        <div class="card-title">🏆 GP del Portogallo (Round 21)</div>
+        <div class="card-title">🏆 GP di Valencia (Round 22)</div>
         <div id="vote-content">
             <p class="loading">Caricamento...</p>
         </div>
@@ -54,7 +54,7 @@ const SUPABASE_KEY = 'sb_publishable_M1dPlowaVyeMJ1PXYl0uNw_Ha4GR_wZ';
 const s = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // IMPOSTAZIONI ROUND E CANDIDATI (Modifica questi dati ogni nuovo GP!)
-const CURRENT_ROUND = '21';
+const CURRENT_ROUND = '22';
 const CATEGORIES = [
     { id: 'motogp', name: 'MotoGP', color: 'var(--gp)' },
     { id: 'moto2', name: 'Moto2', color: 'var(--m2)' },
@@ -73,16 +73,16 @@ const CANDIDATES = {
         //{ id: 'Ai Ogura', name: 'Ai Ogura', team: 'SuperFile Trackhouse MotoGP Team' },
     ],
     moto2: [
-        //{ id: 'Izan Guevara', name: 'Izan Guevara', team: 'BLU CRU Pramac Yamaha Moto2' },
+        { id: 'Izan Guevara', name: 'Izan Guevara', team: 'BLU CRU Pramac Yamaha Moto2' },
         //{id: 'GARA ANNULLATA', name: ' GARA ANNULLATA', team: '-' },
-        //{ id: 'Manuel González', name: 'Manuel González', team: 'LIQUI MOLY Dynavolt Intact GP' },
-        //{ id: 'Alex Escrig', name: 'Alex Escrig', team: 'KLINT Racing Team' },
+        { id: 'Manuel González', name: 'Manuel González', team: 'LIQUI MOLY Dynavolt Intact GP' },
+        { id: 'Alex Escrig', name: 'Alex Escrig', team: 'KLINT Racing Team' },
         //{ id: 'Filip Salač', name: 'Filip Salač', team: 'OnlyFans American Racing Team' },
-        { id: 'Daniel Muñoz', name: 'Daniel Muñoz', team: 'Italtrans Racing Team' },
-        { id: 'Alonso López', name: 'Alonso López', team: 'Italjet Gresini Moto2' },
+        //{ id: 'Daniel Muñoz', name: 'Daniel Muñoz', team: 'Italtrans Racing Team' },
+        //{ id: 'Alonso López', name: 'Alonso López', team: 'Italjet Gresini Moto2' },
         { id: 'Senna Agius', name: 'Senna Agius', team: 'LIQUI MOLY Dynavolt Intact GP' },
         //{ id: 'Iván Ortolá', name: 'Iván Ortolá', team: 'QJMOTOR - Biolec - MSI' },
-        { id: 'David Alonso', name: 'David Alonso', team: 'CFMOTO Aspar Team Moto2' },
+        //{ id: 'David Alonso', name: 'David Alonso', team: 'CFMOTO Aspar Team Moto2' },
         //{ id: 'Daniel Holgado', name: 'Daniel Holgado', team: 'CFMOTO Aspar Team Moto2' },
         //{ id: 'Ángel Piqueras', name: 'Ángel Piqueras', team: 'QJMOTOR - Biolec - MSI' }
         //{ id: 'Tony Arbolino', name: 'Tony Arbolino', team: 'REDS Fantic Racing' },
@@ -90,13 +90,13 @@ const CANDIDATES = {
     moto3: [
         //{id: 'GARA ANNULLATA', name: ' GARA ANNULLATA', team: '-' },
         { id: 'Máximo Quiles', name: 'Máximo Quiles', team: 'CFMOTO Gaviota Aspar Team Moto3' },
-        { id: 'Rico Salmela', name: 'Rico Salmela', team: 'Red Bull KTM Tech3' },
+        //{ id: 'Rico Salmela', name: 'Rico Salmela', team: 'Red Bull KTM Tech3' },
         { id: 'David Almansa', name: 'David Almansa', team: 'LIQUI MOLY Dynavolt Intact GP Moto3' },
-        { id: 'Adrián Fernández', name: 'Adrián Fernández', team: 'Leopard Racing' },
+        //{ id: 'Adrián Fernández', name: 'Adrián Fernández', team: 'Leopard Racing' },
         { id: 'Brian Uriarte', name: 'Brian Uriarte', team: 'Red Bull KTM Ajo Moto3' },
         //{ id: 'Matteo Bertelle', name: 'Matteo Bertelle', team: 'LEVEL UP - MTA' }
         //{ id: 'Veda Pratama', name: 'Veda Pratama', team: 'Honda Team Asia' },
-        //{ id: 'Alvaro Carpe', name: 'Alvaro Carpe', team: 'Red Bull KTM Ajo Moto3' },
+        { id: 'Alvaro Carpe', name: 'Alvaro Carpe', team: 'Red Bull KTM Ajo Moto3' },
         //{ id: 'Hakim Danish', name: 'Hakim Danish', team: 'FRINSA – MT Helmets – MSI' },
         //{ id: 'Eddie O’Shea', name: 'Eddie O’Shea', team: 'GRYD – MLav Racing' }
     ]
