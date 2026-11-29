@@ -1723,9 +1723,9 @@
 <div class="ticker-wrap">
   <div class="ticker-label">🔥 Mercato GP 2027</div>
   <div class="ticker-content">
-    <span><strong>Ducati Lenovo:</strong> Marc Márquez rinnova per due anni, Bagnaia passa in Aprilia e Acosta arriva a sostituirlo.</span>
+    <span><strong>Ducati Lenovo:</strong> Marc Márquez annuncia il ritiro, chi lo sostituirà? Bagnaia passa in Aprilia e Acosta arriva a sostituirlo.</span>
     <span><strong>Gresini Racing:</strong> Ufficiale l'arrivo di Joan Mir e del rookie Daniel Holgado dalla Moto2 con il team Aspar.</span>
-    <span><strong>VR46 Racing Team:</strong> Fermín Aldeguer cambia squadra ma resta in Ducati, mentre Nicolò Bulega è ufficiale come secondo pilota proveniente dal WSBK.</span>
+    <span><strong>VR46 Racing Team:</strong> Fermín Aldeguer cambia squadra ma resta in Ducati, mentre Nicolò Bulega è ufficiale come secondo pilota proveniente dal WSBK. Chi salirà come sostituto di Márquez in Ducati Ufficiale?</span>
     <span><strong>Aprilia Racing:</strong> Bagnaia firma un contratto quadriennale e Bezzecchi rinnova per due stagioni: nasce una coppia tutta italiana.</span>
     <span><strong>Aprilia Trackhouse:</strong> Enea Bastianini è la scelta per sostituire Ai Ogura, affiancando lo spagnolo Raúl Fernández.</span>
     <span><strong>Monster Energy Yamaha MotoGP:</strong> Jorge Martín e Ai Ogura sono i nuovi piloti ufficiali, entrambi ex piloti Aprilia.</span>
@@ -1890,8 +1890,8 @@ const GP_SCHEDULE = [
   //{ day: 'Sabato 28 Nov', time: '15:00', cat: 'motogp', session: 'Sprint Race' },
 
   // Domenica 29 Novembre
-  { day: 'Domenica 29 Nov', time: '09:40-09:50', cat: 'motogp', session: 'Warm Up' },
-  { day: 'Domenica 29 Nov', time: '11:00', cat: 'moto3', session: 'Gara' },
+  //{ day: 'Domenica 29 Nov', time: '09:40-09:50', cat: 'motogp', session: 'Warm Up' },
+  //{ day: 'Domenica 29 Nov', time: '11:00', cat: 'moto3', session: 'Gara' },
   { day: 'Domenica 29 Nov', time: '12:15', cat: 'moto2', session: 'Gara' },
   { day: 'Domenica 29 Nov', time: '14:00', cat: 'motogp', session: 'Gara' },
 ];
@@ -1955,34 +1955,34 @@ renderSchedule();
 <!-- ULTIMO GP RISULTATI -->
 <div class="last-race-wrap" style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
   <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;">
-    🏁 Risultati GP Portimão
+    🏁 Risultati GP Valencia
   </h3>
   <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
     <!-- MotoGP -->
     <div style="background: var(--mid); padding: 1rem; border-radius: 6px; border-left: 3px solid var(--gp);">
       <div style="font-family: 'Barlow Condensed'; color: var(--gp); font-weight: 700; text-transform: uppercase; font-size: .8rem; margin-bottom: .5rem;">MotoGP</div>
       <div style="font-size: .9rem; line-height: 1.5;">
-        🥇🇮🇹 Marco Bezzecchi<br>
-        🥈🇪🇸 Jorge Martín<br>
-        🥉🇪🇸 Raúl Fernández
+        🥇 <br>
+        🥈 <br>
+        🥉 
       </div>
     </div>
     <!-- Moto2 -->
     <div style="background: var(--mid); padding: 1rem; border-radius: 6px; border-left: 3px solid var(--m2);">
       <div style="font-family: 'Barlow Condensed'; color: var(--m2); font-weight: 700; text-transform: uppercase; font-size: .8rem; margin-bottom: .5rem;">Moto2</div>
       <div style="font-size: .9rem; line-height: 1.5;">
-        🥇🇪🇸 Daniel Muñoz<br>
-        🥈🇪🇸 Alonso López<br>
-        🥉🇦🇺 Senna Agius
+        🥇 <br>
+        🥈 <br>
+        🥉 
       </div>
     </div>
     <!-- Moto3 -->
     <div style="background: var(--mid); padding: 1rem; border-radius: 6px; border-left: 3px solid var(--m3);">
       <div style="font-family: 'Barlow Condensed'; color: var(--m3); font-weight: 700; text-transform: uppercase; font-size: .8rem; margin-bottom: .5rem;">Moto3</div>
       <div style="font-size: .9rem; line-height: 1.5;">
-        🥇 🇪🇸 Máximo Quiles<br>
-        🥈 🇫🇮 Rico Salmela<br>
-        🥉 🇪🇸 Adrián Fernández
+        🥇 🇪🇸 D. Almansa<br>
+        🥈 🇪🇸 Á. Carpe<br>
+        🥉 🇪🇸 M. Quiles
       </div>
     </div>
   </div>
@@ -2038,9 +2038,9 @@ renderSchedule();
 <div class="top3-cat" style="background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.3);">Moto3</div>
 <div class="top3-flag">🇪🇸</div>
 <div class="top3-name">Máximo Quiles · Moto3 2026 Winner 🏆</div>
-<div class="top3-pts" style="color:#00b4d8;">417</div>
+<div class="top3-pts" style="color:#00b4d8;">433</div>
 <div class="top3-pts-label">punti · 22 round</div>
-<div class="top3-gap">+151 su D. Almansa</div>
+<div class="top3-gap">+142 su D. Almansa</div>
 </a>
 </div>
 <!-- PILOTI DEL WEEKEND (MotoGP, Moto2, Moto3) -->
@@ -2204,11 +2204,11 @@ renderSchedule();
 <div class="sc-header m3">Moto3</div>
 <table>
 <tr><th class="pos">#</th><th>Pilota</th><th>Pts</th></tr>
-<tr><td class="pos">1</td><td>M. Quiles 🏆</td><td class="pts">417</td></tr>
-<tr><td class="pos">2</td><td>D. Almansa</td><td class="pts">266</td></tr>
-<tr><td class="pos">3</td><td>A. Carpe</td><td class="pts">224</td></tr>
-<tr><td class="pos">4</td><td>B. Uriarte</td><td class="pts">217</td></tr>
-<tr><td class="pos">5</td><td>A. Fernández</td><td class="pts">193</td></tr>
+<tr><td class="pos">1</td><td>M. Quiles 🏆</td><td class="pts">433</td></tr>
+<tr><td class="pos">2</td><td>D. Almansa</td><td class="pts">291</td></tr>
+<tr><td class="pos">3</td><td>A. Carpe</td><td class="pts">244</td></tr>
+<tr><td class="pos">4</td><td>B. Uriarte</td><td class="pts">230</td></tr>
+<tr><td class="pos">5</td><td>A. Fernández</td><td class="pts">202</td></tr>
 </table>
 </div>
 </div>
