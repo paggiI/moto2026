@@ -22,6 +22,7 @@
   --jgp:#c0db26;
   --rrc:#325de9;
   --gen:#16C416;
+  --testV:d43f3fd3
 }
 
 *,
@@ -834,6 +835,10 @@ footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1
   background:var(--gen);
   color:#111;
 }
+.cat-tab.active[data-cat="testValencia"]{
+  background:var(--testV);
+  color:#fff;
+}
 
 /* ═══════════════════════════════════════════════
    NEWS GRID
@@ -979,6 +984,9 @@ footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1
 .bg-motomondiale{
   background:linear-gradient(135deg,#001a08 0%,#003d15 30%,#005a20 60%,#002a0f 100%);
 }
+.bg-testValencia{
+  background:linear-gradient(135deg,#1a0a0a 0%,#3d1515 30%,#5a2020 60%,#2a1010 100%);
+}
 
 .news-card-full:hover .ncf-img-gen{
   transform:scale(1.03);
@@ -1055,6 +1063,10 @@ footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1
 .tag-gen{
   background:rgba(9,151,40,.15);
   color:var(--gen);
+}
+.tag-testV{
+  background:rgba(91,0,0,.15);
+  color:var(--testV);
 }
 
 .ncf-title{
@@ -1927,6 +1939,7 @@ svg,
   <button class="cat-tab" data-cat="juniorgp" onclick="filterCat('juniorgp',this)">JuniorGP</button>
   <button class="cat-tab" data-cat="redbullrookiescup" onclick="filterCat('redbullrookiescup',this)">RBR Cup</button>
   <button class="cat-tab" data-cat="motomondiale" onclick="filterCat('motomondiale',this)">Motomondiale</button>
+  <button class="cat-tab" data-cat="testV" onclick="filterCat('testValencia',this)">Test Valencia</button>
 </div>
 
 <!-- NEWS GRID -->
@@ -2335,9 +2348,9 @@ const allNews=[
 // ══════════════════════════════════════
 //  NORMALIZZAZIONE DATI
 // ══════════════════════════════════════
-const catMap={'MotoGP':'motogp','Moto2':'moto2','Moto3':'moto3','RedBullRookiesCup':'redbullrookiescup','JuniorGP':'juniorgp','Motomondiale':'motomondiale',};
-const tagMap={'motogp':'MotoGP','moto2':'Moto2','moto3':'Moto3','redbullrookiescup':'RBR Cup','juniorgp':'JuniorGP'};
-const iconMap={'motogp':'🔴','moto2':'🟡','moto3':'🔵','redbullrookiescup':'🟣','juniorgp':'🟢','motomondiale':'🏍️',};
+const catMap={'MotoGP':'motogp','Moto2':'moto2','Moto3':'moto3','RedBullRookiesCup':'redbullrookiescup','JuniorGP':'juniorgp','Motomondiale':'motomondiale','TestValencia':'testvalencia',};
+const tagMap={'motogp':'MotoGP','moto2':'Moto2','moto3':'Moto3','redbullrookiescup':'RBR Cup','juniorgp':'JuniorGP','testvalencia':'Test Valencia'};
+const iconMap={'motogp':'🔴','moto2':'🟡','moto3':'🔵','redbullrookiescup':'🟣','juniorgp':'🟢','motomondiale':'🏍️','testvalencia':'🧪',};
 
 allNews.forEach(n=>{
   n.cat=catMap[n.cat]||n.cat.toLowerCase();
@@ -2357,8 +2370,8 @@ allNews.forEach(function(news, index) {
 // ══════════════════════════════════════
 //  MAPPE CATEGORIE
 // ══════════════════════════════════════
-var catIcons = {'MotoGP':'🏍️','Moto2':'🏁','Moto3':'🛵','JuniorGP':'🟢','RedBullRookiesCup':'🔴'};
-var catBgClass = {'MotoGP':'bg-motogp','Moto2':'bg-moto2','Moto3':'bg-moto3','JuniorGP':'bg-juniorgp','RedBullRookiesCup':'bg-redbullrookiescup','Motomondiale':'bg-motomondiale',};
+var catIcons = {'MotoGP':'🏍️','Moto2':'🏁','Moto3':'🛵','JuniorGP':'🟢','RedBullRookiesCup':'🔴','Motomondiale':'⚡','TestValencia':'🧪',};
+var catBgClass = {'MotoGP':'bg-motogp','Moto2':'bg-moto2','Moto3':'bg-moto3','JuniorGP':'bg-juniorgp','RedBullRookiesCup':'bg-redbullrookiescup','Motomondiale':'bg-motomondiale','TestValencia':'bg-testValencia',};
 
 // ══════════════════════════════════════
 //  GENERA MINIATURA
