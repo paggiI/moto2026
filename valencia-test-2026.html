@@ -1861,6 +1861,35 @@ main{ max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem; }
 [data-theme="light"] .vt-chart-placeholder{ color:#666; }
 [data-theme="light"] .rider-close{ color:#666; }
 
+/* ===== NEWS LIST MODAL (Mostra tutte) ===== */
+.nl-box{ background:var(--card); border:1px solid var(--border); border-radius:14px; width:min(900px,92vw); max-height:86vh; display:flex; flex-direction:column; overflow:hidden; }
+.nl-header{ padding:1rem 1.4rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-shrink:0; gap:1rem; }
+.nl-grid{ padding:1rem 1.4rem; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.9rem; }
+.nl-card{ background:var(--bg); border:1px solid var(--border); border-radius:10px; overflow:hidden; transition:border-color .15s,transform .15s; }
+.nl-card:hover{ border-color:var(--testV); transform:translateY(-2px); }
+.nl-card .nl-thumb{ height:120px; background:var(--mid); display:flex; align-items:center; justify-content:center; font-size:2rem; }
+.nl-card .nl-body{ padding:.7rem .8rem; }
+.nl-card h3{ font-family:'Barlow Condensed',sans-serif; font-size:.95rem; line-height:1.25; color:var(--white); margin:.3rem 0; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; }
+.nl-body h3{
+  margin:.4rem 0 .25rem;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.05rem;
+  letter-spacing:.03em;
+  color:#fff;
+  line-height:1.15;
+  display:block;
+  font-weight:400;
+}
+.nl-card .meta{ font-size:.72rem; color:var(--muted); }
+.nl-grid{ padding:1rem 1.4rem; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); grid-auto-rows:max-content; gap:.9rem; }
+/* article modal sopra l'overlay "Mostra tutte" (così chiudendo l'articolo si torna alla lista) */
+#newsModal{ z-index:1101; }
+[data-theme="light"] .nl-box{ background:#fff; border-color:#d0d0d0; }
+[data-theme="light"] .nl-card{ background:#f7f7f7; border-color:#d8d8d8; }
+[data-theme="light"] .nl-card:hover{ border-color:#c62828; }
+[data-theme="light"] .nl-card h3{ color:#111; }
+[data-theme="light"] .nl-card .meta{ color:#666; }
+
 /* ===== RESPONSIVE ===== */
 @media (max-width:860px){
   .vt-layout{ grid-template-columns:1fr; }
@@ -1994,7 +2023,6 @@ main{ max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem; }
     <div class="nm-header" style="padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
       <div>
         <div class="nm-tag" id="nm-tag"></div>
-        <div class="nm-title" id="nm-title" style="margin-top: 0.5rem;"></div>
       </div>
       <button class="nm-close" onclick="closeNews()" style="background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer;">✕</button>
     </div>
@@ -2005,6 +2033,7 @@ main{ max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem; }
       <!-- COLONNA SINISTRA: Testo notizia -->
       <div class="news-col-left">
         <div class="nm-img" id="nm-img" style="margin-bottom: 1.5rem; height: 250px; overflow: hidden; border-radius: 10px;"></div>
+        <div class="nm-title" id="nm-title" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.25;color:var(--white);margin:0 0 1rem;"></div>
         <div class="nm-meta" id="nm-meta" style="margin-bottom: 1.5rem; color: var(--muted); font-size: .9rem;"></div>
         <div class="nm-text" id="nm-text" style="line-height: 1.7; color: var(--white);"></div>
       </div>
@@ -2026,7 +2055,18 @@ main{ max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem; }
     </div>
   </div>
 </div>
-
+<!-- NEWS LIST MODAL — Mostra tutte le notizie (overlay, la pagina NON si allunga) -->
+<div class="news-modal-overlay" id="newsListModal" onclick="if(event.target===this)closeNewsList()">
+  <div class="nl-box">
+    <div class="nl-header">
+      <div>
+        <div style="font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:2.4rem;letter-spacing:.03em;color:var(--white);line-height:1.05;">Tutte le notizie dei Test di Valencia</div>        <div id="nl-count" style="color:var(--muted);font-size:.78rem;margin-top:.15rem;"></div>
+      </div>
+      <button class="nm-close" onclick="closeNewsList()" style="background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;">✕</button>
+    </div>
+    <div class="nl-grid" id="nl-grid"></div>
+  </div>
+</div>
 <!-- AUTH MODAL -->
 <div class="auth-modal-overlay" id="auth-overlay">
   <div class="auth-modal">
@@ -2128,6 +2168,10 @@ document.addEventListener('keydown', function(event) {
   }
   const tagColors = { MotoGP:'tag-gp', Moto2:'tag-m2', Moto3:'tag-m3', JuniorGP:'tag-jgp', RedBullRookiesCup:'tag-rrc', Motomondiale:'tag-gen'};
     function openNews(cat, title, meta, text, img, targetId) {
+    // chiude i modal di benvenuto (z-index 9999) che altrimenti coprirebbero l'articolo
+    var _wm=document.getElementById('welcome-modal'); if(_wm)_wm.classList.remove('open');
+    var _vm=document.getElementById('vtest-modal'); if(_vm)_vm.classList.remove('open');
+    
     const modal = document.getElementById('newsModal');
     document.getElementById('nm-img').innerHTML = img
         ? `<img src="${img}"
@@ -2153,13 +2197,49 @@ document.addEventListener('keydown', function(event) {
 }
   function closeNews() {
     document.getElementById('newsModal').classList.remove('open');
-    document.body.style.overflow = '';
+    var list = document.getElementById('newsListModal');
+    document.body.style.overflow = (list && list.classList.contains('open')) ? 'hidden' : '';
   }
   function closeNewsIfOverlay(e) {
     if (e.target === document.getElementById('newsModal')) closeNews();
   }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNews(); });
-
+  // Mostra tutte le notizie (overlay — la pagina NON si allunga)
+  function openNewsList() {
+    // chiude i modal di benvenuto (z-index 9999) che altrimenti coprirebbero l'overlay
+    var _wm=document.getElementById('welcome-modal'); if(_wm)_wm.classList.remove('open');
+    var _vm=document.getElementById('vtest-modal'); if(_vm)_vm.classList.remove('open');
+    const NEWS = (typeof NEWS_INDEX !== 'undefined' ? NEWS_INDEX : []).filter(n => n.cat === 'TestValencia');
+    const grid = document.getElementById('nl-grid');
+    const count = document.getElementById('nl-count');
+    if (!grid) return;
+    if (count) count.textContent = NEWS.length + (NEWS.length === 1 ? ' notizia' : ' notizie');
+    grid.innerHTML = NEWS.length ? NEWS.map(function(n){
+      return '<div class="nl-card" data-nl-title="'+ n.title.replace(/"/g,'&quot;') +'" style="cursor:pointer;">' +
+        '<div class="nl-thumb">'+ (n.img ? '<img src="'+n.img+'" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.innerHTML=\'🏍️\'">' : '🏍️') +'</div>' +
+        '<div class="nl-body"><span class="tag '+(n.tagCls||'')+'">'+n.cat+'</span>' +
+        '<h3>'+n.title+'</h3><div class="meta">📅 '+n.date+'</div></div></div>';
+    }).join('') : '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted);">Nessuna notizia.</div>';
+    grid.querySelectorAll('.nl-card').forEach(function(el){
+      el.addEventListener('click', function(){
+        var t = el.dataset.nlTitle;
+        var news = NEWS.find(function(n){ return n.title === t; });
+        if (news){ openNews(news.cat, news.title, news.meta, news.body, news.img, news.title); }
+      });
+    });
+    document.getElementById('newsListModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNewsList() {
+    const m = document.getElementById('newsListModal');
+    if (m) m.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (document.getElementById('newsModal').classList.contains('open')) closeNews();
+    else if (document.getElementById('newsListModal').classList.contains('open')) closeNewsList();
+  });
+  
 // ════════════════════════════════════════════════════════════════
 //  NEWS_INDEX — Test di Valencia 2026
 //  Solo notizie di categoria TestValencia (mostrate in questa pagina).
@@ -2200,10 +2280,8 @@ function renderIndexNews() {
     Motomondiale: 'var(--gen)', TestValencia: 'var(--testV)',
   };
 
-  // Stato: query di ricerca + quante card sidebar mostrare
+  // Stato: query di ricerca
   let searchQ = '';
-  let visibleCount = 3;
-  const STEP = 4;
 
   function norm(s){ return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,''); }
   function truncate(s, n){
@@ -2224,7 +2302,6 @@ function renderIndexNews() {
     si.addEventListener('input', () => {
       const pos = si.selectionStart;
       searchQ = si.value;
-      visibleCount = 3;
       render();
       const nsi = document.getElementById('vt-news-search-input');
       if (nsi){ nsi.focus(); try { nsi.setSelectionRange(pos, pos); } catch(e){} }
@@ -2259,8 +2336,7 @@ function renderIndexNews() {
       list[0];
 
     const rest = list.filter(n => n !== featured);
-    const sidebar = rest.slice(0, visibleCount);
-    const hidden = rest.length - sidebar.length;
+    const sidebar = rest.slice(0, 3);
 
     html += `
       <div class="news-featured" data-id="featured" style="cursor:pointer;">
@@ -2303,8 +2379,8 @@ function renderIndexNews() {
 
     html += `</div>`;
 
-    if (hidden > 0){
-      html += `<button class="vt-news-more" id="vt-news-more-btn">Mostra altre notizie (${hidden})</button>`;
+    if (NEWS.length > 4){
+      html += `<button class="vt-news-more" id="vt-news-all-btn">Mostra tutte le notizie (${NEWS.length})</button>`;
     }
 
     container.innerHTML = html;
@@ -2319,13 +2395,8 @@ function renderIndexNews() {
 
     bindSearch();
 
-    const mb = document.getElementById('vt-news-more-btn');
-    if (mb) mb.addEventListener('click', () => {
-      visibleCount += STEP;
-      render();
-      const btn = document.getElementById('vt-news-more-btn');
-      if (btn) btn.scrollIntoView({ block: 'center' });
-    });
+    const ab = document.getElementById('vt-news-all-btn');
+    if (ab) ab.addEventListener('click', openNewsList);
   }
 
   render();
