@@ -1786,9 +1786,9 @@
 <!-- COUNTDOWN PROSSIMO GP -->
 <div class="countdown-wrap" id="countdown-section">
   <div class="countdown-header">
-    <span class="countdown-label">⏱️ Prossimo GP</span>
-    <span class="countdown-race">🇹🇭 Gran Premio della Thailandia —  Thailandia · Chang International Circuit</span>
-    <span style="font-family:'Barlow Condensed',sans-serif;font-size:.82rem;color:var(--muted);">03-05 marzo 2027</span>
+    <span class="countdown-label">⏱️ Prossimo Test</span>
+    <span class="countdown-race">🇲🇾 SHAKEDOWN TEST · Petronas Sepang International Circuit</span>
+    <span style="font-family:'Barlow Condensed',sans-serif;font-size:.82rem;color:var(--muted);">29-30 gennaio 2027</span>
   </div>
   <div class="countdown-cells" id="countdown-cells">
     <div class="cd-cell"><div class="cd-val" id="cd-d">--</div><div class="cd-lbl">Giorni</div></div>
@@ -1801,7 +1801,7 @@
 <!-- ORARI GP (Accordion) -->
 <details class="card" style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem 1.5rem; margin-bottom: 2rem;">
   <summary style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--white); cursor: pointer; display: flex; align-items: center; gap: .5rem; list-style: none;">
-    ⏱️ Orari Gran Premio della Thailandia<span style="font-size: .7rem; color: var(--muted); font-family: 'Barlow Condensed'; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-left: auto;">(Ora Italiana)</span>
+    ⏱️ Orari SHAKEDOWN TEST<span style="font-size: .7rem; color: var(--muted); font-family: 'Barlow Condensed'; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-left: auto;">(Ora Italiana)</span>
   </summary>
   <div id="schedule-list" style="display: flex; flex-direction: column; gap: .1rem; margin-top: 1rem;">
     <!-- Il JS riempirà qui dentro -->
@@ -1811,7 +1811,7 @@
 <!-- DOVE VEDERE LA GARA (Accordion) -->
 <details class="card" style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem 1.5rem; margin-bottom: 2rem;">
   <summary style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--white); cursor: pointer; display: flex; align-items: center; gap: .5rem; list-style: none;">
-    📺 Dove vedere il Gran Premio della Thailandia 2027
+    📺 Dove vedere lo SHAKEDOWN TEST 2027
   </summary>
 
   <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
@@ -1903,6 +1903,8 @@ const GP_SCHEDULE = [
   //{ day: 'Domenica 29 Nov', time: '14:00', cat: 'motogp', session: 'Gara' },
   //{ day: 'Martedi 01 Dic', time: '10:00 - 13:00', cat: 'motogp', session: 'FP1 Test' },
   //{ day: 'Martedi 01 Dic', time: '14:00 - 18:00', cat: 'motogp', session: 'FP2 Test' },
+  { day: 'Venerdì 29 Gen', time: '03:00-11:00', cat: 'motogp', session: 'FP1' },
+  { day: 'Sabato 30 Gen', time: '03:00-11:00', cat: 'motogp', session: 'FP1' }
 ];
 
 
@@ -1940,22 +1942,22 @@ renderSchedule();
 </script>
 <!-- FOCUS CIRCUITO -->
 <div style="display: flex; gap: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; align-items: center; flex-wrap: wrap;">
-  <a href="circuiti/circuito_thailandia.html" style="flex: 1; min-width: 200px; text-align: center; background: #fff; padding: .5rem; border-radius: 6px;">
-    <img src="img/tracciati/thailandia.png" alt="Mappa Circuito del GP di Thailandia" style="max-width: 100%; height: auto; border-radius: 4px;">
+  <a href="circuiti/circuito_sepang.html" style="flex: 1; min-width: 200px; text-align: center; background: #fff; padding: .5rem; border-radius: 6px;">
+    <img src="img/tracciati/malaysia.png" alt="Mappa Circuito dello SHAKEDOWN TEST" style="max-width: 100%; height: auto; border-radius: 4px;">
   </a>
   <div style="flex: 2; min-width: 250px;">
     <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1rem;">🏁 Focus Circuito: Chang International Circuit</h3>
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center;">
       <div style="background: var(--mid); padding: .8rem; border-radius: 6px;">
-        <div style="font-family: 'Bebas Neue'; font-size: 1.4rem; color: var(--red);">4.5 Km</div>
+        <div style="font-family: 'Bebas Neue'; font-size: 1.4rem; color: var(--red);">5.5 Km</div>
         <div style="font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Lunghezza</div>
       </div>
       <div style="background: var(--mid); padding: .8rem; border-radius: 6px;">
-        <div style="font-family: 'Bebas Neue'; font-size: 1.4rem; color: var(--red);">12</div>
+        <div style="font-family: 'Bebas Neue'; font-size: 1.4rem; color: var(--red);">15</div>
         <div style="font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Curve</div>
       </div>
       <div style="background: var(--mid); padding: .8rem; border-radius: 6px;">
-        <div style="font-family: 'Bebas Neue'; font-size: 1.4rem; color: var(--red);">1'28.526 - Marco Bezzecchi 2026</div>
+        <div style="font-family: 'Bebas Neue'; font-size: 1.4rem; color: var(--red);">1'56.337 - Francesco Bagnaia 2024</div>
         <div style="font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Record Giro</div>
       </div>
     </div>
@@ -1964,7 +1966,7 @@ renderSchedule();
 <!-- ULTIMO GP RISULTATI -->
 <div class="last-race-wrap" style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
   <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;">
-    🏁 Risultati GP Valencia
+    🏁 Risultati GP Valencia 2026
   </h3>
   <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
     <!-- MotoGP -->
@@ -2008,15 +2010,15 @@ renderSchedule();
 <!-- BARRA PROGRESSIONE STAGIONE -->
 <div class="season-progress-wrap">
 <div class="season-progress-header">
-<span>⚡ Stagione 2026</span>
-<span>22 / 22 round completati</span>
+<span>⚡ Stagione 2027</span>
+<span>0 / 22 round completati</span>
 </div>
 <div class="season-progress-track">
 <div class="season-progress-fill" id="season-fill"></div>
 </div>
 </div>
 <!-- TOP 3 LEADER PER CATEGORIA -->
-<h2 class="section-title">Leader di Campionato</h2>
+<h2 class="section-title">Campione del Mondo 2026</h2>
 <div class="top3-wrap">
 <a class="top3-card"
    href="classifica.html"
@@ -2086,12 +2088,8 @@ renderSchedule();
   }
 </style>
 
-
-
-
-
 <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2.5rem;">
-  <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;">🌟 Piloti del Weekend</h3>
+  <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;">🌟 Piloti del Weekend : Valencia 2026</h3>
   <div class="spotlight-grid">
     <!-- MotoGP -->
     <div class="spotlight-item" style="border-top: 3px solid var(--gp);">
@@ -2125,7 +2123,7 @@ renderSchedule();
 
 
 <!-- CLASSIFICA PILOTI — dati reali dopo Round 22 -->
-<h2 class="section-title">Classifica Piloti <span style="font-size:.9rem;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;">dopo 22 round</span></h2>
+<h2 class="section-title">Classifica Piloti 2026<span style="font-size:.9rem;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;">dopo 22 round</span></h2>
 <div class="standings-row">
 <div class="standings-card">
 <div class="sc-header gp">MotoGP</div>
@@ -2316,7 +2314,7 @@ renderSchedule();
 <div style="background: linear-gradient(135deg, rgba(247,166,0,.1) 0%, rgba(232,0,29,.1) 100%); border: 1px solid var(--border); border-left: 4px solid var(--m2); border-radius: 8px; padding: 1.5rem; margin-bottom: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;">
   <div>
     <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--white); margin-bottom: .3rem;">🎯 Gioca alla MotoGP Prediction!</h3>
-    <p style="font-size: .9rem; color: var(--muted); margin: 0;">Pronostica i vincitori del prossimo GP di Valencia.</p>
+    <p style="font-size: .9rem; color: var(--muted); margin: 0;">Pronostica i vincitori del prossimo GP di Thailandia.</p>
   </div>
   <div style="display: flex; gap: .5rem; flex-wrap: wrap;">
     <a href="quiz.html" class="btn" style="white-space: nowrap; background: transparent; border: 1px solid var(--border); color: var(--white);">🧠 Quiz Mid-Week</a>
@@ -3129,7 +3127,7 @@ window.addEventListener('scroll', function() {
 
 // Countdown prossimo GP
 (function() {
-  const target = new Date('2027-03-05T03:00:00');
+  const target = new Date('2027-01-29T03:00:00');
   function update() {
     const now = new Date();
     const diff = target - now;
@@ -3162,7 +3160,7 @@ if (!localStorage.getItem('moto2026-shortcut-seen')) {
 // Anima barra progressione stagione
 setTimeout(() => {
   const fill = document.getElementById('season-fill');
-  if (fill) fill.style.width = Math.round((22/22)*100) + '%';
+  if (fill) fill.style.width = Math.round((0/22)*100) + '%';
 }, 300);
 
 // ── TORNA INDIETRO ──
