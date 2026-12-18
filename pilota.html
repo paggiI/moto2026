@@ -635,6 +635,26 @@
       .rcb-round-label{font-size:.56rem;}
       .schart-svg-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
       .schart-svg{min-width:320px;}
+
+      /* ── fix responsive phone/tablet ── */
+      .rider-hero{min-width:0;}
+      /* kill grid blowout: i figli del layout non forzano la larghezza
+         del track (min-width:auto propagava il min-content di tabelle/grafici) */
+      .rider-layout > *{min-width:0;}
+      .rider-hero-content{padding:2rem 1.25rem 1.75rem;}
+      .rider-layout{gap:1.2rem;}
+      footer{padding:2rem 1rem;}
+      .seasons-chart-title, .similar-title, .favs-title{font-size:1.2rem;}
+      /* tabelle larghe: scroll orizzontale dentro la tabella.
+         nowrap alza il min-content della anonymous table -> la tabella
+         resta alla larghezza naturale e scrolla, invece di schiacciarsi */
+      table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+      table th, table td{white-space:nowrap;}
+      /* grafico round: colonna minima leggibile + scroll */
+      .round-chart-bars{overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:.35rem;}
+      .rcb-col{flex:1 0 34px;}
+      /* scroll-top a sinistra: in basso a destra c'e' il box audio player */
+      #scroll-top-btn{right:auto; left:1.25rem;}
     }
 
     @media(max-width:600px){
@@ -662,12 +682,47 @@
       .palmares-grid{grid-template-columns:1fr 1fr;}
       table td, table th{padding:.4rem .5rem !important; font-size:.78rem !important;}
       table th:nth-child(3), table td:nth-child(3){display:none;}
+      /* ── fix responsive: testi piu' compatti ── */
+      .career-summary{font-size:.94rem;}
+      .favs-section{padding:.9rem 1rem;}
+      .similar-name{font-size:.78rem;}
+      .schart-svg{min-width:380px;}
+    }
+
+    @media(max-width:480px){
+      /* scroll-top sopra la barra audio fissa in basso (58px) */
+      #scroll-top-btn{bottom:calc(58px + .75rem);}
+      #shortcut-toast{right:1rem; bottom:calc(58px + 4.75rem);}
+      .round-chart-bars{height:64px;}
+      .rcb-col{flex-basis:30px;}
+      .career-box{padding:.7rem;}
+      .side-row{padding:.5rem .8rem;}
+      .tag{font-size:.66rem;}
     }
 
     @media(max-width:400px){
       .rider-hero-content{padding:1rem .75rem 1.2rem;}
       .rider-photo-wrap{width:90px; height:90px;}
       .rider-fullname{font-size:clamp(1.6rem,9vw,2.4rem);}
+    }
+
+    @media(max-width:360px){
+      /* telefoni molto stretti: griglie e testi ancora piu' compatti */
+      .stats-grid{gap:.35rem;}
+      .stat-pill{padding:.55rem .6rem;}
+      .stat-value{font-size:1.15rem;}
+      .palmares-grid{gap:.35rem;}
+      .palmares-card{padding:.6rem .65rem;}
+      .palmares-val{font-size:1.2rem;}
+      .rcb-col{flex-basis:28px;}
+      .tag{font-size:.62rem; padding:.2rem .45rem;}
+      .rider-fullname{font-size:clamp(1.5rem,10vw,2.2rem);}
+      /* header: logo+auth+hamburger non entrano in 320px (serve !important
+         perche' le regole header base usano !important) */
+      header{padding:0 .75rem !important; gap:.5rem !important;}
+      .logo{font-size:1.45rem !important;}
+      .auth-btn{font-size:.7rem; padding:.25rem .5rem;}
+      #theme-toggle{padding:.3rem .45rem !important; font-size:.85rem !important;}
     }
 
 
