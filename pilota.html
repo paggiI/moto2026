@@ -377,7 +377,22 @@
       border-radius:10px; padding:1.3rem 1.2rem .7rem; overflow-x:auto;
       box-shadow:0 8px 24px rgba(0,0,0,.3);
     }
-    .schart-svg{display:block; overflow:visible;}
+    /* ── FIX grafico stagioni GIGANTE ──
+       Il viewBox ritagliato e' "quasi quadrato" (4-11 barre vicine):
+       con sola width:100% l'SVG diventa alto quasi quanto largo ->
+       su PC e telefono il grafico occupa mezza schermata.
+       Altezza fissa progressiva: il grafico non sara' mai piu' alto di cosi'.
+       xMinYMid meet: il disegno si centra e non si deforma. */
+    .schart-svg{
+      display:block; overflow:visible;
+      width:100%; height:260px; max-height:260px;
+      preserveAspectRatio:xMidYMid meet;
+    }
+    /* il tooltip (.schart-tip) di default esce dall'SVG (overflow:visible)
+       e copre la tabella stagioni sopra la card: lo si tiene dentro */
+    .schart-svg-wrap{position:relative; overflow:hidden;}
+    .schart-tip{opacity:0;}
+    .schart-tip.on, .schart-rect:hover ~ .schart-tip{opacity:1;}
     .schart-axis-line{stroke:var(--border); stroke-width:1;}
     .schart-grid-line{stroke:var(--border); stroke-width:.5; stroke-dasharray:3,4; opacity:.5;}
     .schart-axis-label{
@@ -609,6 +624,19 @@
     }
 
 
+    /* ══ FIX: FAB mai sotto il box audio player + scrollbar sottili ══ */
+    #scroll-top-btn{bottom:calc(1.5rem + 105px);}
+    /* tablet: altezza intermedia del grafico stagioni */
+    @media(min-width:769px) and (max-width:1024px){
+      .schart-svg{height:220px; max-height:220px;}
+    }
+    .schart-svg-wrap, .round-chart-bars, .seasons-wrap{
+      scrollbar-width:thin; scrollbar-color:#3a3a3a transparent;
+    }
+    .schart-svg-wrap::-webkit-scrollbar, .round-chart-bars::-webkit-scrollbar, .seasons-wrap::-webkit-scrollbar{height:5px;}
+    .schart-svg-wrap::-webkit-scrollbar-thumb, .round-chart-bars::-webkit-scrollbar-thumb, .seasons-wrap::-webkit-scrollbar-thumb{background:#3a3a3a; border-radius:3px;}
+    .schart-svg-wrap::-webkit-scrollbar-track, .round-chart-bars::-webkit-scrollbar-track, .seasons-wrap::-webkit-scrollbar-track{background:transparent;}
+
     /* ══ RESPONSIVE ══ */
     .seasons-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
 
@@ -635,6 +663,17 @@
       .rcb-round-label{font-size:.56rem;}
       .schart-svg-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
       .schart-svg{min-width:320px;}
+      /* telefono: grafico ancora piu' compatto (39% dello schermo era troppo) */
+      .schart-svg{height:200px; max-height:200px;}
+
+      /* ── FIX spazio inutile SOLO responsive: tra il titolo STAGIONI
+         e la card della tabella restavano ~23px di buco (margin-bottom
+         .9rem del titolo + margine della card). Su telefono il titolo e'
+         piu' piccolo e il buco si nota; lo si riduce al minimo. ── */
+      .seasons-chart-wrap{margin-top:1.1rem;}
+      .seasons-chart-title{margin-bottom:.35rem;}
+      /* la card della tabella non aggiunge altro margine */
+      .seasons-wrap{margin-top:0;}
 
       /* ── fix responsive phone/tablet ── */
       .rider-hero{min-width:0;}
@@ -650,11 +689,40 @@
          resta alla larghezza naturale e scrolla, invece di schiacciarsi */
       table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
       table th, table td{white-space:nowrap;}
-      /* grafico round: colonna minima leggibile + scroll */
-      .round-chart-bars{overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:.35rem;}
-      .rcb-col{flex:1 0 34px;}
-      /* scroll-top a sinistra: in basso a destra c'e' il box audio player */
-      #scroll-top-btn{right:auto; left:1.25rem;}
+      /* ══ FIX ROUND CHART: da colonne verticali (tagliate ai bordi card,
+         valori illeggibili — vedi foto utente: R1 tagliato a sinistra,
+         R9 invisible a destra) a LISTA DI BARRE ORIZZONTALI: ogni round
+         una riga "R1 TH ▓▓▓▓░ 25", la griglia va a capo. Nessun round
+         tagliato, tutti i punti leggibili. La larghezza delle barre e'
+         var(--w), % sul massimo del grafico, impostata da
+         pilota-chart-fix.js (normalizzata, funziona con altezza inline
+         in px o %). Sopra i 768px il grafico verticale resta invariato. */
+      .round-chart-bars{
+        display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+        gap:.4rem .9rem; height:auto; overflow:visible; padding-bottom:0;
+      }
+      .rcb-col{
+        flex:none; display:grid; align-items:center; gap:.5rem;
+        grid-template-columns:auto 1fr 2.3em;
+      }
+      .rcb-round-label{
+        white-space:nowrap; font-size:.74rem; color:#c9c9c9;
+        letter-spacing:.05em; text-align:left; max-width:none; overflow:visible;
+      }
+      .rcb-bar{
+        width:var(--w,100%); height:13px !important; min-height:0 !important;
+        min-width:3px; border-radius:3px 6px 6px 3px;
+        background:linear-gradient(90deg,#c4001a,var(--red));
+        box-shadow:0 0 10px rgba(232,0,29,.25);
+      }
+      .rcb-pts-label{font-size:.82rem; color:var(--white); text-align:right;}
+      /* FAB: resta in basso a DESTRA (a sinistra coprirebbe le etichette
+         R1 del round chart, vedi foto utente); il sollevamento sopra il
+         box audio e' nella regola base (bottom:calc(1.5rem+105px)) */
+      /* grafico stagioni: riempi la larghezza del contenitore
+         (l'ALTEZZA e' fissata sopra: 200px su telefono — niente height:auto
+         qui, altrimenti l'SVG ridiventa alto quanto largo = gigante) */
+      .schart-svg{width:100%;}
     }
 
     @media(max-width:600px){
@@ -681,20 +749,30 @@
       .stats-grid{grid-template-columns:1fr 1fr; gap:.4rem;}
       .palmares-grid{grid-template-columns:1fr 1fr;}
       table td, table th{padding:.4rem .5rem !important; font-size:.78rem !important;}
-      table th:nth-child(3), table td:nth-child(3){display:none;}
+      /* nasconde la 3a colonna SOLO nelle tabelle LARGHE (risultati GP:
+         "Team"), non nella tabella stagioni dove la 3a colonna e' PUNTI */
+      .race-table th:nth-child(3), .race-table td:nth-child(3){display:none;}
+      .seasons-table th:nth-child(3), .seasons-table td:nth-child(3){display:table-cell;}
+      /* badge CLASSE come nel sito: MOTO2 arancio, MOTO3 blu */
+      .badge{display:inline-block; padding:.18rem .55rem; border-radius:4px;
+             font-size:.72rem; font-weight:700; letter-spacing:.05em;}
+      .badge-moto2{background:rgba(255,122,0,.16); color:#ff9d3c; border:1px solid rgba(255,122,0,.35);}
+      .badge-moto3{background:rgba(41,128,222,.16); color:#5aa7ff; border:1px solid rgba(41,128,222,.35);}
       /* ── fix responsive: testi piu' compatti ── */
       .career-summary{font-size:.94rem;}
       .favs-section{padding:.9rem 1rem;}
       .similar-name{font-size:.78rem;}
-      .schart-svg{min-width:380px;}
     }
 
     @media(max-width:480px){
       /* scroll-top sopra la barra audio fissa in basso (58px) */
       #scroll-top-btn{bottom:calc(58px + .75rem);}
       #shortcut-toast{right:1rem; bottom:calc(58px + 4.75rem);}
-      .round-chart-bars{height:64px;}
-      .rcb-col{flex-basis:30px;}
+      /* lista round: righe un po' piu' compatte */
+      .round-chart-bars{gap:.32rem .7rem;}
+      .rcb-round-label{font-size:.7rem;}
+      .rcb-bar{height:11px !important;}
+      .rcb-pts-label{font-size:.78rem;}
       .career-box{padding:.7rem;}
       .side-row{padding:.5rem .8rem;}
       .tag{font-size:.66rem;}
@@ -714,7 +792,7 @@
       .palmares-grid{gap:.35rem;}
       .palmares-card{padding:.6rem .65rem;}
       .palmares-val{font-size:1.2rem;}
-      .rcb-col{flex-basis:28px;}
+      .rcb-round-label{font-size:.66rem;}
       .tag{font-size:.62rem; padding:.2rem .45rem;}
       .rider-fullname{font-size:clamp(1.5rem,10vw,2.2rem);}
       /* header: logo+auth+hamburger non entrano in 320px (serve !important
@@ -14993,6 +15071,220 @@ function renderRoundChart(data2026, cat) {
   if (target) target.after(wrap);
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   RACEJOURNAL — FIX GRAFICO "PUNTI PER STAGIONE" (pilota.html)
+   Difetto: il grafico parte tutto a destra — le barre vengono disegnate
+   a partire da una x fissa alta (≈ metà del viewBox) dentro un viewBox
+   largo (720), così su schermi stretti l'SVG viene scalato e resta un
+   grande spazio vuoto sulla sinistra (le etichette Y a metà card, le
+   barre compresse nella metà destra — vedi screenshot).
+   Fix: dopo il rendering, misuro con getBBox() il contenuto realmente
+   disegnato (griglia + barre + etichette, ESCLUDENDO i tooltip .schart-tip
+   con opacity:0 che altrimenti gonfiano il viewBox -> grafico gigante /
+   buco vuoto) e ritaglio il viewBox al contenuto, aggiungendo solo il
+   padding necessario. Il grafico torna a partire da sinistra e a
+   riempire la card su qualsiasi larghezza.
+   + FIX ROUND CHART ("punti per round" tagliati): le colonne verticali
+   su mobile/tablet (CSS pilota.css @768) diventano lista orizzontale;
+   qui vengono impostate le larghezze --w in % dal valore di ogni round.
+   Come si usa: includere DOPO lo script che costruisce i grafici
+   (dopo il fetch dei dati / il render iniziale). Se vengono ricostruiti
+   (cambio pilota), chiamare di nuovo window.fitSeasonsChartSVG().
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var PAD_L = 14;   // respiro a sinistra del blocco etichette
+  var PAD_R = 10;   // respiro a destra (non tagliare l'ultima barra)
+  var PAD_T = 8;    // respiro sopra l'etichetta valore più alta
+  var PAD_B = 6;    // respiro sotto le etichette X
+
+  /* Elementi del grafico REALLY visibili. I tooltip .schart-tip hanno
+     opacity:0 (visti solo in hover) e con l'SVG overflow:visible stanno
+     sopra le barre, anche a coordinate negative: getBBox() dell'intero
+     SVG li includerebbe e gonfierebbe il viewBox ritagliato ->
+     grafico alto quanto lo schermo (desktop) o card con un grande buco
+     vuoto in alto e le barre schiacciate in basso (telefono). */
+  var CHART_SEL = '.schart-rect,.schart-grid-line,.schart-axis-line,' +
+                  '.schart-axis-label,.schart-val-lbl';
+
+  /* bbox dell'elemento nelle coordinate del viewBox (unita' utente).
+     NB: NON si puo' usare getCTM(): include anche il transform del
+     viewBox (scala px/unita'), che cambia con la larghezza -> misure
+     scalate sbagliate. Si risalgono a mano solo i transform dei <g>
+     intermedi fino alla radice <svg>. */
+  function nodeBBox(svg, node) {
+    var b;
+    try { b = node.getBBox(); } catch (e) { return null; }
+    if (!b.width && !b.height) return null;
+    var m = null, el = node.parentNode;
+    while (el && el !== svg) {
+      if (el.transform && el.transform.baseVal.numberOfItems) {
+        var tm = el.transform.baseVal.consolidate().matrix;
+        m = m ? tm.multiply(m) : tm;
+      }
+      el = el.parentNode;
+    }
+    if (!m) return b;              // figlio diretto: gia' in unita' viewBox
+    var p = [m.a * b.x + m.c * b.y + m.e,               m.b * b.x + m.d * b.y + m.f,
+             m.a * (b.x + b.width) + m.c * b.y + m.e,   m.b * (b.x + b.width) + m.d * b.y + m.f,
+             m.a * b.x + m.c * (b.y + b.height) + m.e,  m.b * b.x + m.d * (b.y + b.height) + m.f,
+             m.a * (b.x + b.width) + m.c * (b.y + b.height) + m.e,
+             m.b * (b.x + b.width) + m.d * (b.y + b.height) + m.f];
+    var mn = function (a, c) { return Math.min(a, c); },
+        mx = function (a, c) { return Math.max(a, c); };
+    var x1 = p[0], x2 = p[0], y1 = p[1], y2 = p[1];
+    for (var i = 2; i < 8; i += 2) {
+      x1 = mn(x1, p[i]);   y1 = mn(y1, p[i + 1]);
+      x2 = mx(x2, p[i]);   y2 = mx(y2, p[i + 1]);
+    }
+    return { x: x1, y: y1, width: x2 - x1, height: y2 - y1 };
+  }
+
+  function visibleBBox(svg) {
+    var nodes = svg.querySelectorAll(CHART_SEL);
+    var x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (var i = 0; i < nodes.length; i++) {
+      var b = nodeBBox(svg, nodes[i]);
+      if (!b) continue;
+      if (b.x < x1) x1 = b.x;
+      if (b.y < y1) y1 = b.y;
+      if (b.x + b.width > x2) x2 = b.x + b.width;
+      if (b.y + b.height > y2) y2 = b.y + b.height;
+    }
+    if (x1 === Infinity) return null;
+    return { x: x1, y: y1, width: x2 - x1, height: y2 - y1 };
+  }
+
+  function fitSeasonsChart(svg) {
+    if (!svg) return false;
+    var wrap = svg.closest('.schart-svg-wrap');
+    if (!wrap) return false;
+
+    // il viewBox ORIGINALE si salva una sola volta: ogni ricalcolo
+    // (resize, re-render) riparte da quello, mai dal gia' ritagliato
+    // (altrimenti il crop si auto-alimenta a ogni passaggio)
+    if (!svg.dataset.vb0) svg.dataset.vb0 = svg.getAttribute('viewBox') || '';
+    if (svg.dataset.vb0)
+      svg.setAttribute('viewBox', svg.dataset.vb0);   // reset prima di misurare
+
+    // 1) l'SVG riempie la larghezza; l'ALTEZZA la comanda il CSS
+    //    (pilota.css: 260px desktop / 220px tablet / 200px telefono).
+    //    Il JS non deve toccare height, altrimenti annulla il CSS.
+    svg.style.width = '100%';
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    svg.style.removeProperty('height');
+    svg.style.removeProperty('max-height');
+
+    // 2) misura del contenuto DAVVERO disegnato (tooltip esclusi!)
+    var bb = visibleBBox(svg);
+    if (!bb || !bb.width || !bb.height) return false;
+
+    // 3) ritaglio del viewBox al contenuto + padding, poi ALLARGAMENTO
+    //    orizzontale fino ad aspetto w/h >= 1.8: cosi', qualunque sia
+    //    l'SVG che produce il sito, il grafico non e' mai "quadrato" e
+    //    con height fissa del CSS non sara' mai gigante. Il contenuto
+    //    resta centrato (preserveAspectRatio meet nel CSS).
+    var vbW0 = svg.viewBox.baseVal.width  || 0;
+    var vbH0 = svg.viewBox.baseVal.height || 0;
+    if (!vbW0 || !vbH0) return false;
+
+    var x = Math.max(0, bb.x - PAD_L);
+    var y = Math.max(0, bb.y - PAD_T);
+    var w = bb.width + PAD_L + PAD_R;
+    var h = bb.height + PAD_T + PAD_B;
+    // cinture di sicurezza: misura assurda -> lascia il grafico cosi'.
+    // NB: il contenuto PUO' uscire dal viewBox originale (l'SVG del sito
+    // ha overflow:visible): x+w > vbW0 non e' un errore.
+    if (h > vbH0 * 1.3 || bb.y < -PAD_T) return false;
+    var ASP = 1.8;                       // aspetto minimo w/h del viewBox
+    if (w / h < ASP) {
+      var need = h * ASP;                // allargo la finestra, centrando
+      var cx = x + w / 2;                // il contenuto attorno al suo centro
+      x = cx - need / 2;
+      if (x < 0) x = 0;                  // mai sotto zero
+      w = need;
+    }
+    svg.setAttribute('viewBox',
+      x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1));
+    return true;
+  }
+
+  function fitAll(root) {
+    var svgs = (root || document).querySelectorAll('.schart-svg');
+    var n = 0;
+    for (var i = 0; i < svgs.length; i++) if (fitSeasonsChart(svgs[i])) n++;
+    return n;
+  }
+
+  /* ═══ FIX "PUNTI PER ROUND" TAGLIATI ═══
+     Con pilota.css @768 il round chart diventa una lista di barre
+     orizzontali: la larghezza di ogni barra e' var(--w), % rispetto al
+     round con piu' punti. Il valore originale sta nell'altezza inline
+     della barra ("height:68px" = 68% del max, oppure gia' in %), ma in
+     lista orizzontale height vale 13px fissi: va riportato in width.
+     Gestisce anche "NC" / 0 punti (barra minima, il numero resta visibile). */
+  function fixRoundBars(root) {
+    var cols = (root || document).querySelectorAll('.rcb-col');
+    var max = 0, vals = [];
+    for (var i = 0; i < cols.length; i++) {
+      var bar = cols[i].querySelector('.rcb-bar');
+      if (!bar) { vals.push(NaN); continue; }
+      var h = parseFloat(bar.style.height) || 0;   // "68px" | "68%" | ""
+      vals.push(h);
+      if (h > max) max = h;
+    }
+    if (!max) {                                     // tutte 0/empty: parita'
+      for (var k = 0; k < vals.length; k++)
+        if (cols[k].querySelector('.rcb-bar'))
+          cols[k].querySelector('.rcb-bar').style.setProperty('--w', '100%');
+      return cols.length > 0;
+    }
+    for (var j = 0; j < cols.length; j++) {
+      var b = cols[j].querySelector('.rcb-bar');
+      if (!b) continue;
+      var pct = (vals[j] / max) * 100;
+      if (!isFinite(pct) || pct < 0) pct = 100;     // NC senza barra: piena trasparenza? no: minima
+      b.style.setProperty('--w', Math.max(3, Math.min(100, pct)) + '%');
+    }
+    return true;
+  }
+
+  // ── avvio: dopo il render del grafico (e dei font, per misure esatte) ──
+  var lastW = 0;
+  function runAll() { fitAll(); fixRoundBars(); }
+  function start() {
+    runAll();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(runAll);
+    }
+    // se il tuo codice ricostruisce l'SVG in async (fetch), riesegui:
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(runAll);
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 8000); // safety stop
+    }
+    // resize / rotazione: il grafico va riadattato senza ricaricare
+    lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (Math.abs(window.innerWidth - lastW) < 40) return; // ignora l'apparizione delle barre del browser
+      lastW = window.innerWidth;
+      runAll();
+    });
+  }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  // API per rieseguirlo a mano dopo un re-render (es. cambio pilota):
+  // fitSeasonsChartSVG()  -> numero di grafici sistemati
+  window.fitSeasonsChartSVG = function (root) {
+    fixRoundBars(root);
+    return fitAll(root);
+  };
+})();
 
 // ── TORNA INDIETRO ──
 (function(){
