@@ -666,14 +666,43 @@
       /* telefono: grafico ancora piu' compatto (39% dello schermo era troppo) */
       .schart-svg{height:200px; max-height:200px;}
 
-      /* ── FIX spazio inutile SOLO responsive: tra il titolo STAGIONI
-         e la card della tabella restavano ~23px di buco (margin-bottom
-         .9rem del titolo + margine della card). Su telefono il titolo e'
-         piu' piccolo e il buco si nota; lo si riduce al minimo. ── */
+      /* ── FIX SPAZIO VUOTO sotto il titolo STAGIONI (solo responsive) ──
+         Il buco era la SOMMA di: margin-bottom del titolo (.9rem=14px)
+         + margin-top della card. Qui li si azzera ENTRAMBI a 0px:
+         la card della tabella deve ATTACCARSI al titolo, nessun respiro.
+         Per ulteriori pagliative: regola qui i due valori (0px = attaccato,
+         6px = staccato morbido, 23px = com'era prima, il buco da coprire). */
       .seasons-chart-wrap{margin-top:1.1rem;}
-      .seasons-chart-title{margin-bottom:.35rem;}
-      /* la card della tabella non aggiunge altro margine */
-      .seasons-wrap{margin-top:0;}
+      .seasons-chart-title{margin-bottom:0px;}
+      .seasons-wrap{margin-top:0px;}
+      /* il titolo non abbia aria interna extra su telefono */
+      .seasons-chart-title{line-height:1;}
+      /* copre anche le pagine in cui il titolo usa un'altra classe
+         o la tabella sta in una .career-box / .side-card: azzeriamo
+         il primo margine tra titolo e contenuto per TUTTE le sezioni */
+      .seasons-wrap:first-child{margin-top:0px;}
+
+      /* ── FIX TABELLA STAGIONI STRETTA (vuoto a destra, foto utente) ──
+         La tabella ANNO/CLASSE/POS./PUNTI occupava solo il 60-65% della
+         card e a destra restava una colonna vuota inutile. La tabella
+         deve OCCUPARE TUTTA la larghezza disponibile:
+         - table 100% + table-layout:fixed -> le colonne si dividono
+           TUTTA la larghezza (con layout auto il browser assegna alle
+           celle solo lo spazio del contenuto e il resto resta vuoto)
+         - nessuna colonna a larghezza fissa
+         - nessun wrapper stretto attorno alla tabella */
+      .seasons-wrap{width:100%;}
+      .seasons-wrap table{
+        width:100% !important; max-width:100% !important;
+        table-layout:fixed !important;
+      }
+      .seasons-wrap col{width:auto !important;}
+      /* se la tabella e' DENTRO una card (career-box, side-card...),
+         i wrapper intermedi non devono restringerla */
+      .career-box .seasons-wrap, .side-card .seasons-wrap{width:100%;}
+      .career-box table, .side-card table{
+        width:100% !important; table-layout:fixed !important;
+      }
 
       /* ── fix responsive phone/tablet ── */
       .rider-hero{min-width:0;}
@@ -689,6 +718,19 @@
          resta alla larghezza naturale e scrolla, invece di schiacciarsi */
       table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
       table th, table td{white-space:nowrap;}
+      /* ══ FIX SPAZIO VUOTO A DESTRA (foto utente, cerchio rosso) ══
+         table{display:block} serve per lo scroll orizzontale, ma il
+         BLOCCO e' largo quanto il contenitore mentre le RIGHE dentro
+         restano alla larghezza naturale: se la tabella ha 3 colonne
+         corte (ANNO/CLASSE/PUNTI = 173px) in una card da 361px, la
+         parte destra del blocco resta VUOTA (189px di buio inutile).
+         Soluzione: il box interno della tabella (tbody/thead, che dopo
+         display:block diventa un vero blocco figlio) prende width:100%.
+         Cosi' le righe occupano TUTTA la larghezza e le celle si
+         ridistribuiscono lo spazio. Vale per ogni tabella in pagina. */
+      table thead, table tbody, table tfoot{display:table; width:100%;}
+      /* le stagioni hanno POCHI dati: larghezza piena anche alle righe */
+      .seasons-wrap table thead, .seasons-wrap table tbody{display:table; width:100%; table-layout:fixed;}
       /* ══ FIX ROUND CHART: da colonne verticali (tagliate ai bordi card,
          valori illeggibili — vedi foto utente: R1 tagliato a sinistra,
          R9 invisible a destra) a LISTA DI BARRE ORIZZONTALI: ogni round
@@ -15211,6 +15253,166 @@ function renderRoundChart(data2026, cat) {
     return true;
   }
 
+  /* ═══ FIX SPAZIO VUOTO sotto il titolo STAGIONI (solo mobile) ═══
+     APPROCCIO A MISURA (structure-independent): non fidarsi di NESSUN nome
+     di classe. Si trova il titolo "Stagioni" (qualsiasi tag), si misurano
+     i pixel reali tra il suo bordo inferiore e il bordo superiore del
+     primo elemento "card" sotto (table / svg / box), e si chiude il buco
+     con un margin-top negativo ESATTO. Funziona anche se il sito genera
+     la sezione con nomi classe tutti diversi.
+     Come funziona: gap visibile = card.top - title.bottom.
+     Il margine positivo tra i due (non collassato perche' i padri sono
+     flex/grid) crea il buco: lo si annulla portando il margine del primo
+     antenato NON contenitore del titolo a 0, e se resta un residuo
+     (padding del card-wrap, line-height, ::after) si compensa con
+     margin-top negativo calcolato al pixel. */
+  function fixStagioniGap(root) {
+    if (window.innerWidth >= 768) return [];   // solo telefono/tablet
+    var doc = root || document;
+    var out = [];
+    // candidati titolo: elemento il cui testo e' "stagioni" (o inizia cosi')
+    var nodes = doc.querySelectorAll('h1,h2,h3,h4,div,span,p');
+    for (var i = 0; i < nodes.length; i++) {
+      var t = nodes[i];
+      if (t.children.length > 1) continue;
+      var txt = (t.textContent || '').trim().toLowerCase();
+      if (txt !== 'stagioni' && !/^stagioni[\s:]/.test(txt)) continue;
+      // mai su link / nav / header (il link "Stagione" del menu!)
+      if (t.closest && t.closest('header,nav,footer,a,button')) continue;
+      // 1) azzera il margine sotto il titolo
+      t.style.marginBottom = '0px';
+      var tr = t.getBoundingClientRect();
+      // 2) trova la CARD VERA: il primo box VISIBILE (sfondo o bordo)
+      //    interamente sotto il titolo, entro 120px (piu' lontano = errore)
+      var all = doc.querySelectorAll('*');
+      var card = null, cardTop = Infinity;
+      for (var j = 0; j < all.length; j++) {
+        var el = all[j];
+        if (el === t || el.contains(t) || t.contains(el)) continue;
+        var r = el.getBoundingClientRect();
+        if (r.height < 8 || r.width < 80) continue;
+        if (r.top < tr.bottom - 2) continue;
+        if (r.top - tr.bottom > 120) continue;
+        var cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        var hasBox = (cs.backgroundColor &&
+                      cs.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
+                      cs.backgroundColor !== 'transparent') ||
+                     parseFloat(cs.borderTopWidth) > 0;
+        if (!hasBox) continue;
+        if (r.top < cardTop) { card = el; cardTop = r.top; }
+      }
+      // fallback: nessun box con sfondo/bordo -> la prima tabella/svg sotto
+      if (!card) {
+        var tbs = doc.querySelectorAll('table, svg');
+        for (var k = 0; k < tbs.length; k++) {
+          var rr = tbs[k].getBoundingClientRect();
+          if (rr.top >= tr.bottom - 2 && rr.top - tr.bottom <= 120) { card = tbs[k]; break; }
+        }
+      }
+      if (!card) continue;
+      // 3) MISURA il buco residuo titolo→bordo card e chiudilo al pixel:
+      //    nuovo margin-top della card = attuale - gap (idempotente)
+      var gap = card.getBoundingClientRect().top - tr.bottom;
+      if (gap > 0.5) {
+        var cur = parseFloat(getComputedStyle(card).marginTop) || 0;
+        card.style.marginTop = (cur - gap).toFixed(1) + 'px';
+      }
+      out.push({ title: txt, gapChiusoPx: Math.round(gap * 10) / 10,
+                 card: ((card.className || '') + ' ' + card.tagName).trim() });
+    }
+    return out;
+  }
+
+  /* ═══ FIX TABELLA STAGIONI STRETTA — vuoto a DESTRA (foto utente) ═══
+     Difetto: la tabella ANNO/CLASSE/POS./PUNTI occupa solo il 60-65%
+     della card e a destra resta una colonna vuota inutile. Cause:
+     width fissa (inline o attributo width=".."), colgroup con larghezze
+     fisse, wrapper inline-block o con width/max-width stretti.
+     Fix a misura, agnostico dalle classi: trova il titolo "Stagioni",
+     prende TUTTE le tabelle sottostanti e le porta al 100% del
+     contenitore, riscala le colonne in % e allarga i wrapper. */
+  function fixStagioniFill(root) {
+    var doc = root || document;
+    var out = [];
+    // 1) trova il titolo STAGIONI dal testo
+    var nodes = doc.querySelectorAll('h1,h2,h3,h4,div,span,p');
+    var titleEl = null, titleBottom = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var t = nodes[i];
+      if (t.children.length > 1) continue;
+      var txt = (t.textContent || '').trim().toLowerCase();
+      if (txt !== 'stagioni' && !/^stagioni[\s:]/.test(txt)) continue;
+      if (t.closest && t.closest('header,nav,footer,a,button')) continue;
+      titleEl = t; titleBottom = t.getBoundingClientRect().bottom; break;
+    }
+    if (!titleEl) return out;
+    // 2) tutte le tabelle sotto il titolo, entro 400px (sezione STAGIONI)
+    var tables = doc.querySelectorAll('table');
+    for (var k = 0; k < tables.length; k++) {
+      var tb = tables[k];
+      var r = tb.getBoundingClientRect();
+      if (r.top < titleBottom - 2 || r.top - titleBottom > 400) continue;
+      // 3) FIX RADICE (foto utente): table ha display:block (regola per
+      //    lo scroll orizzontale) -> il BLOCCO e' largo quanto la card
+      //    ma le RIGHE dentro restano alla larghezza del contenuto:
+      //    173px di celle in 361px di blocco = buco vuoto a destra.
+      //    Soluzione: il box figlio (thead/tbody) diventa display:table
+      //    con width:100% e layout fixed: le celle si spartiscono tutto.
+      tb.removeAttribute('width');
+      tb.style.width = '100%';
+      var groups = tb.querySelectorAll('thead, tbody');
+      if (!groups.length) {                    // table senza thead/tbody?
+        var tb2 = document.createElement('tbody');
+        while (tb.rows && tb.rows[0] && tb.rows[0].parentElement === tb)
+          tb2.appendChild(tb.rows[0]);
+        tb.appendChild(tb2);
+        groups = [tb2];
+      }
+      for (var g = 0; g < groups.length; g++) {
+        groups[g].style.display = 'table';
+        groups[g].style.width = '100%';
+        groups[g].style.tableLayout = 'fixed';
+      }
+      // colgroup con larghezze fisse -> percentuali (somma = 100%)
+      var cols = tb.querySelectorAll('col');
+      if (cols.length) {
+        var sum = 0, wcols = [];
+        for (var c = 0; c < cols.length; c++) {
+          var w = parseFloat(cols[c].style.width) ||
+                  parseFloat(cols[c].getAttribute('width')) || 0;
+          wcols.push(w); sum += w;
+        }
+        if (sum > 0)
+          for (c = 0; c < cols.length; c++)
+            if (wcols[c] > 0)
+              cols[c].style.width = (wcols[c] / sum * 100).toFixed(2) + '%';
+      }
+      // 4) espandi i wrapper stretti risalendo fino al primo antenato
+      //    che è già largo (>=90% del suo parent): width/max-width/display
+      var el = tb.parentElement, guard = 0;
+      while (el && el !== document.body && guard++ < 8) {
+        var parW = el.parentElement.getBoundingClientRect().width;
+        var elW = el.getBoundingClientRect().width;
+        if (parW && elW / parW >= 0.9) break;        // già largo: fermati
+        var cs = getComputedStyle(el);
+        if (cs.display === 'inline-block' || cs.display === 'inline-flex' ||
+            cs.display === 'inline')
+          el.style.display = 'block';
+        el.style.width = '100%';
+        if (cs.maxWidth && cs.maxWidth !== 'none') el.style.maxWidth = 'none';
+        el = el.parentElement;
+      }
+      // 5) misura il risultato: larghezza tabella vs contenitore sezione
+      var wrap = (el && el !== document.body) ? el : tb.parentElement;
+      var rw = tb.getBoundingClientRect().width;
+      var ww = wrap.getBoundingClientRect().width;
+      out.push({ tabellaPx: Math.round(rw), containerPx: Math.round(ww),
+                 riempita: ww ? Math.round(rw / ww * 100) : 0 });
+    }
+    return out;
+  }
+
   function fitAll(root) {
     var svgs = (root || document).querySelectorAll('.schart-svg');
     var n = 0;
@@ -15253,7 +15455,7 @@ function renderRoundChart(data2026, cat) {
 
   // ── avvio: dopo il render del grafico (e dei font, per misure esatte) ──
   var lastW = 0;
-  function runAll() { fitAll(); fixRoundBars(); }
+  function runAll() { fitAll(); fixRoundBars(); fixStagioniGap(); fixStagioniFill(); }
   function start() {
     runAll();
     if (document.fonts && document.fonts.ready) {
@@ -15282,6 +15484,14 @@ function renderRoundChart(data2026, cat) {
   // fitSeasonsChartSVG()  -> numero di grafici sistemati
   window.fitSeasonsChartSVG = function (root) {
     fixRoundBars(root);
+    var gaps = fixStagioniGap(root);
+    // diagnostica in console: quanti px di buco ha chiuso (e dove)
+    if (gaps && gaps.length && window.console)
+      console.log('[pilota-fix] gap STAGIONI chiuso:', gaps);
+    var fills = fixStagioniFill(root);
+    // diagnostica: quanta larghezza occupa ora la tabella (100% = ok)
+    if (fills && fills.length && window.console)
+      console.log('[pilota-fix] tabella STAGIONI riempita:', fills);
     return fitAll(root);
   };
 })();
