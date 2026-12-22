@@ -13998,7 +13998,7 @@ function buildDataFromResults() {
     },
     {
       "pos": 33,
-      "flag": "🇮🇹",
+      "flag": "🇪🇸",
       "name": "Ángel Piqueras",
       "team": "QJMOTOR – FRINSA – MSI",
       "pts": 27.0,
@@ -14224,7 +14224,7 @@ function buildDataFromResults() {
     },
     {
       "pos": 27,
-      "flag": "🇮🇪",
+      "flag": "🇳🇿",
       "name": "Cormac Buchanan",
       "team": "BOE Motorsports",
       "pts": 5.0,
@@ -14720,6 +14720,39 @@ function compareRiders(category) {
   wrap.style.display = 'block';
   wrap.className = '';
 }
+
+
+function populateCompareSelects() {
+  const configs = [
+    { category: 'motogp', suffix: '' },
+    { category: 'moto2', suffix: '-m2' },
+    { category: 'moto3', suffix: '-m3' }
+  ];
+
+  configs.forEach(({ category, suffix }) => {
+    const riders = DATA[category] || [];
+
+    [1, 2].forEach(num => {
+      const select = document.getElementById(
+        'compare-rider-' + num + suffix
+      );
+
+      if (!select) return;
+
+      select.innerHTML = `<option value="">${num}° Pilota</option>`;
+
+      riders.forEach(rider => {
+        const option = document.createElement('option');
+        option.value = rider.name;
+        option.textContent = `${rider.flag} ${rider.name}`;
+        select.appendChild(option);
+      });
+    });
+  });
+}
+
+populateCompareSelects();
+
 
 // INIT
 // Aggiorna pts da RESULTS prima di renderare
