@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bagger World Cup 2026 — Moto2026</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    /* ═══════════════════════════════════════════════════════════
+       RACEJOURNAL — classifica-jgprcc.html
+       Base index.html VERBATIM (fondazione) + page-specific JuniorGP/RRC
+       (podium, cat-tabs, champions, season-progress, search, tabelle).
+       :root/header/footer/auth/welcome/notifiche/user-menu derivano dalla base.
+    ═══════════════════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════════════════
+       RACEJOURNAL — CSS GRAFICA AGGIORNATA (index.html)
+       :root IDENTICO all'originale (non toccato).
+       Tutti i selettori/nomi classe conservati (l'HTML non si rompe).
+       Direzione: Racing Premium — dark profondo, accento rosso
+       chirurgico, superfici pulite, hover con glow, tipografia
+       più gerarchica, modali più eleganti.
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --red:    #e8001d;
+      --dark:   #0a0a0a;
+      --mid:    #141414;
+      --card:   #1a1a1a;
+      --border: #2a2a2a;
+      --muted:  #888;
+      --white:  #f5f5f5;
+      --gp:     #ff6b35;   /* MotoGP rosso */
+      --m2:     #f7a600;   /* Moto2 giallo */
+      --m3:     #00b4d8;   /* Moto3 azzurro */
+      --jgp:    #c0db26;
+      --rrc:    #325de9;
+      --gen:    #16C416;
+      --testV:  #d43f3fd3;
+      --wsbk:#a855f7;  /* WorldSBK  — viola come le notizie WSBK dell'index */
+      --wsbk-ssp:#0aa1dd;  /* WorldSSP — blu     */
+      --wsbk-spb:#22c55e;  /* WorldSPB — verde   */
+      --wsbk-wcr:#ff5c7a;  /* WorldWCR — rosa   */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+    /* ══ BASE / BODY ══ */
+    body {
+      background:
+        radial-gradient(1200px 600px at 50% -200px, rgba(232,0,29,.10), transparent 60%),
+        var(--dark);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+
+    /* ══ HEADER ══ */
+    header {
+      position: sticky !important; top: 0 !important; z-index: 200 !important;
+      background: rgba(10,10,10,.82) !important;
+      backdrop-filter: blur(16px) saturate(140%) !important;
+      border-bottom: 1px solid var(--border) !important;
+      box-shadow: 0 1px 0 0 var(--red) !important;
+      display: flex !important; align-items: center !important;
+      justify-content: space-between !important;
+      padding: 0 1.5rem !important; height: 64px !important;
+      flex-wrap: nowrap !important; gap: .8rem !important;
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif !important;
+      font-size: 1.7rem !important; letter-spacing: .1em !important;
+      color: var(--white) !important; text-decoration: none !important;
+      flex-shrink: 0 !important;
+      display: inline-flex; align-items: center; gap: .1em;
+    }
+    .logo span { color: var(--red) !important; }
+    nav {
+      display: flex !important; align-items: center !important;
+      flex: 1 !important; min-width: 0 !important;
+      gap: 0 !important; flex-wrap: nowrap !important;
+      overflow: hidden !important;
+    }
+    nav a {
+      font-family: 'Barlow Condensed', sans-serif !important;
+      font-weight: 600 !important; font-size: .78rem !important;
+      letter-spacing: .08em !important; text-transform: uppercase !important;
+      color: var(--muted) !important; text-decoration: none !important;
+      padding: 0 .7rem !important; height: 64px !important;
+      display: flex !important; align-items: center !important;
+      white-space: nowrap !important; flex-shrink: 1 !important;
+      border-bottom: 2px solid transparent !important;
+      margin-bottom: -1px !important; transition: color .2s, border-color .2s !important;
+      position: relative;
+    }
+    nav a:hover { color: var(--white) !important; }
+    nav a.active {
+      color: var(--white) !important; border-bottom-color: var(--red) !important;
+    }
+    .header-right {
+      display: flex !important; align-items: center !important;
+      gap: .5rem !important; flex-shrink: 0 !important;
+    }
+    #theme-toggle {
+      background: transparent !important; border: 1px solid var(--border) !important;
+      color: var(--muted) !important; cursor: pointer !important;
+      border-radius: 8px !important; padding: .35rem .55rem !important;
+      font-size: .95rem !important; line-height: 1 !important;
+      display: flex !important; align-items: center !important;
+      transition: border-color .2s, color .2s, transform .3s !important;
+    }
+    #theme-toggle:hover { border-color: var(--red) !important; color: var(--white) !important; transform: rotate(20deg) scale(1.1) !important; }
+    #theme-toggle:active { transform: rotate(180deg) scale(.95) !important; }
+    .hamburger {
+      display: none !important; flex-direction: column !important;
+      gap: 5px !important; cursor: pointer !important; padding: .3rem !important;
+    }
+    .hamburger span {
+      display: block !important; width: 22px !important; height: 2px !important;
+      background: var(--white) !important; border-radius: 2px !important;
+    }
+    @media (max-width: 1100px) {
+      nav { display: none !important; }
+      .hamburger { display: flex !important; }
+    }
+    @media (min-width: 1101px) {
+      .hamburger { display: none !important; }
+    }
+    .mobile-menu {
+      display: none; flex-direction: column;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: rgba(10,10,10,.98) !important;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 0 var(--red);
+      padding: .5rem 0; z-index: 199;
+      max-height: calc(100vh - 64px); overflow-y: auto;
+      backdrop-filter: blur(16px);
+    }
+    .mobile-menu.open { display: flex !important; }
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; padding: .85rem 1.5rem;
+      border-bottom: 1px solid var(--border); display: block;
+      transition: color .15s, background .15s;
+    }
+    .mobile-menu a:hover, .mobile-menu a.active {
+      color: var(--white); background: rgba(232,0,29,.08);
+      border-left: 3px solid var(--red); padding-left: calc(1.5rem - 3px);
+    }
+
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative;
+      min-height: 460px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 500px at 80% 20%, rgba(232,0,29,.18), transparent 60%),
+        linear-gradient(135deg, #0a0a0a 0%, #160002 55%, #240006 100%);
+      padding: 3.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 38px,
+        rgba(232,0,29,.035) 38px,
+        rgba(232,0,29,.035) 39px
+      );
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 70%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 70%);
+    }
+    .hero-number {
+      position: absolute; right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(180px, 28vw, 380px);
+      color: rgba(232,0,29,.06);
+      line-height: 1; user-select: none;
+      pointer-events: none;
+      text-shadow: 0 0 60px rgba(232,0,29,.08);
+    }
+    .hero-content { position: relative; max-width: 720px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase;
+      background: rgba(232,0,29,.12); color: var(--red);
+      border: 1px solid rgba(232,0,29,.35);
+      padding: .3rem .7rem; border-radius: 4px;
+      margin-bottom: 1.1rem;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: .92;
+      letter-spacing: .02em;
+      text-shadow: 0 4px 30px rgba(0,0,0,.5);
+    }
+    .hero h1 span { color: var(--red); }
+    .hero p {
+      margin-top: 1.1rem;
+      color: #d4d4d4;
+      font-size: 1.08rem;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+    .hero-actions { margin-top: 1.9rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+
+    /* ══ BUTTONS ══ */
+    .btn {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .95rem; letter-spacing: .08em;
+      text-transform: uppercase; text-decoration: none;
+      padding: .75rem 1.7rem; border-radius: 6px;
+      transition: all .2s ease;
+      cursor: pointer; border: none;
+      position: relative;
+    }
+    .btn-red {
+      background: linear-gradient(135deg, var(--red), #c4001a);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(232,0,29,.28);
+    }
+    .btn-red:hover {
+      background: linear-gradient(135deg, #ff1430, var(--red));
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(232,0,29,.4);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,.02); color: var(--white);
+      border: 1.5px solid #3a3a3a;
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.06); }
+
+
+    /* ══ CATEGORY STRIP ══ */
+    .cats {
+      display: flex; gap: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--mid);
+    }
+    .cat-btn {
+      flex: 1; padding: .95rem 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .98rem; letter-spacing: .1em;
+      text-transform: uppercase; text-align: center;
+      background: transparent; color: var(--muted);
+      border: none; border-right: 1px solid var(--border);
+      cursor: pointer; transition: all .2s;
+      position: relative;
+    }
+    .cat-btn:last-child { border-right: none; }
+    .cat-btn:hover, .cat-btn.active { color: #fff; background: rgba(255,255,255,.03); }
+    .cat-btn.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: currentColor;
+    }
+    .cat-btn[data-cat="motogp"]:hover,
+    .cat-btn[data-cat="motogp"].active { background: var(--gp); color:#fff; }
+    .cat-btn[data-cat="moto2"]:hover,
+    .cat-btn[data-cat="moto2"].active  { background: var(--m2); color: #111; }
+    .cat-btn[data-cat="moto3"]:hover,
+    .cat-btn[data-cat="moto3"].active  { background: var(--m3); }
+    .cat-btn[data-cat="juniorgp"]:hover,
+    .cat-btn[data-cat="juniorgp"].active  { background: var(--jgp); color:#111; }
+    .cat-btn[data-cat="redbullrookiescup"]:hover,
+    .cat-btn[data-cat="redbullrookiescup"].active  { background: var(--rrc); }
+    .cat-btn[data-cat="motomondiale"]:hover,
+    .cat-btn[data-cat="motomondiale"].active  { background: var(--gen); color:#111; }
+    .cat-btn[data-cat="testvalencia"]:hover,
+    .cat-btn[data-cat="testvalencia"].active  { background: var(--testV); }
+
+
+    /* ══ LAYOUT MAIN ══ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    main { padding: 3rem 0; }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: .06em;
+      margin-bottom: 1.6rem;
+      display: flex; align-items: center; gap: .9rem;
+      color: var(--white);
+    }
+    .section-title::before {
+      content: ''; width: 4px; height: 1.1em; background: var(--red); border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+
+    /* ══ NEWS GRID ══ */
+    .news-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 768px) {
+      .news-grid { grid-template-columns: 1fr; }
+    }
+
+    .news-featured {
+      position: relative; overflow: hidden; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform .3s, border-color .25s, box-shadow .3s;
+    }
+    .news-featured:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232,0,29,.5);
+      box-shadow: 0 16px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(232,0,29,.2);
+    }
+    .news-featured .img-placeholder {
+      width: 100%; aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #16000a, #2a000f);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 5rem;
+      color: rgba(232,0,29,.18);
+      overflow: hidden; position: relative;
+    }
+    .news-featured .img-placeholder::after {
+      content: 'MOTO GP';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem; color: rgba(255,255,255,.04);
+      position: absolute; bottom: 10px; right: 10px;
+      letter-spacing: .1em;
+    }
+    .news-featured .body { padding: 1.5rem; }
+    .tag {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .22rem .6rem; border-radius: 4px;
+      margin-bottom: .7rem;
+      border: 1px solid transparent;
+    }
+    .tag-gp  { background: rgba(255,107,53,.12); color: var(--gp);  border-color: rgba(255,107,53,.3); }
+    .tag-m2  { background: rgba(247,166,0,.12); color: var(--m2);   border-color: rgba(247,166,0,.3); }
+    .tag-m3  { background: rgba(0,180,216,.12); color: var(--m3);   border-color: rgba(0,180,216,.3); }
+    .tag-jgp { background: rgba(192,219,38,.12); color: var(--jgp); border-color: rgba(192,219,38,.3); }
+    .tag-rrc { background: rgba(50,93,233,.12);  color: var(--rrc); border-color: rgba(50,93,233,.3); }
+    .tag-gen { background: rgba(22,196,22,.12);  color: var(--gen); border-color: rgba(22,196,22,.3); }
+    .tag-testV { background: rgba(212,63,63,.12); color: var(--testV); border-color: rgba(212,63,63,.3); }
+    .tag-wsbk { background:rgba(168,85,247,.2);  color:#a855f7;border:1px solid rgba(168,85,247,.3)}  /* NUOVO WSBK */
+
+    .news-featured h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.5rem; line-height: 1.22;
+      color: var(--white);
+    }
+    .news-featured p { margin-top: .6rem; color: var(--muted); font-size: .92rem; }
+    .meta { margin-top: .9rem; font-size: .78rem; color: #666; letter-spacing: .03em; }
+
+    .news-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+    .news-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; display: flex; gap: 0;
+      overflow: hidden; cursor: pointer;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .news-card:hover {
+      border-color: rgba(232,0,29,.5);
+      transform: translateX(3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    }
+    .news-card { cursor: pointer; }
+    .news-featured { cursor: pointer; }
+
+
+    /* ══ NEWS MODAL ══ */
+    .news-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .news-modal-overlay.open { display: flex; }
+    .news-modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; max-width: 640px; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      animation: modalIn .25s cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes modalIn { from { transform: translateY(24px) scale(.98); opacity:0; } to { transform: none; opacity:1; } }
+    .nm-header {
+      padding: 1.3rem 1.5rem .9rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .nm-tag { flex-shrink: 0; }
+    .nm-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1.35rem; line-height: 1.3; flex: 1; color: var(--white);
+    }
+    .nm-close {
+      flex-shrink: 0; background: none; border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; border-radius: 8px;
+      width: 30px; height: 30px; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .nm-close:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
+    .nm-body { padding: 1.3rem 1.5rem; }
+    .nm-meta {
+      font-size: .8rem; color: var(--muted); margin-bottom: 1rem;
+      font-family: 'Barlow Condensed', sans-serif; letter-spacing: .04em;
+    }
+    .nm-text { font-size: .96rem; line-height: 1.78; color: #c8c8c8; }
+
+    .news-card .thumb {
+      width: 96px; flex-shrink: 0;
+      background: linear-gradient(135deg, #120014, #1c001e);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: rgba(255,255,255,.06);
+      overflow: hidden;
+    }
+    .news-card .thumb img { width:100%; height:100%; object-fit:cover; }
+    .news-card .body { padding: .85rem; }
+    .news-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600; font-size: 1rem; line-height: 1.3;
+      color: var(--white);
+    }
+    .news-card .meta { font-size: .74rem; }
+
+
+    /* ══ STANDINGS PREVIEW ══ */
+    .standings-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 768px) { .standings-row { grid-template-columns: 1fr; } }
+
+    .standings-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .standings-card:hover { border-color: #3a3a3a; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+    .standings-card .sc-header {
+      padding: .85rem 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .9rem; letter-spacing: .09em;
+      text-transform: uppercase; color: #111;
+    }
+    .sc-header.gp { background: var(--gp); }
+    .sc-header.m2 { background: var(--m2); color: #111; }
+    .sc-header.m3 { background: var(--m3); }
+    .sc-header.jgp { background: var(--jgp); }
+    .sc-header.rrc { background: var(--rrc); color:#fff; }
+    .sc-header.gen { background: var(--gen); }
+    .sc-header.testV { background: var(--testV); color:#fff; }
+
+    .standings-card table { width: 100%; border-collapse: collapse; }
+    .standings-card td, .standings-card th {
+      padding: .65rem 1rem;
+      font-size: 1.02rem; text-align: left;
+    }
+    .standings-card th {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; font-size: .72rem;
+      color: var(--muted); border-bottom: 1px solid var(--border);
+    }
+    .standings-card tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+    .standings-card tbody tr { transition: background .15s; }
+    .standings-card tbody tr:hover { background: rgba(232,0,29,.05); }
+    .pos { color: var(--muted); width: 30px; }
+    .pts { font-weight: 700; color: var(--red); text-align: right; }
+
+
+    /* ══ CALENDAR STRIP ══ */
+    .calendar-strip {
+      display: flex; gap: 1rem; overflow-x: auto;
+      padding-bottom: .5rem; margin-bottom: 3rem;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    }
+    .race-card {
+      flex-shrink: 0; width: 170px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem; cursor: pointer;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .race-card:hover {
+      border-color: #555; transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+    }
+    .race-card.next {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px rgba(232,0,29,.3), 0 10px 24px rgba(232,0,29,.15);
+    }
+    .race-card .rc-round {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .74rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .race-card.next .rc-round { color: var(--red); }
+    .race-card .rc-flag { font-size: 1.9rem; margin: .45rem 0; }
+    .race-card .rc-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; line-height: 1.2;
+      color: var(--white);
+    }
+    .race-card .rc-date { font-size: .74rem; color: var(--muted); margin-top: .3rem; }
+    .race-card .rc-status {
+      margin-top: .55rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .race-card.next .rc-status { color: var(--red); }
+    .race-card.done .rc-status { color: #16C416; }
+
+
+    /* ══ FOOTER ══ */
+    footer {
+      background: var(--mid); border-top: 1px solid var(--border);
+      padding: 2.8rem 1.5rem;
+      text-align: center;
+      font-size: .85rem; color: var(--muted);
+      position: relative;
+    }
+    footer::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+    footer .logo { font-size: 1.5rem; display: block; margin-bottom: .5rem; }
+    footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1rem 0; }
+    footer .socials a {
+      color: var(--muted); text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .85rem; letter-spacing: .06em;
+      text-transform: uppercase; transition: color .2s;
+      padding: .3rem .6rem; border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    footer .socials a:hover { color: var(--red); border-color: var(--border); }
+
+
+    /* ══ LIGHT MODE ══ */
+    [data-theme="light"] {
+      --dark:   #f4f4f4;
+      --mid:    #e8e8e8;
+      --card:   #ffffff;
+      --border: #d0d0d0;
+      --muted:  #555;
+      --white:  #111;
+    }
+    [data-theme="light"] body {
+      background:
+        radial-gradient(1200px 600px at 50% -200px, rgba(232,0,29,.06), transparent 60%),
+        #f4f4f4;
+      color:#111;
+    }
+    [data-theme="light"] header { background: rgba(248,248,248,.85) !important; }
+    [data-theme="light"] nav a { color: #555 !important; }
+    [data-theme="light"] nav a:hover,
+    [data-theme="light"] nav a.active { color: #111 !important; }
+    [data-theme="light"] .hamburger span { background: #111 !important; }
+    [data-theme="light"] .mobile-menu { background: rgba(248,248,248,.98) !important; }
+    [data-theme="light"] .hero {
+      background:
+        radial-gradient(900px 500px at 80% 20%, rgba(232,0,29,.10), transparent 60%),
+        linear-gradient(135deg, #f4f4f4 0%, #ffffff 55%, #ececec 100%);
+      color: #111;
+    }
+    [data-theme="light"] .hero * { color: inherit; }
+    [data-theme="light"] .hero h1,
+    [data-theme="light"] .hero p { color: #111 !important; }
+    [data-theme="light"] .hero h1 span,
+    [data-theme="light"] .hero-badge { color: var(--red) !important; }
+    [data-theme="light"] .hero-badge {
+      background: rgba(232,0,29,.1) !important;
+      border-color: rgba(232,0,29,.25) !important;
+    }
+    [data-theme="light"] .hero-number { color: rgba(232,0,29,.07) !important; }
+    [data-theme="light"] .section-title { color:#111; }
+    [data-theme="light"] .section-title::after { background: linear-gradient(90deg,#d0d0d0,transparent); }
+    [data-theme="light"] .news-featured { color: #111; }
+    [data-theme="light"] .news-featured * { color: inherit; }
+    [data-theme="light"] .news-featured h2,
+    [data-theme="light"] .news-card h3 { color:#111 !important; }
+    [data-theme="light"] .news-card { background:#fff; border-color:#d0d0d0; }
+    [data-theme="light"] .news-card:hover { border-color: rgba(232,0,29,.5); }
+    [data-theme="light"] .nm-text { color:#222 !important; }
+    [data-theme="light"] .nm-title { color:#111 !important; }
+    [data-theme="light"] footer { background:#e8e8e8; border-top-color:#d0d0d0; }
+    [data-theme="light"] footer p { color:#000; }
+    [data-theme="light"] #theme-toggle { background:#fff; border-color:#d0d0d0; color:#000; }
+    [data-theme="light"] #theme-toggle:hover { background:#f0f0f0; color:#111; }
+    [data-theme="light"] .logo { color:#111 !important; }
+    [data-theme="light"] .user-menu { color: #111; }
+    [data-theme="light"] .user-menu * { color: inherit; }
+    [data-theme="light"] .user-menu-item.user-menu-fav { color: #111 !important; }
+
+
+    /* ══ SCROLL TO TOP ══ */
+    #scroll-top-btn {
+      position:fixed; bottom:1.5rem; right:1.5rem; z-index:999;
+      width:42px; height:42px; border-radius:50%;
+      background: linear-gradient(135deg, var(--red), #c4001a); color:#fff; border:none;
+      font-size:1.1rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+      transition:opacity .25s, transform .25s;
+      box-shadow:0 6px 20px rgba(232,0,29,.45);
+    }
+    #scroll-top-btn.visible { opacity:1; pointer-events:all; }
+    #scroll-top-btn:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(232,0,29,.55); }
+
+
+    /* ══ BADGE LIVE ══ */
+    .live-badge {
+      display:inline-flex; align-items:center; gap:.3rem;
+      font-family:'Barlow Condensed',sans-serif; font-size:.7rem;
+      font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      padding:.22rem .6rem; border-radius:4px;
+      background:rgba(247,166,0,.12); color:#f7a600;
+      border:1px solid rgba(247,166,0,.35);
+      vertical-align:middle;
+    }
+    .live-dot {
+      width:6px; height:6px; border-radius:50%;
+      background:#f7a600;
+      animation:livePulse 1.2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(.7); }
+    }
+
+
+    /* ══ COUNTDOWN PROSSIMO GP ══ */
+    .countdown-wrap {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:12px; padding:1.5rem 1.7rem;
+      margin-bottom:2rem; position:relative; overflow:hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    }
+    .countdown-wrap::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--red),#f7a600);
+    }
+    .countdown-header {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:1.1rem; flex-wrap:wrap; gap:.5rem;
+    }
+    .countdown-label {
+      font-family:'Barlow Condensed',sans-serif; font-size:.75rem;
+      font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--red);
+    }
+    .countdown-race {
+      font-family:'Bebas Neue',sans-serif; font-size:1.5rem;
+      letter-spacing:.06em;
+    }
+    .countdown-cells { display:flex; gap:.6rem; flex-wrap:wrap; }
+    .cd-cell {
+      background:var(--mid); border:1px solid var(--border);
+      border-radius:8px; min-width:64px; padding:.55rem .75rem;
+      text-align:center;
+    }
+    .cd-val {
+      font-family:'Bebas Neue',sans-serif; font-size:2.1rem;
+      line-height:1; color:var(--white);
+    }
+    .cd-lbl {
+      font-family:'Barlow Condensed',sans-serif; font-size:.62rem;
+      font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--muted); margin-top:.12rem;
+    }
+
+
+    /* Toast shortcut */
+    #shortcut-toast {
+      position:fixed; bottom:5.5rem; right:1.5rem; z-index:998;
+      background:#1a1a1a; border:1px solid var(--border); border-radius:8px;
+      padding:.6rem 1.1rem; font-family:'Barlow Condensed',sans-serif;
+      font-size:.78rem; color:#aaa; letter-spacing:.04em;
+      opacity:0; transform:translateY(10px);
+      transition:opacity .3s, transform .3s;
+      pointer-events:none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    }
+    #shortcut-toast.show { opacity:1; transform:translateY(0); }
+
+
+    /* Barra progressione stagione */
+    .season-progress-wrap {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:10px; padding:1.1rem 1.4rem; margin-bottom:1.5rem;
+    }
+    .season-progress-header {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:.7rem;
+      font-family:'Barlow Condensed',sans-serif; font-size:.78rem;
+      font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--muted);
+    }
+    .season-progress-header span:last-child { color:var(--red); }
+    .season-progress-track {
+      height:8px; background:var(--mid); border-radius:4px; overflow:hidden;
+    }
+    .season-progress-fill {
+      height:100%; border-radius:4px;
+      background:linear-gradient(90deg, var(--red), #f7a600);
+      transition:width 1s cubic-bezier(.4,0,.2,1);
+      width:0;
+      box-shadow: 0 0 12px rgba(232,0,29,.4);
+    }
+
+
+    /* ══ HEADER OVERRIDE ══ */
+    @media (min-width: 1101px) { }
+    [data-theme="light"] #theme-toggle { border-color: #ccc !important; color: #555 !important; }
+
+    *, *::before, *::after {
+      transition: background-color .25s ease, color .2s ease, border-color .2s ease !important;
+    }
+    .rider-photo, img, video, canvas, svg,
+    nav a, .tag-cat-gp, .tag-cat-m2, .tag-cat-m3, .tag-cat-jgp, .tag-cat-rrc, .tag-cat-gen, .tag-testV {
+      transition: none !important;
+    }
+
+
+    /* Animazione fade-in scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* Top 3 leader */
+    .top3-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 600px) { .top3-wrap { grid-template-columns: 1fr; } }
+    .top3-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1rem 1.1rem;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .top3-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 14px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(232,0,29,.2);
+    }
+    .top3-cat {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+      padding: .2rem .65rem;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .top3-flag { font-size: 2rem; margin: .3rem 0; }
+    .top3-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem; letter-spacing: .04em;
+      line-height: 1.1; margin-bottom: .3rem;
+    }
+    .top3-pts {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.3rem; line-height: 1;
+      color: var(--red);
+    }
+    .top3-pts-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; color: var(--muted);
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .top3-crown {
+      position: absolute; top: .5rem; right: .7rem;
+      font-size: 1.1rem;
+    }
+    .top3-gap {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem; color: var(--muted);
+      margin-top: .25rem;
+    }
+
+
+    /* ══ MENU A TENDINA ══ */
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 8px;
+      padding: .3rem .7rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .78rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      display: flex; align-items: center; gap: .4rem;
+      transition: border-color .15s, color .15s, background .15s;
+      white-space: nowrap;
+    }
+    .nav-dropdown-btn:hover {
+      border-color: var(--red); color: var(--white);
+      background: rgba(232,0,29,.07);
+    }
+    .nav-dropdown-btn.open {
+      border-color: var(--red); color: var(--white);
+      background: rgba(232,0,29,.1);
+    }
+    .nav-dropdown-btn svg { transition: transform .2s; }
+    .nav-dropdown-btn.open svg { transform: rotate(180deg); }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + .5rem); right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-width: 200px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.5);
+      z-index: 400;
+      overflow: hidden;
+      opacity: 0; pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity .18s, transform .18s;
+    }
+    .nav-dropdown-menu.open {
+      opacity: 1; pointer-events: all; transform: translateY(0);
+    }
+    .nav-dropdown-section {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .65rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--muted);
+      padding: .6rem .9rem .2rem;
+    }
+    .nav-dropdown-item {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .55rem .9rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .88rem; letter-spacing: .04em;
+      color: var(--white); text-decoration: none;
+      transition: background .12s, color .12s;
+    }
+    .nav-dropdown-item:hover {
+      background: rgba(232,0,29,.1); color: var(--red);
+    }
+    .nav-dropdown-item.active { color: var(--white); background: rgba(255,255,255,.05); }
+    .nav-dropdown-divider { height: 1px; background: var(--border); margin: .3rem 0; }
+    .nav-dropdown-item-icon {
+      font-size: .9rem; width: 18px; text-align: center; flex-shrink: 0;
+    }
+    [data-theme="light"] .nav-dropdown-menu {
+      box-shadow: 0 12px 40px rgba(0,0,0,.15);
+    }
+
+
+    /* ══ SISTEMA LOGIN ══ */
+    .auth-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 8px;
+      padding: .3rem .7rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .78rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      transition: border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .auth-btn:hover { border-color: var(--red); color: var(--white); }
+
+    .user-avatar-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #c4001a);
+      color: #fff; border: none; cursor: pointer;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .85rem; letter-spacing: .04em;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 12px rgba(232,0,29,.3);
+    }
+    .user-avatar-btn:hover { transform: scale(1.1); box-shadow: 0 6px 16px rgba(232,0,29,.45); }
+    .user-fav-badge {
+      position: absolute; top: -5px; right: -5px;
+      background: #f7a600; color: #000;
+      border-radius: 50%;
+      width: 14px; height: 14px;
+      font-size: .55rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .auth-modal-overlay {
+      position: fixed; inset: 0; z-index: 800;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s;
+    }
+    .auth-modal-overlay.open { opacity: 1; pointer-events: all; }
+    .auth-modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%; max-width: 360px;
+      margin: 1rem;
+      transform: translateY(-14px);
+      transition: transform .25s cubic-bezier(.2,.8,.2,1);
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    }
+    .auth-modal-overlay.open .auth-modal { transform: translateY(0); }
+    .auth-modal-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem; letter-spacing: .06em;
+      margin-bottom: 1.4rem;
+    }
+    .auth-modal-title span { color: var(--red); }
+    .auth-field { margin-bottom: .9rem; }
+    .auth-field label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .35rem;
+    }
+    .auth-field input {
+      width: 100%; box-sizing: border-box;
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .95rem;
+      padding: .6rem .85rem;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .auth-field input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(232,0,29,.12);
+    }
+    .auth-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--red), #c4001a);
+      color: #fff; border: none; border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .95rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .7rem; cursor: pointer;
+      margin-top: .4rem;
+      transition: background .15s, transform .15s, box-shadow .15s;
+      box-shadow: 0 6px 18px rgba(232,0,29,.28);
+    }
+    .auth-submit:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(232,0,29,.4); }
+    .auth-switch {
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .82rem; color: var(--muted);
+      margin-top: .8rem;
+    }
+    .auth-switch a {
+      color: var(--red); cursor: pointer; text-decoration: none;
+    }
+    .auth-switch a:hover { text-decoration: underline; }
+    .auth-error {
+      background: rgba(232,0,29,.1);
+      border: 1px solid rgba(232,0,29,.3);
+      border-radius: 8px;
+      padding: .5rem .75rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .82rem; color: #ff6b6b;
+      margin-bottom: .8rem;
+      display: none;
+    }
+    .auth-close {
+      position: absolute; top: .8rem; right: .9rem;
+      background: none; border: none;
+      color: var(--muted); font-size: 1.1rem;
+      cursor: pointer; line-height: 1;
+      transition: color .2s, transform .2s;
+    }
+    .auth-close:hover { color: var(--red); transform: rotate(90deg); }
+
+
+    /* Menu utente dropdown */
+    .user-menu-wrap { position: relative; }
+    .user-menu {
+      position: absolute; top: calc(100% + .5rem); right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-width: 200px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.5);
+      z-index: 500;
+      overflow: hidden;
+      opacity: 0; pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity .18s, transform .18s;
+    }
+    .user-menu.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .user-menu-header {
+      padding: .85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .user-menu-name { font-weight: 700; font-size: 1rem; color: var(--white); }
+    .user-menu-sub { font-size: .75rem; color: var(--muted); margin-top: .1rem; }
+    .user-menu-item {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .6rem 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .88rem; font-weight: 700;
+      color: var(--white); text-decoration: none;
+      cursor: pointer; transition: background .12s, color .12s;
+    }
+    .user-menu-item:hover { background: rgba(232,0,29,.1); color: var(--red); }
+    .user-menu-item.logout { color: #ff6b6b; }
+    .user-menu-divider { height: 1px; background: var(--border); margin: .3rem 0; }
+    .user-menu-section {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted);
+      padding: .4rem .9rem .2rem;
+    }
+    .user-menu-fav {
+      font-size: .82rem !important;
+      padding: .4rem .9rem !important;
+      color: var(--white) !important;
+    }
+    .user-menu-fav:hover { color: var(--red) !important; }
+
+
+    /* Stella preferiti */
+    .fav-star {
+      background: none; border: none;
+      font-size: 1.1rem; cursor: pointer;
+      opacity: .4; transition: opacity .2s, transform .2s;
+      padding: 0; line-height: 1;
+    }
+    .fav-star:hover { opacity: .8; transform: scale(1.2); }
+    .fav-star.active { opacity: 1; }
+
+    .favs-section {
+      background: rgba(247,166,0,.06);
+      border: 1px solid rgba(247,166,0,.25);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 2rem;
+    }
+    .favs-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem; letter-spacing: .06em;
+      color: #f7a600; margin-bottom: .8rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .favs-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .fav-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: .35rem .85rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .82rem; font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      transition: border-color .15s, color .15s;
+    }
+    .fav-chip:hover { border-color: var(--red); color: var(--red); }
+
+
+    /* ══ WELCOME MODAL ══ */
+    .welcome-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    .welcome-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .welcome-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      max-width: 420px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: center;
+      transform: translateY(24px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      position: relative;
+      margin: auto;
+    }
+    .welcome-overlay.open .welcome-box { transform: translateY(0); }
+
+    .welcome-close-btn {
+      position: absolute; top: 0.5rem; right: 0.5rem;
+      background: transparent; border: none;
+      color: var(--muted); font-size: 1.2rem; cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1; padding: 8px; z-index: 10;
+      border-radius: 6px;
+    }
+    .welcome-close-btn:hover { color: var(--red); transform: rotate(90deg); }
+
+    .welcome-emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; animation: bounce 2s infinite; }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-10px);}
+      60% {transform: translateY(-5px);}
+    }
+
+    .welcome-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 0.05em;
+      color: var(--white); margin: 0 0 0.5rem 0;
+    }
+    .welcome-text {
+      font-family: 'Barlow', sans-serif;
+      color: var(--muted); font-size: 0.9rem; line-height: 1.6;
+      margin: 0 0 1.5rem 0;
+    }
+    .welcome-actions { display: flex; flex-direction: column; gap: 0.8rem; }
+    .w-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.85rem; border-radius: 8px; cursor: pointer;
+      transition: all 0.2s; text-decoration: none; display: block;
+      text-align: center; font-size: 1rem;
+    }
+    .w-btn-primary {
+      background: linear-gradient(135deg, var(--red), #c4001a);
+      color: #fff; border: none;
+      box-shadow: 0 6px 18px rgba(232,0,29,.28);
+    }
+    .w-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(232,0,29,.4); }
+    .w-btn-secondary {
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .w-btn-secondary:hover { color: var(--white); border-color: var(--white); }
+
+    [data-theme="light"] .welcome-overlay { background: rgba(255, 255, 255, 0.85); }
+    [data-theme="light"] .welcome-box {
+      background: #fff; border-color: #e0e0e0;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+    [data-theme="light"] .welcome-title { color: #111; }
+    [data-theme="light"] .welcome-text { color: #666; }
+    [data-theme="light"] .w-btn-secondary { color: #666; border-color: #ddd; }
+    [data-theme="light"] .w-btn-secondary:hover { color: #111; border-color: #111; }
+
+/* ══════════ PAGE-SPECIFIC classifica-jgprcc (sopra la base) ══════════ */
+
+/* ═══ variabili page-specific (le altre sono nella base) ═══ */
+:root {
+  --jgp-m2: #f7a600;   /* JuniorGP Moto2 */
+  --jgp-m3: #00b4d8;   /* JuniorGP Moto3 */
+  --jgp-m4: #ff6b35;   /* JuniorGP Moto4 */
+}
+/* ── PAGE HERO ── */
+    .page-hero {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0015 60%, #0a0a0a 100%);
+      padding: 3rem 2rem; text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1;
+      letter-spacing: .02em; margin-bottom: .5rem;
+    }
+    .page-hero h1 span { color: var(--red); }
+    .page-hero p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* ── LAYOUT MAIN ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+     /* ── BOTTONE TORNA HOME ── */
+    .back-home-wrap {
+      text-align: center; margin-bottom: 2rem;
+    }
+    .btn-red {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .95rem;
+      letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+      padding: .7rem 1.6rem; border-radius: 3px; transition: all .2s;
+      cursor: pointer; border: none; color: #fff; background: var(--red);
+    }
+    .btn-red:hover { background: #c4001a; transform: translateY(-2px); }
+
+    /* ── TABS CATEGORIE ── */
+    .cat-tabs {
+      display: flex; gap: 0; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1; padding: .5rem .5rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1rem;
+      letter-spacing: .06em; text-transform: uppercase; text-align: center;
+      background: transparent; color: var(--muted); border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; transition: all .2s; white-space: nowrap; margin-bottom: -2px;
+    }
+    .tab-btn:hover { color: var(--white); }
+    .tab-btn.active { color: var(--white); }
+    .tab-btn[data-cat="rrc"].active { border-bottom-color: var(--rrc); color: var(--rrc); }
+    .tab-btn[data-cat="jgp_m2"].active { border-bottom-color: var(--jgp-m2); color: var(--jgp-m2); }
+    .tab-btn[data-cat="jgp_m3"].active { border-bottom-color: var(--jgp-m3); color: var(--jgp-m3); }
+    .tab-btn[data-cat="jgp_m4"].active { border-bottom-color: var(--jgp-m4); color: var(--jgp-m4); }
+    .tab-btn[data-cat="sbk"].active { border-bottom-color: var(--wsbk); color: var(--wsbk); }
+    .tab-btn[data-cat="ssp"].active { border-bottom-color: var(--wsbk-ssp); color: var(--wsbk-ssp); }
+    .tab-btn[data-cat="spb"].active { border-bottom-color: var(--wsbk-spb); color: var(--wsbk-spb); }
+    .tab-btn[data-cat="wcr"].active { border-bottom-color: var(--wsbk-wcr); color: var(--wsbk-wcr); }
+
+    /* ── STANDINGS CARD ── */
+    .standings-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden; display: none;
+      animation: fadeIn .3s ease;
+    }
+    .standings-card.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .standings-card .sc-header {
+      padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: .04em;
+    }
+    .standings-card .sc-header.rrc { background: rgba(50,93,233,.1); color: var(--rrc); border-bottom: 2px solid var(--rrc); }
+    .standings-card .sc-header.jgp_m2 { background: rgba(247,166,0,.1); color: var(--jgp-m2); border-bottom: 2px solid var(--jgp-m2); }
+    .standings-card .sc-header.jgp_m3 { background: rgba(0,180,216,.1); color: var(--jgp-m3); border-bottom: 2px solid var(--jgp-m3); }
+    .standings-card .sc-header.jgp_m4 { background: rgba(255,107,53,.1); color: var(--jgp-m4); border-bottom: 2px solid var(--jgp-m4); }
+    .standings-card .sc-header.sbk { background: rgba(168,85,247,.12); color: var(--wsbk); border-bottom: 2px solid var(--wsbk); }
+    .standings-card .sc-header.ssp { background: rgba(10,161,221,.12); color: var(--wsbk-ssp); border-bottom: 2px solid var(--wsbk-ssp); }
+    .standings-card .sc-header.spb { background: rgba(34,197,94,.12); color: var(--wsbk-spb); border-bottom: 2px solid var(--wsbk-spb); }
+    .standings-card .sc-header.wcr { background: rgba(255,92,122,.12); color: var(--wsbk-wcr); border-bottom: 2px solid var(--wsbk-wcr); }
+
+    /* ── BARRA PROGRESSIONE STAGIONE ── */
+    .season-progress-wrap {
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      background: var(--mid);
+    }
+    .season-progress-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: .6rem; font-family: 'Barlow Condensed', sans-serif; font-size: .8rem;
+      font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    }
+    .season-progress-track {
+      height: 6px; background: var(--card); border-radius: 4px; overflow: hidden;
+    }
+    .season-progress-fill {
+      height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(.4,0,.2,1); width: 0;
+    }
+    .standings-card.rrc .season-progress-fill { background: linear-gradient(90deg, var(--rrc), #8ab1ff); }
+    .standings-card.jgp_m2 .season-progress-fill { background: linear-gradient(90deg, var(--jgp-m2), #ffd966); }
+    .standings-card.jgp_m3 .season-progress-fill { background: linear-gradient(90deg, var(--jgp-m3), #66d9ff); }
+    .standings-card.jgp_m4 .season-progress-fill { background: linear-gradient(90deg, var(--jgp-m4), #ff9c66); }
+    .standings-card.sbk .season-progress-fill { background: linear-gradient(90deg, var(--wsbk), #d8b4fe); }
+    .standings-card.ssp .season-progress-fill { background: linear-gradient(90deg, var(--wsbk-ssp), #7dd3fc); }
+    .standings-card.spb .season-progress-fill { background: linear-gradient(90deg, var(--wsbk-spb), #bbf7d0); }
+    .standings-card.wcr .season-progress-fill { background: linear-gradient(90deg, var(--wsbk-wcr), #fecdd3); }
+
+    /* ── TOP 3 PODIO CARD ── */
+    .podium-wrap {
+      display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 1rem;
+      padding: 2rem 1.5rem 1.5rem; align-items: flex-end; background: var(--card);
+    }
+    .podium-card {
+      background: var(--mid); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.2rem 1rem; text-align: center; position: relative; transition: transform .2s;
+    }
+    .podium-card:hover { transform: translateY(-5px); border-color: #555; }
+    .podium-card.pos-2 { order: 1; }
+    .podium-card.pos-1 { order: 2; transform: translateY(-15px); }
+    .podium-card.pos-3 { order: 3; }
+    .podium-card.pos-1:hover { transform: translateY(-20px); }
+
+    .podium-rank {
+      font-family: 'Bebas Neue', sans-serif; font-size: 3rem; opacity: 0.15;
+      position: absolute; top: 0.5rem; left: 50%; transform: translateX(-50%); line-height: 1;
+    }
+    .podium-flag { font-size: 2.5rem; display: block; margin-bottom: .5rem; position: relative; z-index: 1; }
+    .podium-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: .2rem; position: relative; z-index: 1; }
+    .podium-team { font-size: .75rem; color: var(--muted); margin-bottom: .8rem; position: relative; z-index: 1; }
+    .podium-pts { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1; position: relative; z-index: 1; }
+    .podium-pts-label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+
+    .standings-card.rrc .podium-card.pos-1 { border-top: 4px solid var(--rrc); }
+    .standings-card.rrc .podium-pts { color: var(--rrc); }
+    .standings-card.jgp_m2 .podium-card.pos-1 { border-top: 4px solid var(--jgp-m2); }
+    .standings-card.jgp_m2 .podium-pts { color: var(--jgp-m2); }
+    .standings-card.jgp_m3 .podium-card.pos-1 { border-top: 4px solid var(--jgp-m3); }
+    .standings-card.jgp_m3 .podium-pts { color: var(--jgp-m3); }
+    .standings-card.jgp_m4 .podium-card.pos-1 { border-top: 4px solid var(--jgp-m4); }
+    .standings-card.jgp_m4 .podium-pts { color: var(--jgp-m4); }
+
+    @media (max-width: 600px) {
+      .podium-wrap { grid-template-columns: 1fr; gap: .8rem; padding: 1.5rem 1rem; }
+      .podium-card.pos-1 { order: 1; transform: none; }
+      .podium-card.pos-2 { order: 2; }
+      .podium-card.pos-3 { order: 3; }
+      .podium-card.pos-1:hover { transform: translateY(-5px); }
+    }
+
+    /* ── BARRA RICERCA PILOTI ── */
+    .search-wrap {
+      padding: 1rem 1.5rem; background: var(--mid); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .search-input {
+      flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      color: var(--white); padding: .5rem .8rem; font-family: 'Barlow', sans-serif; font-size: .9rem;
+      outline: none; transition: border-color .15s;
+    }
+    .search-input:focus { border-color: var(--red); }
+    .search-input::placeholder { color: var(--muted); }
+    .search-label { font-family: 'Barlow Condensed', sans-serif; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+
+    /* ── TABELLA CLASSIFICA ── */
+    .standings-table-wrap { overflow-x: auto; }
+    .standings-card table { width: 100%; border-collapse: collapse; }
+    .standings-card th, .standings-card td { padding: .8rem 1.5rem; text-align: left; font-size: .95rem; }
+    .standings-card th {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase; font-size: .75rem;
+      color: var(--muted); border-bottom: 1px solid var(--border);
+    }
+    .standings-card tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+    .standings-card tbody tr:hover td { background: rgba(255,255,255,.02); }
+    
+    /* Evidenziazione Top 5 */
+    .standings-card tr.top-5 td { background: rgba(255,255,255,.03); }
+    .standings-card tr.top-5:hover td { background: rgba(255,255,255,.05); }
+
+    .pos { color: var(--muted); width: 40px; font-weight: 700; text-align: center; }
+    .pts { font-weight: 700; text-align: right; width: 80px; }
+    .gap { text-align: right; width: 80px; color: var(--muted); font-size: .85rem; }
+    
+    .standings-card.rrc .pts { color: var(--rrc); }
+    .standings-card.jgp_m2 .pts { color: var(--jgp-m2); }
+    .standings-card.jgp_m3 .pts { color: var(--jgp-m3); }
+    .standings-card.jgp_m4 .pts { color: var(--jgp-m4); }
+
+    .rider-cell { display: flex; align-items: center; gap: .8rem; }
+    .rider-flag { font-size: 1.2rem; }
+    .rider-team { font-size: .8rem; color: var(--muted); display: block; }
+
+    [data-theme="light"] .page-hero { background: linear-gradient(135deg, #fff 0%, #ffe8e8 60%, #fff0f0 100%); }
+    [data-theme="light"] tr:hover td { background: rgba(0,0,0,.02); }
+    [data-theme="light"] .season-progress-track { background: #e0e0e0; }
+    [data-theme="light"] .podium-card { background: #f0f0f0; }
+    [data-theme="light"] .search-input { background: #fff; border-color: #d0d0d0; color: #111; }
+    [data-theme="light"] tr.top-5 td { background: rgba(0,0,0,.03); }
+
+/* ── DUE TABELLE AFFIANCATE ── */
+.standings-tables-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 0 1rem 1rem;
+  background: var(--card);
+}
+
+.standings-table-column {
+  min-width: 0;
+}
+
+.standings-table-column .standings-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.standings-table-column table {
+  width: 100%;
+}
+
+/* Riduciamo leggermente il padding per far stare bene le due tabelle */
+.standings-table-column th,
+.standings-table-column td {
+  padding: .7rem .8rem;
+}
+
+/* Mobile: torna automaticamente a una colonna */
+@media (max-width: 800px) {
+  .standings-tables-grid {
+    grid-template-columns: 1fr;
+  }
+}
+footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1rem 0; }
+    footer .socials a {
+      color: var(--muted); text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .85rem; letter-spacing: .06em;
+      text-transform: uppercase; transition: color .2s;
+    }
+    footer .socials a:hover { color: var(--white); }
+/* =========================================================
+   LAYOUT CLASSIFICHE + CAMPIONI
+   ========================================================= */
+
+rankings-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 250px;
+  gap: 1rem;
+  align-items: start;
+}
+
+.rankings-main {
+  min-width: 0;
+}
+
+.champions-sidebar {
+  position: sticky;
+  top: 80px;
+  min-width: 0;
+}
+
+/* =========================================================
+   BOX CAMPIONI
+   ========================================================= */
+
+.champions-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.champions-box-header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    rgba(232,0,29,.12),
+    transparent
+  );
+}
+
+.champions-box-header > span {
+  font-size: 1.5rem;
+}
+
+.champions-box-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: .05em;
+  line-height: 1;
+}
+
+.champions-box-header p {
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-top: .2rem;
+}
+
+
+/* =========================================================
+   SINGOLO CAMPIONE
+   ========================================================= */
+
+.champion-card {
+  position: relative;
+  padding: 1.3rem 1rem 1.15rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  transition: background .2s, transform .2s;
+}
+
+.champion-card:last-child {
+  border-bottom: none;
+}
+
+.champion-card:hover {
+  background: rgba(255,255,255,.025);
+}
+
+.champion-year {
+  position: absolute;
+  right: -.2rem;
+  top: .1rem;
+
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.8rem;
+  line-height: 1;
+
+  opacity: .035;
+  pointer-events: none;
+}
+
+.champion-trophy {
+  font-size: 1.8rem;
+  margin-bottom: .35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.champion-category {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.champion-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.55rem;
+  line-height: 1.05;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.champion-team {
+  color: var(--muted);
+  font-size: .75rem;
+  margin-top: .35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.champion-detail {
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .7rem;
+  margin-top: .5rem;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   COLORI CATEGORIE
+   ========================================================= */
+
+.champion-card.moto-2 {
+  border-top: 3px solid var(--jgp-m2);
+}
+
+.champion-card.moto-2 .champion-category {
+  color: var(--jgp-m2);
+}
+
+.champion-card.moto-3 {
+  border-top: 3px solid var(--jgp-m3);
+}
+
+.champion-card.moto-3 .champion-category {
+  color: var(--jgp-m3);
+}
+
+.champion-card.moto-4 {
+  border-top: 3px solid var(--jgp-m4);
+}
+
+.champion-card.moto-4 .champion-category {
+  color: var(--jgp-m4);
+}
+
+.champion-card.rrc {
+  border-top: 3px solid var(--rrc);
+}
+
+.champion-card.rrc .champion-category {
+  color: var(--rrc);
+}
+.champion-card.cat-sbk { border-top: 3px solid var(--wsbk); }
+.champion-card.cat-sbk .champion-category { color: var(--wsbk); }
+.champion-card.cat-ssp { border-top: 3px solid var(--wsbk-ssp); }
+.champion-card.cat-ssp .champion-category { color: var(--wsbk-ssp); }
+.champion-card.cat-spb { border-top: 3px solid var(--wsbk-spb); }
+.champion-card.cat-spb .champion-category { color: var(--wsbk-spb); }
+.champion-card.cat-wcr { border-top: 3px solid var(--wsbk-wcr); }
+.champion-card.cat-wcr .champion-category { color: var(--wsbk-wcr); }
+
+
+/* =========================================================
+   NAVIGAZIONE SEZIONE: CLASSIFICHE | CALENDARIO | RISULTATI | NOTIZIE
+   ========================================================= */
+
+.section-nav {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .45rem;
+  margin: 1.5rem auto 0;
+  max-width: 1140px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-nav-btn {
+  flex: 1 1 0;
+  min-width: max-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .6rem .9rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--muted);
+  font-family: var(--font-condensed);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .15s, background .15s, border-color .15s;
+}
+
+.section-nav-btn:hover {
+  color: var(--white);
+  background: rgba(255,255,255,.04);
+}
+
+.section-nav-btn.active {
+  color: var(--white);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* ══ pannelli vista ══ */
+.view-panel { display: none; min-width: 0; }
+.view-panel.active { display: block; animation: fadeUp .25s ease; }
+
+/* la barra di navigazione sezione deve restare VISIBLE sotto i 1100px:
+   la regola globale "nav{display:none}" vale per il menu header desktop,
+   NON per questa barra (fix: visibilita' sempre, scroll orizzontale) */
+nav.section-nav { display: flex !important; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   VISTA CALENDARIO: due blocchi separati
+   ========================================================= */
+
+.subpage-intro { margin-bottom: 1.2rem; }
+.subpage-intro h2 {
+  font-family: var(--font-condensed);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.subpage-intro h2 span { color: var(--red); }
+.subpage-intro p { color: var(--muted); font-size: .92rem; margin-top: .25rem; }
+
+.cal-block { margin-bottom: 1.4rem; }
+
+.cal-block-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1rem;
+  border-radius: 8px 8px 0 0;
+  font-family: var(--font-condensed);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.cal-block-title.junior { background: linear-gradient(135deg, #3a7bd5, #1d4f8f); }
+.cal-block-title.rookies { background: linear-gradient(135deg, var(--rrc), #7a1f47); }
+
+.cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+.cal-table thead { display: table; width: 100%; table-layout: fixed; }
+.cal-table tbody { display: table; width: 100%; table-layout: fixed; }
+.cal-table th {
+  text-align: left;
+  padding: .6rem .8rem;
+  font-family: var(--font-condensed);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.cal-table td {
+  padding: .65rem .8rem;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-table tr:last-child td { border-bottom: none; }
+.cal-table tr.done td { background: rgba(46,204,113,.05); }
+
+.cal-round { font-weight: 800; color: var(--red); font-family: var(--font-condensed); }
+.cal-date { color: var(--muted); font-size: .85rem; }
+.cal-badge {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border-radius: 4px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.cal-badge.done { background: rgba(46,204,113,.14); color: #2ecc71; }
+.cal-badge.upcoming { background: rgba(232,0,29,.12); color: var(--red); }
+
+/* =========================================================
+   VISTA RISULTATI
+   ========================================================= */
+
+.res-ctrl { display: flex; gap: .4rem; margin: 0 0 1.1rem; flex-wrap: wrap; }
+.res-tab {
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-family: var(--font-condensed);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .15s;
+}
+.res-tab:hover { color: var(--white); border-color: var(--white); }
+.res-tab.active { background: var(--red); border-color: var(--red); color: var(--white); }
+
+.res-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.res-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .8rem 1rem;
+  background: rgba(255,255,255,.03);
+  border-bottom: 1px solid var(--border);
+}
+.res-card-header .res-gp {
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.res-card-header .res-gp small { color: var(--muted); font-weight: 600; text-transform: none; }
+.res-cat-tag {
+  display: inline-block;
+  padding: .2rem .6rem;
+  border-radius: 4px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.res-cat-tag.m2 { background: rgba(232,160,32,.14); color: #e8a020; }
+.res-cat-tag.m3 { background: rgba(58,123,213,.16); color: #5aa7ff; }
+.res-cat-tag.m4 { background: rgba(0,200,150,.14); color: #00c896; }
+.res-cat-tag.rrc { background: rgba(200,40,80,.18); color: #ff5c7a; }
+.res-cat-tag.sbk { background: rgba(168,85,247,.18); color: #c084fc; }
+.res-cat-tag.ssp { background: rgba(10,161,221,.18); color: #4dc3f2; }
+.res-cat-tag.spb { background: rgba(34,197,94,.18); color: #4ade80; }
+.res-cat-tag.wcr { background: rgba(255,92,122,.18); color: #ff8fa3; }
+
+.res-race {
+  display: grid;
+  grid-template-columns: minmax(0, 84px) minmax(0, 1fr);
+  align-items: center;
+  gap: .8rem;
+  padding: .7rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.res-race:last-child { border-bottom: none; }
+.res-race-label {
+  font-family: var(--font-condensed);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding: .35rem 0;
+  border-radius: 4px;
+  background: rgba(255,255,255,.04);
+}
+.res-winner { display: flex; align-items: center; gap: .55rem; min-width: 0; flex-wrap: wrap; }
+.res-winner .w-flag { font-size: 1.1rem; }
+.res-winner .w-name { font-weight: 700; color: var(--white); font-size: .95rem; }
+[data-theme="light"] .res-winner .w-name,
+[data-theme="light"] .res-podium-row .w-name { color: #111; }
+[data-theme="light"] .res-podium-row .w-team { color: #666; }
+.res-podium-row .w-name { font-weight: 700; color: var(--white); font-size: .95rem; }
+.res-winner .w-team { color: var(--muted); font-size: .78rem; }
+
+/* ══ PODIO (P1/P2/P3 con medaglie) nella riga gara ══ */
+.res-podium-row { display: flex; align-items: center; gap: .55rem; min-width: 0; flex-wrap: wrap; width: 100%; }
+.res-podium-row .p-medal { font-size: 1rem; line-height: 1; }
+.res-podium-row .w-name { font-weight: 700; color: var(--white); font-size: .95rem; }
+.res-podium-row .w-team { color: var(--muted); font-size: .78rem; }
+
+/* gara con classifica completa: riga cliccabile */
+.res-race-clickable { cursor: pointer; transition: background .15s; position: relative; }
+.res-race-clickable:hover { background: rgba(255,255,255,.05); }
+.res-more-hint {
+  display: inline-flex; align-items: center; gap: .3rem;
+  margin-left: auto; padding-left: .6rem;
+  color: var(--red); font-family: var(--font-condensed);
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ══ OVERLAY CLASSIFICA COMPLETA GARA ══ */
+#raceResultsModal { z-index: 1000; }
+.rr-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  width: min(720px, 92vw); max-height: 86vh;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.rr-body { padding: 1rem 1.4rem; overflow-y: auto; }
+.rr-table { width: 100%; border-collapse: collapse; }
+.rr-table th {
+  font-family: var(--font-condensed); font-size: .7rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); text-align: left;
+  padding: .5rem .6rem; border-bottom: 1px solid var(--border); background: var(--mid);
+}
+.rr-table td { padding: .5rem .6rem; border-bottom: 1px solid var(--border); color: var(--white); font-size: .88rem; }
+.rr-table tbody tr:last-child td { border-bottom: none; }
+.rr-pos { font-family: var(--font-condensed); font-weight: 700; width: 42px; }
+.rr-pos.first { color: #ffd700; }
+.rr-pos.second { color: #c0c0c0; }
+.rr-pos.third { color: #cd7f32; }
+.rr-flag { font-size: 1.05rem; width: 30px; }
+.rr-name { font-weight: 700; }
+.rr-team { color: var(--muted); font-size: .78rem; }
+.rr-gap { color: var(--muted); font-size: .8rem; text-align: right; white-space: nowrap; }
+[data-theme="light"] .rr-table th { background: #f2f2f2; }
+[data-theme="light"] .rr-table td { color: #111; }
+[data-theme="light"] .rr-box { background: #fff; border-color: #d0d0d0; }
+[data-theme="light"] .res-race-clickable:hover { background: rgba(0,0,0,.04); }
+
+
+/* =========================================================
+   VISTA NOTIZIE: archivio con filtro
+   ========================================================= */
+
+.news-filter { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.cat-tab {
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-family: var(--font-condensed);
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .15s;
+}
+.cat-tab:hover { color: var(--white); border-color: var(--white); }
+.cat-tab.active { background: var(--red); border-color: var(--red); color: var(--white); }
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.news-grid .news-card-full { animation: fadeUp .25s ease; }
+
+/* card completa riusata dal layout di notizie.html */
+.news-card-full {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+  display: flex;
+  flex-direction: column;
+}
+.news-card-full:hover { border-color: #555; transform: translateY(-3px); }
+
+.ncf-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #100010, #1a001a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.ncf-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ncf-img-gen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  padding: 1rem;
+}
+.ncf-img-gen-cat {
+  font-family: var(--font-condensed);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+.ncf-img-gen-icon { font-size: 1.8rem; }
+.ncf-img-gen-title {
+  font-family: var(--font-condensed);
+  font-size: .8rem;
+  font-weight: 600;
+  text-align: center;
+  max-width: 90%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ncf-img-gen-date { font-size: .68rem; opacity: .6; }
+
+.ncf-body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.ncf-body .tag {
+  align-self: flex-start;
+  padding: .18rem .55rem;
+  border-radius: 4px;
+  font-family: var(--font-condensed);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tag-jgp { background: rgba(192,219,38,.12); color: #c0db26; }
+.tag-rrc { background: rgba(50,93,233,.12); color: #325de9; }
+.tag-sbk { background: rgba(168,85,247,.2); color: #a855f7; }
+.tag-sbk.ssp { background: rgba(10,161,221,.18); color: #0aa1dd; }
+.tag-sbk.spb { background: rgba(34,197,94,.18); color: #22c55e; }
+.tag-sbk.wcr { background: rgba(255,92,122,.18); color: #ff5c7a; }
+[data-theme="light"] .tag-sbk,
+[data-theme="light"] .tag-sbk.ssp,
+[data-theme="light"] .tag-sbk.spb,
+[data-theme="light"] .tag-sbk.wcr { filter: none; }
+.ncf-title { font-weight: 700; color: var(--white); font-size: .98rem; line-height: 1.25; }
+.ncf-desc { color: var(--muted); font-size: .84rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ncf-meta { color: var(--muted); font-size: .74rem; margin-top: auto; }
+
+.no-results { color: var(--muted); text-align: center; padding: 2rem 0; font-size: .95rem; }
+
+/* =========================================================
+   COLONNA DESTRA: ULTIME NOTIZIE (stile Test Valencia)
+   ========================================================= */
+
+.news-sidebar { position: sticky; top: 80px; min-width: 0; align-self: start; }
+
+.news-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.news-box-header { display: flex; flex-direction: column; gap: .15rem; padding-bottom: .8rem; border-bottom: 2px solid var(--red); margin-bottom: .9rem; }
+.news-box-header h2 {
+  font-family: var(--font-condensed);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.news-box-header p { color: var(--muted); font-size: .78rem; }
+
+.latest-news-item {
+  display: block;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.latest-news-item:last-of-type { border-bottom: none; }
+
+.lni-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #100010, #1a001a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lni-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lni-cat {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  padding: .12rem .45rem;
+  border-radius: 4px;
+  font-family: var(--font-condensed);
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: rgba(10,10,10,.75);
+  backdrop-filter: blur(4px);
+}
+.lni-cat.jgp { background: rgba(192,219,38,.85); }
+.lni-cat.rrc { background: rgba(50,93,233,.85); }
+.lni-cat.sbk { background: rgba(168,85,247,.85); }
+.lni-cat.ssp { background: rgba(10,161,221,.85); }
+.lni-cat.spb { background: rgba(34,197,94,.85); }
+.lni-cat.wcr { background: rgba(255,92,122,.85); }
+.lni-title {
+  font-weight: 700;
+  color: var(--white);
+  font-size: .92rem;
+  line-height: 1.3;
+  margin-top: .55rem;
+}
+.latest-news-item:hover .lni-title { color: var(--red); }
+.lni-date { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .74rem; margin-top: .3rem; }
+
+.all-news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .9rem;
+  padding: .55rem .9rem;
+  width: 100%;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: var(--font-condensed);
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: background .15s, color .15s;
+}
+.all-news-link:hover { background: var(--red); color: var(--white); }
+
+/* ══ stato vuoto colonna notizie ══ */
+.lni-empty {
+  color: var(--muted);
+  font-size: .85rem;
+  padding: 1.2rem 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ══ OVERLAY "MOSTRA TUTTE" — lista notizie (stile Test Valencia) ══ */
+#newsListModal { z-index: 1000; }
+.nl-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  width: min(900px, 92vw); max-height: 86vh;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.nl-header {
+  padding: 1rem 1.4rem; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0; gap: 1rem;
+}
+.nl-title {
+  font-family: var(--font-condensed); font-size: 1.4rem; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--white); line-height: 1.1;
+}
+.nl-count { color: var(--muted); font-size: .78rem; margin-top: .15rem; }
+.nl-grid {
+  padding: 1rem 1.4rem; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-auto-rows: max-content; gap: .9rem;
+}
+.nl-card {
+  background: var(--mid); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; transition: border-color .15s, transform .15s;
+}
+.nl-card:hover { border-color: var(--red); transform: translateY(-2px); }
+.nl-card .nl-thumb {
+  height: 120px; background: var(--mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; overflow: hidden;
+}
+.nl-card .nl-body { padding: .7rem .8rem; }
+.nl-card h3 {
+  font-family: var(--font-condensed); font-size: .95rem; line-height: 1.25;
+  color: var(--white); margin: .3rem 0;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.nl-card .meta { font-size: .72rem; color: var(--muted); }
+
+/* ══ MODAL ARTICOLO (sopra la lista: chiudendolo si torna alla lista) ══ */
+#newsModal { z-index: 1101; }
+.news-modal-layout { max-width: 760px; }
+.nm-header {
+  padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+}
+.nm-close {
+  background: none; border: none; color: var(--muted);
+  font-size: 1.5rem; cursor: pointer; line-height: 1;
+}
+.nm-close:hover { color: var(--red); }
+.news-modal-body { padding: 1.5rem; overflow-y: auto; }
+.nm-img {
+  margin-bottom: 1.5rem; height: 250px; overflow: hidden;
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+}
+.nm-title {
+  font-family: var(--font-condensed); font-weight: 700; font-size: 1.5rem;
+  line-height: 1.25; color: var(--white); margin: 0 0 1rem;
+}
+.nm-meta { margin-bottom: 1.5rem; color: var(--muted); font-size: .9rem; }
+.nm-text { line-height: 1.7; color: var(--white); }
+
+/* ══ tema chiaro: overlay notizie ══ */
+[data-theme="light"] .nl-box { background: #fff; border-color: #d0d0d0; }
+[data-theme="light"] .nl-title { color: #111; }
+[data-theme="light"] .nl-card { background: #f7f7f7; border-color: #d8d8d8; }
+[data-theme="light"] .nl-card:hover { border-color: #c62828; }
+[data-theme="light"] .nl-card h3 { color: #111; }
+
+    /* ══ FIX LIGHT MODE: selettore categorie e testi ══ */
+    [data-theme="light"] .res-tab,
+    [data-theme="light"] .cat-tab { background:#fff; color:#555; border-color:#d0d0d0; }
+    [data-theme="light"] .res-tab:hover,
+    [data-theme="light"] .cat-tab:hover { color:#111; border-color:#999; }
+    [data-theme="light"] .res-tab.active,
+    [data-theme="light"] .cat-tab.active { background: var(--red); border-color: var(--red); color:#fff; }
+    [data-theme="light"] .tab-btn { color:#666; }
+    [data-theme="light"] .tab-btn:hover { color:#111; }
+    [data-theme="light"] .tab-btn.active { color:#111; }
+    [data-theme="light"] .tab-btn[data-cat="sbk"].active { color:#7c2bd8; border-bottom-color:#7c2bd8; }
+    [data-theme="light"] .tab-btn[data-cat="ssp"].active { color:#0a86c0; border-bottom-color:#0a86c0; }
+    [data-theme="light"] .tab-btn[data-cat="spb"].active { color:#189348; border-bottom-color:#189348; }
+    [data-theme="light"] .tab-btn[data-cat="wcr"].active { color:#d84a68; border-bottom-color:#d84a68; }
+    [data-theme="light"] .sc-header { color:#111; }
+    [data-theme="light"] .standings-card .sc-header.sbk { background: rgba(168,85,247,.12); color:#7c2bd8; border-bottom-color:#a855f7; }
+    [data-theme="light"] .standings-card .sc-header.ssp { background: rgba(10,161,221,.12); color:#0a86c0; border-bottom-color:#0aa1dd; }
+    [data-theme="light"] .standings-card .sc-header.spb { background: rgba(34,197,94,.12); color:#189348; border-bottom-color:#22c55e; }
+    [data-theme="light"] .standings-card .sc-header.wcr { background: rgba(255,92,122,.12); color:#d84a68; border-bottom-color:#ff5c7a; }
+    [data-theme="light"] .champion-card.cat-sbk .champion-category { color:#7c2bd8; }
+    [data-theme="light"] .champion-card.cat-ssp .champion-category { color:#0a86c0; }
+    [data-theme="light"] .champion-card.cat-spb .champion-category { color:#189348; }
+    [data-theme="light"] .champion-card.cat-wcr .champion-category { color:#d84a68; }
+    [data-theme="light"] .res-cat-tag.sbk { background: rgba(168,85,247,.16); color:#7c2bd8; }
+    [data-theme="light"] .res-cat-tag.ssp { background: rgba(10,161,221,.16); color:#0a86c0; }
+    [data-theme="light"] .res-cat-tag.spb { background: rgba(34,197,94,.16); color:#189348; }
+    [data-theme="light"] .res-cat-tag.wcr { background: rgba(255,92,122,.16); color:#d84a68; }
+    [data-theme="light"] .tag-sbk { background: rgba(168,85,247,.16); color:#7c2bd8; }
+    [data-theme="light"] .tag-sbk.ssp { background: rgba(10,161,221,.16); color:#0a86c0; }
+    [data-theme="light"] .tag-sbk.spb { background: rgba(34,197,94,.16); color:#189348; }
+    [data-theme="light"] .tag-sbk.wcr { background: rgba(255,92,122,.16); color:#d84a68; }
+    [data-theme="light"] .lni-cat { background: rgba(255,255,255,.85); color:#111; border:1px solid #d0d0d0; }
+    [data-theme="light"] .ncf-title { color:#111; }
+    [data-theme="light"] .ncf-desc { color:#555; }
+    [data-theme="light"] .lni-title { color:#111; }
+    [data-theme="light"] .latest-news-item:hover .lni-title { color: var(--red); }
+    [data-theme="light"] .auth-btn { background:#fff; border-color:#d0d0d0; color:#555; }
+    [data-theme="light"] .auth-btn:hover { border-color: var(--red); color:#111; }
+    [data-theme="light"] .user-menu { background:#fff; border-color:#d0d0d0; box-shadow:0 12px 40px rgba(0,0,0,.15); }
+    [data-theme="light"] .user-menu-item { color:#111; }
+    [data-theme="light"] .user-menu-item:hover { background: rgba(232,0,29,.06); color: var(--red); }
+    [data-theme="light"] .user-menu-name { color:#111; }
+    [data-theme="light"] .auth-field input { background:#f4f4f4; border-color:#d0d0d0; color:#111; }
+    [data-theme="light"] .auth-modal { background:#fff; border-color:#d0d0d0; }
+    [data-theme="light"] .auth-modal-title { color:#111; }
+    [data-theme="light"] .auth-switch { color:#555; }
+[data-theme="light"] .nl-card .meta { color: #666; }
+[data-theme="light"] .nm-title { color: #111; }
+[data-theme="light"] .nm-text { color: #111; }
+
+/* =========================================================
+   LAYOUT DESKTOP: SIDEBAR SX + CLASSIFICHE + SIDEBAR DX
+   ========================================================= */
+
+.rankings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr) minmax(0, 240px);
+  gap: 1rem;
+  align-items: start;
+}
+
+.rankings-main {
+  min-width: 0;
+}
+
+.champions-sidebar {
+  position: sticky;
+  top: 80px;
+  min-width: 0;
+  align-self: start;
+}
+
+.champions-box {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.champions-box-header {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem .8rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    rgba(232, 0, 29, .12),
+    transparent
+  );
+}
+
+.champions-box-header > span {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.champions-box-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: .04em;
+  line-height: 1.1;
+}
+
+.champions-box-header p {
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-top: .2rem;
+}
+
+/* =========================================================
+   SINGOLO CAMPIONE
+   ========================================================= */
+
+.champion-card {
+  position: relative;
+  padding: 1.1rem .7rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  transition: background .2s, transform .2s;
+}
+
+.champion-card:last-child {
+  border-bottom: none;
+}
+
+.champion-card:hover {
+  background: rgba(255, 255, 255, .025);
+}
+
+.champion-year {
+  position: absolute;
+  right: -.2rem;
+  top: .1rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  line-height: 1;
+  opacity: .035;
+  pointer-events: none;
+}
+
+.champion-trophy {
+  font-size: 1.6rem;
+  margin-bottom: .3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.champion-category {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: .25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.champion-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.champion-team {
+  color: var(--muted);
+  font-size: .72rem;
+  margin-top: .3rem;
+  overflow-wrap: anywhere;
+  position: relative;
+  z-index: 1;
+}
+
+.champion-detail {
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .68rem;
+  line-height: 1.4;
+  margin-top: .45rem;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   TABLET: SIDEBAR PIÙ COMPATTE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .rankings-layout {
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 190px);
+    gap: .65rem;
+  }
+
+  .champions-box-header {
+    padding: .75rem .6rem;
+    gap: .4rem;
+  }
+
+  .champions-box-header h2 {
+    font-size: 1.05rem;
+  }
+
+  .champions-box-header p {
+    font-size: .62rem;
+  }
+
+  .champion-card {
+    padding: .9rem .5rem;
+  }
+
+  .champion-name {
+    font-size: 1.2rem;
+  }
+
+  .champion-team,
+  .champion-detail {
+    font-size: .67rem;
+  }
+
+  .champion-trophy {
+    font-size: 1.4rem;
+  }
+
+  /* Riduce lo spazio interno delle classifiche */
+  .standings-table-column th,
+  .standings-table-column td {
+    padding: .6rem .5rem;
+  }
+}
+
+
+/* =========================================================
+   SCHERMI MEDI: UNA SOLA SIDEBAR PER VOLTA
+   ========================================================= */
+
+@media (max-width: 900px) and (min-width: 801px) {
+  .rankings-layout {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 1rem;
+  }
+
+  .rankings-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .champions-sidebar-left {
+    display: none;
+  }
+
+  .news-sidebar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+
+/* =========================================================
+   MOBILE: CLASSIFICHE SOPRA, CAMPIONI SOTTO
+   ========================================================= */
+
+@media (max-width: 800px) {
+  .rankings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .rankings-main {
+    grid-column: 1;
+    grid-row: 1;
+    order: 1;
+    min-width: 0;
+  }
+
+  .champions-sidebar,
+  .champions-sidebar-left,
+  .news-sidebar {
+    position: static;
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .champions-sidebar-left {
+    grid-row: 2;
+    order: 2;
+  }
+
+  .news-sidebar {
+    grid-row: 3;
+    order: 3;
+  }
+
+  /* mobile: notizie della colonna destra in righe scorrevoli */
+  #latest-news-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: .8rem;
+  }
+  .latest-news-item {
+    border-bottom: none;
+    padding: 0;
+  }
+
+  .section-nav-btn { flex: 1 1 auto; font-size: .8rem; padding: .55rem .7rem; }
+
+  /* su schermi stretti le 4 tab si COMPATTANO per stare tutte visibili
+     (icona + testo ridotto) invece di richiedere lo scroll orizzontale */
+  .section-nav-btn { min-width: 0; flex: 1 1 0; font-size: .72rem; gap: .3rem; padding: .55rem .35rem; letter-spacing: .04em; }
+  .section-nav-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  .champions-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: .5rem;
+  }
+
+  .champions-box-header {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .champions-box-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .champion-card {
+    padding: 1rem .7rem;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .champion-card:nth-child(odd) {
+    border-right: none;
+  }
+
+  .champion-card:last-child {
+    border-bottom: none;
+  }
+
+  .champion-name {
+    font-size: 1.35rem;
+  }
+
+  .champion-team,
+  .champion-detail {
+    font-size: .72rem;
+  }
+}
+
+
+/* =========================================================
+   SMARTPHONE PICCOLI
+   ========================================================= */
+
+@media (max-width: 550px) {
+  .champions-box {
+    display: block;
+  }
+
+  .champions-box-header {
+    justify-content: flex-start;
+  }
+
+  .champion-card {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 1.1rem .8rem;
+  }
+
+  .champion-card:last-child {
+    border-bottom: none;
+  }
+
+  .champion-name {
+    font-size: 1.5rem;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITÀ: RIDUCE LE ANIMAZIONI
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .champion-card {
+    transition: none;
+  }
+}
+
+    /* ══ BAGGER WORLD CUP — accento turchese americano (proprio, non il viola WSBK) ══ */
+    :root { --bagger: #14c898; }
+    [data-theme="light"] { --bagger: #0d8f6c; }
+    .tag-bagger { background:rgba(20,200,152,.2); color:var(--bagger); border:1px solid rgba(20,200,152,.3); }
+    [data-theme="light"] .tag-bagger { background:rgba(20,200,152,.18); color:#0d8f6c; }
+    .standings-card .sc-header.bagger { background: rgba(20,200,152,.12); color: var(--bagger); border-bottom: 2px solid var(--bagger); }
+    [data-theme="light"] .standings-card .sc-header.bagger { background: rgba(20,200,152,.12); color:#0d8f6c; border-bottom-color:#14c898; }
+    .standings-card.bagger .season-progress-fill { background: linear-gradient(90deg, var(--bagger), #7fe8cd); }
+    .champion-card.cat-bagger { border-top: 3px solid var(--bagger); }
+    .champion-card.cat-bagger .champion-category { color: var(--bagger); }
+    [data-theme="light"] .champion-card.cat-bagger .champion-category { color:#0d8f6c; }
+    .res-cat-tag.bagger { background: rgba(20,200,152,.18); color: var(--bagger); }
+    [data-theme="light"] .res-cat-tag.bagger { background: rgba(20,200,152,.16); color:#0d8f6c; }
+    .lni-cat.bagger { background: rgba(20,200,152,.92); color:#fff; }
+    .cal-block-title.bagger { border-left: 3px solid var(--bagger); }
+    .rider-num {
+      font-family:'Bebas Neue',sans-serif;
+      font-size:.78rem;
+      color:var(--muted);
+      letter-spacing:.05em;
+      margin-left:.15rem;
+    }
+    .rr-gap, .rr-pts {
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:600;
+      white-space:nowrap;
+    }
+    .rr-gap { color: var(--muted); }
+    .rr-pts { color: var(--white); }
+    .rr-pts-note {
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:.75rem;
+      color:var(--muted);
+      padding:.7rem .2rem .2rem;
+    }
+    .team-note-card {
+      margin-top:1.2rem;
+      background:var(--mid);
+      border:1px solid var(--border);
+      border-left:3px solid var(--bagger);
+      border-radius:8px;
+      padding:.9rem 1.1rem;
+      font-size:.85rem;
+      line-height:1.5;
+      color:var(--muted);
+    }
+    .team-note-card strong { color: var(--white); }
+    .serie-info-card {
+      margin-top:1rem;
+      background:var(--mid);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:1rem 1.1rem;
+    }
+    .serie-info-card h3 {
+      font-family:'Bebas Neue',sans-serif;
+      font-size:1.05rem;
+      letter-spacing:.05em;
+      color:var(--white);
+      margin-bottom:.5rem;
+    }
+    .serie-info-card ul {
+      list-style:none;
+      padding:0;
+      margin:0;
+      font-size:.82rem;
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .champion-photo {
+      width:100%;
+      aspect-ratio: 4/3;
+      border-radius:8px;
+      margin-bottom:.8rem;
+      background: linear-gradient(135deg, rgba(20,200,152,.25), rgba(20,200,152,.08));
+      border:1px solid rgba(20,200,152,.3);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:3rem;
+      overflow:hidden;
+    }
+    .champion-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- HEADER MINIMALE -->
+<header>
+  <a class="logo" href="index.html">MOTO<span>2026</span></a>
+  <div class="header-right">
+  <!-- THEME -->
+  <button aria-label="Cambia tema" id="theme-toggle" onclick="toggleTheme()"><span id="theme-icon">☀️</span></button>
+  <!-- LOGIN -->
+  <button class="auth-btn" id="auth-btn" onclick="openAuthModal()">Accedi</button>
+  <div class="user-menu-wrap" id="user-wrap" style="display:none">
+    <button class="user-avatar-btn" id="user-avatar" onclick="toggleUserMenu(event)">U</button>
+    <div class="user-menu" id="user-menu">
+      <div class="user-menu-header">
+        <div class="user-menu-name" id="user-name">Ospite</div>
+        <div class="user-menu-sub">Account standard</div>
+      </div>
+      <div class="user-menu-divider"></div>
+      <div class="user-menu-section">Il mio account</div>
+      <a class="user-menu-item" href="profilo.html"><span class="nav-dropdown-item-icon">👤</span>Profilo</a>
+      <a class="user-menu-item" href="preferiti.html"><span class="nav-dropdown-item-icon">⭐</span>Preferiti</a>
+      <a class="user-menu-item" href="impostazioni.html"><span class="nav-dropdown-item-icon">⚙️</span>Impostazioni</a>
+      <div class="user-menu-divider"></div>
+      <a class="user-menu-item logout" onclick="logout()"><span class="nav-dropdown-item-icon">⎋</span>Esci</a>
+    </div>
+  </div>
+  <!-- HAMBURGER -->
+  <div class="hamburger" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+<div class="mobile-menu" id="mobile-menu"><a href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="notizie.html">Notizie</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a></div>
+</header>
+
+
+<!-- HERO PAGINA -->
+<section class="page-hero">
+  <h1>Bagger World Cup <span>2026</span></h1>
+  <p>Il primo campionato mondiale dedicato alle Bagger Harley-Davidson: classifiche, calendario, risultati e notizie della stagione inaugurale del FIM Harley-Davidson Bagger World Cup.</p>
+</section>
+
+<!-- ══ NAVIGAZIONE SEZIONE: CLASSIFICHE | CALENDARIO | RISULTATI | NOTIZIE ══ -->
+<nav class="section-nav" aria-label="Navigazione sezione">
+  <button class="section-nav-btn active" data-view="standings" onclick="switchView('standings')" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 .5.5M3 12l.5.5M3 18l.5.5"/></svg>
+    Classifiche
+  </button>
+  <button class="section-nav-btn" data-view="calendar" onclick="switchView('calendar')" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Calendario
+  </button>
+  <button class="section-nav-btn" data-view="results" onclick="switchView('results')" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 10V6h-9v10h9v-6z"/></svg>
+    Risultati
+  </button>
+  <button class="section-nav-btn" data-view="news" onclick="switchView('news')" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9h2"/><path d="M18 14h-8m8-4h-8m5 8h-3"/></svg>
+    Notizie
+  </button>
+</nav>
+
+<div class="container">
+
+  <!-- BOTTONE TORNA ALLA HOME -->
+  <div class="back-home-wrap">
+    <a href="index.html" class="btn-red">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 19-7-7 7-7"/>
+        <path d="M19 12H5"/>
+      </svg>
+      Torna alla Home
+    </a>
+  </div>
+
+  <div class="rankings-layout">
+    <!-- ══ COLONNA SINISTRA: CAMPIONE IN CARICA ══ -->
+    <aside class="champions-sidebar champions-sidebar-left">
+      <div class="champions-box">
+        <div class="champions-box-header">
+          <span>🏆</span>
+          <div>
+            <h2>Campione in carica</h2>
+            <p>FIM HD Bagger World Cup · 2026</p>
+          </div>
+        </div>
+        <div class="champion-card cat-bagger">
+          <div class="champion-year">2026</div>
+          <div class="champion-trophy">🏆</div>
+          <div class="champion-category">Bagger World Cup</div>
+          <div class="champion-photo" id="champion-photo">🏍️</div>
+          <div class="champion-name">Archie McDonald <span style="font-size:1.2rem">🇦🇺</span></div>
+          <div class="champion-team">Joe Rascal Racing · #69</div>
+          <div class="champion-detail">Primo Campione della Bagger World Cup · 202 punti · 2 vittorie (COTA G1, Silverstone G2) · 9 podi su 12 gare</div>
+          <div class="champion-detail" style="margin-top:.5rem;font-size:.72rem;color:var(--muted);">Resta Campione in carica fino alla proclamazione del Campione 2027</div>
+        </div>
+        <div class="serie-info-card">
+          <h3>🏍️ La serie</h3>
+          <ul>
+            <li>🛠️ Moto: Harley-Davidson Grand American Touring</li>
+            <li>🌍 Debutto: stagione 2026, 6 round MotoGP</li>
+            <li>🏁 Formato: 2 gare per weekend (12 gare)</li>
+            <li>🥇 Titolo assegnato ai piloti (no classifica team)</li>
+            <li>⚙️ Organizzazione: Harley-Davidson · MotoGP · FIM</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══ COLONNA CENTRALE: CONTENUTI ══ -->
+    <main class="rankings-main">
+      <!-- VISTA: CLASSIFICHE -->
+      <div class="view-panel active" id="view-standings">
+        <div id="standings-container"></div>
+      </div>
+
+      <!-- VISTA: CALENDARIO -->
+      <div class="view-panel" id="view-calendar">
+        <div class="subpage-intro">
+          <h2>Calendario <span>2026</span></h2>
+          <p>Il calendario ufficiale della Bagger World Cup: sei round dentro i weekend MotoGP, con Gara 1 e Gara 2 valide per il punteggio.</p>
+        </div>
+        <div class="cal-block" id="cal-container"></div>
+      </div>
+
+      <!-- VISTA: RISULTATI -->
+      <div class="view-panel" id="view-results">
+        <div class="subpage-intro">
+          <h2>Risultati <span>2026</span></h2>
+          <p>I podi di tutte le 12 gare della stagione. Clicca su una gara per visualizzare la classifica completa con punti e distacchi quando disponibili.</p>
+        </div>
+        <div id="results-container"></div>
+      </div>
+
+      <!-- VISTA: NOTIZIE -->
+      <div class="view-panel" id="view-news">
+        <div class="subpage-intro">
+          <h2>Notizie <span>Bagger World Cup</span></h2>
+          <p>L'archivio completo: notizie, annunci e approfondimenti dedicati alla Bagger World Cup.</p>
+        </div>
+        <div class="news-grid" id="news-grid"></div>
+        <div class="no-results" id="news-no-results" style="display:none;">Nessuna notizia per questo filtro.</div>
+      </div>
+    </main>
+
+    <!-- ══ COLONNA DESTRA: ULTIME NOTIZIE ══ -->
+    <aside class="news-sidebar">
+      <div class="news-box">
+        <div class="news-box-header">
+          <h2>/ Ultime notizie</h2>
+          <p>Bagger World Cup</p>
+        </div>
+        <div id="latest-news-list"></div>
+        <!-- il bottone "Mostra tutte le notizie (N)" viene generato via JS -->
+      </div>
+    </aside>
+  </div><!-- /rankings-layout -->
+
+</div><!-- /container -->
+
+<!-- SCROLL TO TOP -->
+<button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Torna su">↑</button>
+
+
+  <!-- ══ OVERLAY "MOSTRA TUTTE LE NOTIZIE" ══ -->
+  <div class="news-modal-overlay" id="newsListModal" onclick="if(event.target===this)closeNewsList()">
+    <div class="nl-box">
+      <div class="nl-header">
+        <div>
+          <div class="nl-title">Tutte le notizie · Bagger World Cup</div>
+          <div id="nl-count" class="nl-count"></div>
+        </div>
+        <button class="nm-close" onclick="closeNewsList()" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="nl-grid" id="nl-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL ARTICOLO ══ -->
+  <div class="news-modal-overlay" id="newsModal" onclick="if(event.target===this)closeNewsArticle()">
+    <div class="news-modal news-modal-layout">
+      <div class="nm-header">
+        <div class="nm-tag" id="nm-tag"></div>
+        <button class="nm-close" onclick="closeNewsArticle()" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="nm-body news-modal-body">
+        <div class="news-col-left">
+          <div class="nm-img" id="nm-img"></div>
+          <div class="nm-title" id="nm-title"></div>
+          <div class="nm-meta" id="nm-meta"></div>
+          <div class="nm-text" id="nm-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OVERLAY CLASSIFICA COMPLETA GARA ══ -->
+  <div class="news-modal-overlay" id="raceResultsModal" onclick="if(event.target===this)closeRaceResults()">
+    <div class="rr-box">
+      <div class="nl-header">
+        <div>
+          <div class="nl-title" id="rr-head-gp"></div>
+          <div id="rr-head-sub" class="nl-count"></div>
+        </div>
+        <button class="nm-close" onclick="closeRaceResults()" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="rr-body" id="rr-body"></div>
+    </div>
+  </div>
+
+<footer>
+<a class="logo" href="index.html">MOTO<span style="color:var(--red)">2026</span></a>
+<p>Il tuo portale di riferimento per il Motomondiale e il Mondiale Superbike 2026</p>
+<div class="socials">
+<a href="https://www.instagram.com/moto2026mondiale?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==">📸 Instagram</a>
+<a href="https://youtube.com/@moto2026mondiale?si=xc7wpzdm3978Hj7m">▶️ YouTube</a>
+</div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="auth-overlay">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuthModal()">✕</button>
+    <div class="auth-modal-title" id="auth-title">Accedi a <span>Moto2026</span></div>
+    <div class="auth-error" id="auth-error"></div>
+    
+    <!-- CAMPO USERNAME (Solo in registrazione) -->
+    <div class="auth-field" id="auth-username-wrap" style="display:none;">
+      <label>Username</label>
+      <input autocomplete="username" id="auth-username" placeholder="Scegli un username" type="text"/>
+    </div>
+    
+    <div class="auth-field">
+      <label>Email</label>
+      <input autocomplete="email" id="auth-email" placeholder="La tua email" type="email"/>
+    </div>
+    
+    <div class="auth-field">
+      <label>Password</label>
+      <input autocomplete="current-password" id="auth-password" onkeydown="if(event.key==='Enter')submitAuth()" placeholder="•••••••••" type="password"/>
+    </div>
+    
+    <div class="auth-field" id="auth-confirm-wrap" style="display:none;">
+      <label>Conferma password</label>
+      <input id="auth-confirm" onkeydown="if(event.key==='Enter')submitAuth()" placeholder="•••••••••" type="password"/>
+    </div>
+    
+    <button class="auth-submit" id="auth-submit-btn" onclick="submitAuth()">Accedi</button>
+    
+    <div class="auth-switch" id="auth-switch">
+      Non hai un account? <a onclick="switchAuthMode()">Registrati</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── AUTH: login + registrazione (schema condiviso del sito) ──
+var authMode = 'login';
+function openAuthModal(){ document.getElementById('auth-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeAuthModal(){ document.getElementById('auth-overlay').classList.remove('open'); document.body.style.overflow=''; }
+function switchAuthMode(){
+  authMode = authMode==='login'?'register':'login';
+  var reg = authMode==='register';
+  document.getElementById('auth-username-wrap').style.display = reg?'block':'none';
+  document.getElementById('auth-confirm-wrap').style.display = reg?'block':'none';
+  document.getElementById('auth-submit-btn').textContent = reg?'Registrati':'Accedi';
+  document.getElementById('auth-title').innerHTML = reg?'Registrati su <span>Moto2026</span>':'Accedi a <span>Moto2026</span>';
+  document.getElementById('auth-switch').innerHTML = reg?'Hai già un account? <a onclick="switchAuthMode()">Accedi</a>':'Non hai un account? <a onclick="switchAuthMode()">Registrati</a>';
+  var er=document.getElementById('auth-error'); if(er){ er.style.display='none'; }
+}
+function submitAuth(){
+  var em=(document.getElementById('auth-email').value||'').trim();
+  var pw=(document.getElementById('auth-password').value||'').trim();
+  var er=document.getElementById('auth-error');
+  if(!em||!pw){ er.textContent='Inserisci email e password.'; er.style.display='block'; return; }
+  if(authMode==='register'){
+    var un=(document.getElementById('auth-username').value||'').trim();
+    var cf=(document.getElementById('auth-confirm').value||'').trim();
+    if(!un){ er.textContent='Scegli un username.'; er.style.display='block'; return; }
+    if(cf!==pw){ er.textContent='Le password non coincidono.'; er.style.display='block'; return; }
+  }
+  var name = authMode==='register' ? (document.getElementById('auth-username').value||'').trim() : em.split('@')[0];
+  document.getElementById('user-name').textContent = name.charAt(0).toUpperCase()+name.slice(1);
+  document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('auth-btn').style.display='none';
+  document.getElementById('user-wrap').style.display='block';
+  closeAuthModal();
+  if(authMode==='register'){ authMode='login'; switchAuthMode(); }
+}
+function logout(){
+  document.getElementById('user-wrap').style.display='none';
+  document.getElementById('auth-btn').style.display='block';
+  var um=document.getElementById('user-menu'); if(um) um.classList.remove('open');
+  ['auth-email','auth-password','auth-username','auth-confirm'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  var er=document.getElementById('auth-error'); if(er) er.style.display='none';
+}
+function toggleUserMenu(e){
+  if(e) e.stopPropagation();
+  var m=document.getElementById('user-menu');
+  if(!m) return;
+  var wasOpen=m.classList.contains('open');
+  m.classList.remove('open');
+  if(!wasOpen) m.classList.add('open');
+}
+document.addEventListener('click', function(ev){
+  var m=document.getElementById('user-menu');
+  var wrap=document.getElementById('user-wrap');
+  if(m && wrap && wrap.style.display!=='none' && !wrap.contains(ev.target)) m.classList.remove('open');
+});
+
+
+// ═══════════════════════════════════════════════════════════════
+//  FIM HARLEY-DAVIDSON BAGGER WORLD CUP 2026 — DATI UFFICIALI
+//  Fonti: harley-davidson.com (classifica finale ufficiale),
+//  en.wikipedia.org "2026 Harley-Davidson Bagger World Cup"
+//  (team & piloti, calendario, risultati gara-per-gara),
+//  motogp.com / cyclenews.com (classifiche complete con distacchi).
+//  Punti per gara: scala ufficiale 25-20-16-13-11-10-9-8-7-6-5-4-3-2-1
+//  (top 15, obbligo di concludere la gara) — verificata sui totali
+//  ufficiali di tutti i 16 piloti classificati.
+// ═══════════════════════════════════════════════════════════════
+
+// ── CAMPIONE IN CARICA 2026 ──
+const CHAMPION = {
+  year: '2026',
+  category: 'Bagger World Cup',
+  flag: '🇦🇺',
+  name: 'Archie McDonald',
+  num: '#69',
+  team: 'Joe Rascal Racing',
+  detail: 'Primo Campione della Bagger World Cup · 202 punti · 2 vittorie (COTA G1, Silverstone G2) · 9 podi su 12 gare. Resta Campione in carica fino alla proclamazione del Campione 2027.',
+  img: ''   // slot fotografia: inserire qui il percorso (es. img/news/bagger/mcdonald.jpg)
+};
+
+// ── CLASSIFICA FINALE PILOTI 2026 (16 piloti classificati) ──
+const STANDINGS_2026 = [
+  { pos: 1,  flag: '🇦🇺', num: '#69', name: 'Archie McDonald',   team: 'Joe Rascal Racing', pts: 202 },
+  { pos: 2,  flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez',   team: 'Niti Racing',       pts: 193 },
+  { pos: 3,  flag: '🇧🇷', num: '#51', name: 'Eric Granado',      team: 'Joe Rascal Racing', pts: 192 },
+  { pos: 4,  flag: '🇮🇹', num: '#29', name: 'Andrea Iannone',    team: 'Niti Racing',       pts: 157 },
+  { pos: 5,  flag: '🇺🇸', num: '#85', name: 'Jake Lewis',        team: 'Saddlemen Racing',  pts: 117 },
+  { pos: 6,  flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli',   team: 'ParkinGO Team',     pts: 99  },
+  { pos: 7,  flag: '🇺🇸', num: '#10', name: 'Travis Wyman',      team: 'Saddlemen Racing',  pts: 83  },
+  { pos: 8,  flag: '🇪🇸', num: '#81', name: 'Jordi Torres',      team: 'Joe Rascal Racing', pts: 77  },
+  { pos: 9,  flag: '🇺🇸', num: '#2',  name: 'Maxwell Toth',      team: 'Saddlemen Racing',  pts: 62  },
+  { pos: 10, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing',      pts: 60  },
+  { pos: 11, flag: '🇺🇸', num: '#13', name: 'Cory West',         team: 'Saddlemen Racing',  pts: 56  },
+  { pos: 12, flag: '🇬🇧', num: '#38', name: 'Bradley Smith',     team: 'ParkinGO Team',     pts: 36  },
+  { pos: 13, flag: '🇺🇸', num: '#33', name: 'Kyle Wyman',        team: 'Wenger x KWR',      pts: 29  },
+  { pos: 14, flag: '🇺🇸', num: '#43', name: 'James Rispoli',     team: 'Joe Rascal Racing', pts: 29  },
+  { pos: 15, flag: '🇺🇸', num: '#34', name: 'Cody Wyman',        team: 'Joe Rascal Racing', pts: 26  },
+  { pos: 16, flag: '🇺🇸', num: '#88', name: 'Max Flinders',      team: 'ParkinGO Team',     pts: 14  }
+];
+
+// ── CALENDARIO 2026 — 6 round nei weekend MotoGP, 12 gare ──
+const CALENDAR_2026 = [
+  { r: 1, date: '27–29 Marzo 2026',      raceDate: '29 Marzo',   gp: 'Red Bull Grand Prix of the United States', circuit: 'Circuit of the Americas', city: 'Austin', country: 'USA',          races: '2 gare (Gara 1 · Gara 2)', done: true },
+  { r: 2, date: '29–31 Maggio 2026',     raceDate: '31 Maggio',  gp: 'Brembo Grand Prix of Italy',               circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero', country: 'Italia', races: '2 gare (Gara 1 · Gara 2)', done: true },
+  { r: 3, date: '26–28 Giugno 2026',     raceDate: '28 Giugno',  gp: 'Tissot Grand Prix of the Netherlands',     circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi',            races: '2 gare (Gara 1 · Gara 2)', done: true },
+  { r: 4, date: '7–9 Agosto 2026',       raceDate: '9 Agosto',   gp: 'Qatar Airways Grand Prix of Great Britain', circuit: 'Silverstone Circuit', city: 'Silverstone', country: 'Regno Unito',   races: '2 gare (Gara 1 · Gara 2)', done: true },
+  { r: 5, date: '28–30 Agosto 2026',     raceDate: '30 Agosto',  gp: 'Michelin Grand Prix of Aragon',            circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna',           races: '2 gare (Gara 1 · Gara 2)', done: true },
+  { r: 6, date: '18–20 Settembre 2026',  raceDate: '20 Settembre', gp: 'Qatar Airways Grand Prix of Austria',    circuit: 'Red Bull Ring', city: 'Spielberg', country: 'Austria',          races: '2 gare (Gara 1 · Gara 2)', done: true }
+];
+
+// Calendario 2027 annunciato (8 round, 16 gare) — solo informazione, da confermare
+const CALENDAR_2027 = [
+  { r: 1, circuit: 'Circuit of the Americas', city: 'Austin', country: 'USA', date: '23–25 Aprile 2027' },
+  { r: 2, circuit: 'Circuit Bugatti', city: 'Le Mans', country: 'Francia', date: '14–16 Maggio 2027' },
+  { r: 3, circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero', country: 'Italia', date: '28–30 Maggio 2027' },
+  { r: 4, circuit: 'Circuit de Barcelona-Catalunya', city: 'Barcellona', country: 'Spagna', date: '11–13 Giugno 2027' },
+  { r: 5, circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', date: '25–27 Giugno 2027' },
+  { r: 6, circuit: 'Red Bull Ring', city: 'Spielberg', country: 'Austria', date: '27–29 Agosto 2027' },
+  { r: 7, circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', date: '17–19 Settembre 2027' },
+  { r: 8, circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', date: '1–3 Ottobre 2027' }
+];
+
+// ── RISULTATI 2026 — 6 round, 2 gare ciascuno, classifiche complete ──
+// full: {pos, flag, num, name, team, pts, gap?} — pts da scala ufficiale,
+// gap solo dove pubblicato ufficialmente (Silverstone, margini di vittoria).
+const RACES_2026 = [
+  {
+    gp: 'Round 1 · Grand Prix of the United States', circuit: 'Circuit of the Americas', city: 'Austin (USA)', date: '27–29 Marzo 2026',
+    races: [
+      { label: 'Gara 1', note: 'Prima gara della storia della serie: McDonald vince, Lewis P2, Rovelli P3. Gutiérrez ottavo, Pratama ritirato.',
+        podium: [
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
+          { flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing' },
+          { flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team' }
+        ],
+        full: [
+          { pos: 1, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 25 },
+          { pos: 2, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 20 },
+          { pos: 3, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 16 },
+          { pos: 4, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 13 },
+          { pos: 5, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 11 },
+          { pos: 6, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 10 },
+          { pos: 7, flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 9 },
+          { pos: 8, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 8 },
+          { pos: 'Rit.', flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 0 }
+        ] },
+      { label: 'Gara 2', note: 'Gutiérrez riporta la Niti Racing sul gradino più alto; doppio ritiro Saddlemen (T. Wyman e C. Wyman).',
+        podium: [
+          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25 },
+          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20 },
+          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
+          { pos: 4, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 13 },
+          { pos: 5, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 11 },
+          { pos: 6, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 10 },
+          { pos: 7, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 9 },
+          { pos: 'Rit.', flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 0 },
+          { pos: 'Rit.', flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 0 }
+        ] }
+    ]
+  },
+  {
+    gp: 'Round 2 · Grand Prix of Italy', circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero (Italia)', date: '29–31 Maggio 2026',
+    races: [
+      { label: 'Gara 1', note: 'Gutiérrez batte Granado di 0.171 secondi; Iannone, al debutto sulla Bagger, quarto con due long-lap penalty.',
+        podium: [
+          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25, gap: '—' },
+          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20, gap: '+0.171' },
+          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
+          { pos: 4, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 13 },
+          { pos: 5, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 11 },
+          { pos: 6, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 10 },
+          { pos: 7, flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 9 },
+          { pos: 8, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 8 },
+          { pos: 9, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 7 },
+          { pos: 'Rit.', flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 0 }
+        ] },
+      { label: 'Gara 2', note: 'Iannone vince la sua prima gara nella serie con il giro record 1:56.804; Gutiérrez cade mentre duellava per la vittoria.',
+        podium: [
+          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 25, gap: '—' },
+          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20, gap: '+0.512' },
+          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
+          { pos: 4, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 13 },
+          { pos: 5, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 11 },
+          { pos: 6, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 10 },
+          { pos: 7, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 9 },
+          { pos: 8, flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 8 },
+          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7 },
+          { pos: 10, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 6 }
+        ] }
+    ]
+  },
+  {
+    gp: 'Round 3 · Grand Prix of the Netherlands', circuit: 'TT Circuit Assen', city: 'Assen (Paesi Bassi)', date: '26–28 Giugno 2026',
+    races: [
+      { label: 'Gara 1', note: 'Granado si impone con 2.358 secondi di margine su Gutiérrez e prende per la prima volta la testa del campionato.',
+        podium: [
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
+          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
+          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 25, gap: '—' },
+          { pos: 2, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 20, gap: '+2.358' },
+          { pos: 3, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 16 },
+          { pos: 4, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 13 },
+          { pos: 5, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 11 },
+          { pos: 6, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 10 },
+          { pos: 7, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 9 },
+          { pos: 8, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 8 },
+          { pos: 9, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 7 },
+          { pos: 10, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 6 }
+        ] },
+      { label: 'Gara 2', note: 'Gutiérrez risponde e vince la seconda gara olandese; Iannone e Granado completano il podio.',
+        podium: [
+          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
+          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25 },
+          { pos: 2, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 20 },
+          { pos: 3, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 16 },
+          { pos: 4, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 13 },
+          { pos: 5, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 11 },
+          { pos: 6, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 10 },
+          { pos: 7, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 9 },
+          { pos: 8, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 8 },
+          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7 },
+          { pos: 10, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 6 }
+        ] }
+    ]
+  },
+  {
+    gp: 'Round 4 · Grand Prix of Great Britain', circuit: 'Silverstone Circuit', city: 'Silverstone (Regno Unito)', date: '7–9 Agosto 2026',
+    races: [
+      { label: 'Gara 1', note: 'Wildcard vincente: Bradley Smith (ParkinGO Team) batte McDonald di 0.112 secondi dopo il duello dell\'ultimo giro.',
+        podium: [
+          { flag: '🇬🇧', num: '#38', name: 'Bradley Smith', team: 'ParkinGO Team' },
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇬🇧', num: '#38', name: 'Bradley Smith', team: 'ParkinGO Team', pts: 25, gap: '15:10.265' },
+          { pos: 2, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 20, gap: '+0.112' },
+          { pos: 3, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 16, gap: '+0.724' },
+          { pos: 4, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 13, gap: '+2.433' },
+          { pos: 5, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 11, gap: '+2.578' },
+          { pos: 6, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 10, gap: '+11.113' },
+          { pos: 7, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 9, gap: '+16.718' },
+          { pos: 8, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 8, gap: '+29.887' },
+          { pos: 9, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 7, gap: '+32.417' },
+          { pos: 10, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 6, gap: '+45.001' }
+        ] },
+      { label: 'Gara 2', note: 'McDonald, partito dalla pole con record assoluto della categoria (2:08.832), vince davanti a Granado e Torres: podio tutto Joe Rascal Racing.',
+        podium: [
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
+          { flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 25, gap: '15:13.752' },
+          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20, gap: '+0.757' },
+          { pos: 3, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 16, gap: '+2.164' },
+          { pos: 4, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 13, gap: '+4.149' },
+          { pos: 5, flag: '🇬🇧', num: '#38', name: 'Bradley Smith', team: 'ParkinGO Team', pts: 11, gap: '+4.391' },
+          { pos: 6, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 10, gap: '+5.240' },
+          { pos: 7, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 9, gap: '+15.154' },
+          { pos: 8, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 8, gap: '+19.959' },
+          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7, gap: '+20.519' },
+          { pos: 10, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 6, gap: '+21.135' }
+        ] }
+    ]
+  },
+  {
+    gp: 'Round 5 · Grand Prix of Aragon', circuit: 'MotorLand Aragón', city: 'Alcañiz (Spagna)', date: '28–30 Agosto 2026',
+    races: [
+      { label: 'Gara 1', note: 'Iannone vince in Spagna; Granado, Lewis e Pratama ritirati.',
+        podium: [
+          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
+          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 25 },
+          { pos: 2, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 20 },
+          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
+          { pos: 4, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 13 },
+          { pos: 5, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 11 },
+          { pos: 6, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 10 },
+          { pos: 7, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 9 },
+          { pos: 'Rit.', flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 0 },
+          { pos: 'Rit.', flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 0 },
+          { pos: 'Rit.', flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 0 }
+        ] },
+      { label: 'Gara 2', note: 'Prima doppietta nella storia della serie: Iannone si impone anche in Gara 2; Gutiérrez ritirato.',
+        podium: [
+          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 25 },
+          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20 },
+          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
+          { pos: 4, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 13 },
+          { pos: 5, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 11 },
+          { pos: 6, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 10 },
+          { pos: 7, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 9 },
+          { pos: 8, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 8 },
+          { pos: 9, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 7 },
+          { pos: 'Rit.', flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 0 }
+        ] }
+    ]
+  },
+  {
+    gp: 'Round 6 · Grand Prix of Austria — Finale', circuit: 'Red Bull Ring', city: 'Spielberg (Austria)', date: '18–20 Settembre 2026',
+    races: [
+      { label: 'Gara 1', note: 'Gutiérrez vince e rimonta a −7; McDonald secondo a +0.8s. Iannone e Granado a terra nello stesso punto.',
+        podium: [
+          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
+          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
+          { flag: '🇺🇸', num: '#43', name: 'James Rispoli', team: 'Joe Rascal Racing' }
+        ],
+        full: [
+          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25 },
+          { pos: 2, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 20 },
+          { pos: 3, flag: '🇺🇸', num: '#43', name: 'James Rispoli', team: 'Joe Rascal Racing', pts: 16 },
+          { pos: 4, flag: '🇺🇸', num: '#33', name: 'Kyle Wyman', team: 'Wenger x KWR', pts: 13 },
+          { pos: 5, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 11 },
+          { pos: 6, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 10 },
+          { pos: 7, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 9 },
+          { pos: 8, flag: '🇺🇸', num: '#88', name: 'Max Flinders', team: 'ParkinGO Team', pts: 8 },
+          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7 },
+          { pos: 'Rit.', flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 0 },
+          { pos: 'Rit.', flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 0 }
+        ] },
+      { label: 'Gara 2', note: 'Granado vince l\'ultima gara della stagione; McDonald, ottavo, si laurea primo Campione Bagger World Cup con 202 punti.',
+        podium: [
+          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
+          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
+          { flag: '🇺🇸', num: '#33', name: 'Kyle Wyman', team: 'Wenger x KWR' }
+        ],
+        full: [
+          { pos: 1, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 25 },
+          { pos: 2, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 20 },
+          { pos: 3, flag: '🇺🇸', num: '#33', name: 'Kyle Wyman', team: 'Wenger x KWR', pts: 16 },
+          { pos: 4, flag: '🇺🇸', num: '#43', name: 'James Rispoli', team: 'Joe Rascal Racing', pts: 13 },
+          { pos: 5, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 11 },
+          { pos: 6, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 10 },
+          { pos: 7, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 9 },
+          { pos: 8, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 8 },
+          { pos: 9, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 7 },
+          { pos: 10, flag: '🇺🇸', num: '#88', name: 'Max Flinders', team: 'ParkinGO Team', pts: 6 },
+          { pos: 11, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 5 }
+        ] }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  NEWS_INDEX — ARCHIVIO NOTIZIE BAGGER WORLD CUP
+//  Le notizie le aggiungi tu qui sotto (come in worldsbk.html).
+//  Struttura: {cat:'Bagger', title, excerpt, date, author, img, body, meta}
+//  Tutte le notizie sono categoria 'Bagger' → tag viola (come le notizie del sito).
+// ═══════════════════════════════════════════════════════════════
+const NEWS_INDEX = [
+  { cat: 'Bagger',
+    title: 'McDonald è il primo Campione della Bagger World Cup',
+    excerpt: 'A Spielberg l\'australiano della Joe Rascal Racing conquista il titolo inaugurale: l\'ottavo posto in Gara 2 basta per il mondiale. Granado vince l\'ultima gara della stagione.',
+    date: '20 set 2026', author: 'Redazione', img: '',
+    body: '<p>Archie McDonald è il primo Campione della Harley-Davidson Bagger World Cup. Al Red Bull Ring l\'australiano della Joe Rascal Racing chiude la stagione inaugurale con 202 punti, nove podi e due vittorie — la Gara 1 ad Austin e la Gara 2 a Silverstone — mantenendo nove punti di vantaggio su Oscar Gutiérrez (Niti Racing, 193) e dieci su Eric Granado (Joe Rascal Racing, 192).</p><p>Nella Gara 2 finale a triumphare è Granado, che dopo il ritiro di Gara 1 rimonta fino al successo davanti a Gutiérrez e Kyle Wyman (Wenger x KWR, al podio alla sua seconda gara nel mondiale). McDonald, ottavo al traguardo, può festeggiare: bastava arrivare a punti.</p><p>In Gara 1 il weekend era iniziato con la vittoria di Gutiérrez davanti a McDonald e al wildcard James Rispoli, mentre Andrea Iannone — doppio vincitore ad Aragón — ed Eric Granado erano caduti nello stesso punto della pista.</p>',
+    meta: '📅 20 set 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'Iannone firma la prima doppietta nella storia della Bagger World Cup',
+    excerpt: 'A MotorLand Aragón il pilota Niti Racing vince Gara 1 e Gara 2: nessuno prima di lui era riuscito a fare doppio nella giovane serie.',
+    date: '30 ago 2026', author: 'Redazione', img: '',
+    body: '<p>Andrea Iannone entra nella storia della Harley-Davidson Bagger World Cup: al MotorLand Aragón il pilota della Niti Racing vince entrambe le gare del weekend, prima doppietta mai realizzata nella stagione inaugurale della serie.</p><p>Un weekend perfetto quello dell\'italiano, autore del giro più veloce in entrambe le gare. Nel finale di campionato Iannone si riporta a 157 punti, mentre il mondiale resta in tre: Granado conduce con 147 punti prima del round, McDonald segue a 142 e Gutiérrez a 128.</p>',
+    meta: '📅 30 ago 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'Silverstone: Smith vince in casa, McDonald torna sul gradino più alto',
+    excerpt: 'Wildcard vincente per Bradley Smith in Gara 1; in Gara 2 McDonald, partito dalla pole con il record assoluto della categoria, completa il podio tutto Joe Rascal.',
+    date: '9 ago 2026', author: 'Redazione', img: '',
+    body: '<p>Round 4 della Bagger World Cup davanti a oltre 105.000 spettatori nel weekend del Gran Premio di Gran Bretagna di MotoGP. In Gara 1 la wildcard Bradley Smith (ParkinGO Team) realizza il sogno: vince davanti ad Archie McDonald di appena 0.112 secondi, dopo un ultimo giro di duello record.</p><p>In Gara 2 McDonald non sbaglia: partito dalla pole con il nuovo record assoluto della categoria a Silverstone (2:08.832), l\'australiano si impone davanti ai compagni di squadra Eric Granado e Jordi Torres — podio interamente Joe Rascal Racing.</p><p>Il campionato si stringe: Granado conduce con 5 punti di margine su McDonald, con due round ancora in programma.</p>',
+    meta: '📅 9 ago 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'Assen: Granado e Gutiérrez si dividono le vittorie',
+    excerpt: 'Granado conquista la sua prima vittoria nella serie con 2.358 secondi di margine e prende la testa del campionato; Gutiérrez risponde in Gara 2.',
+    date: '28 giu 2026', author: 'Redazione', img: '',
+    body: '<p>Il Tissot Grand Prix of the Netherlands rimanda la lotta al titolo in pieno equilibrio. In Gara 1 Eric Granado, in pole per la terza volta consecutiva, si impone con 2.358 secondi di margine su Oscar Gutiérrez, con Andrea Iannone sul terzo gradino del podio.</p><p>In Gara 2 tocca a Gutiérrez: la Niti Racing torna a vincere con il brasiliano Granado terzo. Dopo Assen Granado è il nuovo leader del mondiale con 111 punti, seguito da Gutiérrez a 109.</p>',
+    meta: '📅 28 giu 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'Mugello: Gutiérrez e Iannone vincono davanti al pubblico italiano',
+    excerpt: 'Gutiérrez batte Granado di 0.171 secondi in Gara 1; Iannone, al debutto sulla Road Glide, vince Gara 2 con il giro record 1:56.804.',
+    date: '30 mag 2026', author: 'Redazione', img: '',
+    body: '<p>La Bagger World Cup arriva in Europa e al Mugello regala due finali emozionanti. In Gara 1 Oscar Gutiérrez respinge l\'assalto di Eric Granado e vince di 0.171 secondi, con Archie McDonald a completare il podio dopo un Otto giri di battaglia a tre.</p><p>In Gara 2 tocca ad Andrea Iannone: al debutto sulla Road Glide con quasi nessuna esperienza sulla Bagger, il pilota della Niti Racing supera Granado negli ultimi giri e vince con il giro più veloce in gara (1:56.804), salutando il pubblico italiano.</p><p>Dopo il round toscano McDonald guida il campionato con 73 punti, davanti a Granado (70) e Gutiérrez (64).</p>',
+    meta: '📅 30 mag 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'Austin: McDonald e Gutiérrez vincono il round inaugurale',
+    excerpt: 'McDonald conquista la prima gara della storia della Bagger World Cup al Circuit of the Americas; Gutiérrez risponde in Gara 2.',
+    date: '29 mar 2026', author: 'Redazione', img: '',
+    body: '<p>La storia è stata scritta al Circuit of the Americas: Archie McDonald (Joe Rascal Racing) vince la prima gara della Harley-Davidson Bagger World Cup, precedendo Jake Lewis (Saddlemen Racing) e Filippo Rovelli (ParkinGO Team).</p><p>Nella Gara 2 della domenica Oscar Gutiérrez (Niti Racing) si impone davanti a Eric Granado e McDonald. Dopo il round inaugurale McDonald guida il campionato con 41 punti, davanti a Gutiérrez e Lewis (33).</p>',
+    meta: '📅 29 mar 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'La griglia globale prende forma: ecco la entry list 2026',
+    excerpt: 'Joe Rascal Racing (3 moto), Saddlemen (3), Niti Racing (2), ParkinGO (1) e le wildcard: la griglia inaugurale del mondiale Bagger si completa.',
+    date: '16 mar 2026', author: 'Redazione', img: '',
+    body: '<p>A poche settimane dal debutto la griglia della Harley-Davidson Bagger World Cup prende forma. La entry list 2026 comprende Joe Rascal Racing (Australia, 3 moto), Saddlemen Racing (USA, 3 moto), Niti Racing (Indonesia, 2 moto) e il ParkinGO Team (Italia, 1 moto), con Cecchini Racing tra le voci in trattna e le wildcard di programma durante la stagione.</p><p>Tutte le squadre utilizzano la piattaforma Harley-Davidson Grand American Touring specificata dalla serie.</p>',
+    meta: '📅 16 mar 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'Confermati nuovi team e formato weekend, aperta la vendita biglietti',
+    excerpt: 'Harley-Davidson aggiorna la griglia con Niti Racing (Indonesia) e definisce il format: gare sabato e domenica nei weekend MotoGP.',
+    date: '22 gen 2026', author: 'Redazione', img: '',
+    body: '<p>Harley-Davidson conferma gli accordi con i nuovi team della Bagger World Cup: alla Saddlemen Race Development (USA), al Joe Rascal Racing (Australia) e alla Cecchini Racing (Italia) si aggiunge la Niti Racing (Indonesia), prima squadra indonesiana a correre sulla piattaforma MotoGP.</p><p>Contestualmente la serie ha rivelato il formato del weekend: due gare valide per il punteggio, sabato e domenica, dentro il programma ufficiale dei Gran Premi MotoGP. Aperta anche la vendita dei biglietti.</p>',
+    meta: '📅 22 gen 2026 · ✍️ Redazione' },
+  { cat: 'Bagger',
+    title: 'Nata la Harley-Davidson Bagger World Cup: 6 weekend MotoGP, 12 gare',
+    excerpt: 'Svelata al Red Bull Ring la prima serie mondiale dedicata alle bagger: calendario 2026 da Austin a Spielberg, gare nei weekend MotoGP.',
+    date: '15 ago 2025', author: 'Redazione', img: '',
+    body: '<p>Harley-Davidson e MotoGP svelano al Red Bull Ring la «Harley-Davidson Bagger World Cup», il primo campionato mondiale dedicato alle motociclette bagger da competizione. La serie debutta nel 2026 su sei weekend MotoGP, per un totale di dodici gare valide per il punteggio.</p><p>Il calendario della stagione inaugurale: Circuit of the Americas (27–29 marzo), Mugello (29–31 maggio), Assen (26–28 giugno), Silverstone (7–9 agosto), MotorLand Aragón (28–30 agosto) e Red Bull Ring (18–20 settembre). Moto derivate dalla piattaforma Grand American Touring, oltre 200 CV.</p>',
+    meta: '📅 15 ago 2025 · ✍️ Redazione' }
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  BAGGER WORLD CUP — LOGICA (stesso sistema di worldsbk.html:
+//  classifiche con podio + tabelle affiancate, calendario, risultati
+//  con podio cliccabile → classifica completa, archivio notizie)
+// ═══════════════════════════════════════════════════════════════
+
+// ── HELPERS ──
+function escAttr(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+function truncateNews(s, n) {
+  s = String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  return s.length > n ? s.slice(0, n).trim() + '…' : s.trim();
+}
+function newsTagCls(n) { return 'tag-bagger'; }   // notizie Bagger: viola, come nel sito
+function newsCatLabel(cat) { return 'Bagger'; }
+
+// ── CLASSIFICHE ──
+function generateStandings() {
+  const container = document.getElementById('standings-container');
+  if (!container) return;
+  const riders = STANDINGS_2026;
+  const leaderPts = riders.length ? riders[0].pts : 0;
+  const progressPct = 100; // stagione 2026 completata (6/6)
+
+  let html = '<div class="standings-card bagger active" id="tab-bagger">';
+  html += '<div class="sc-header bagger">Classifica Piloti 2026 · Bagger World Cup</div>';
+
+  // 1. STAGIONE COMPLETATA
+  html += `<div class="season-progress-wrap">
+    <div class="season-progress-header">
+      <span>🏁 Stagione 2026 completata</span>
+      <span>Round 6 / 6 · 12 gare</span>
+    </div>
+    <div class="season-progress-track">
+      <div class="season-progress-fill" style="width: ${progressPct}%;"></div>
+    </div>
+  </div>`;
+
+  // 2. PODIO (ordine visuale: P2 · P1 · P3)
+  const top3 = riders.slice(0, 3);
+  const podiumOrder = [
+    { rider: top3[1], posClass: 'pos-2' },
+    { rider: top3[0], posClass: 'pos-1' },
+    { rider: top3[2], posClass: 'pos-3' }
+  ];
+  html += '<div class="podium-wrap">';
+  podiumOrder.forEach(p => {
+    if (!p.rider) return;
+    html += `
+      <div class="podium-card ${p.posClass}">
+        <div class="podium-rank">${p.rider.pos}</div>
+        <span class="podium-flag">${p.rider.flag}</span>
+        <div class="podium-name">${p.rider.name}</div>
+        <div class="podium-team">${p.rider.team} · ${p.rider.num}</div>
+        <div class="podium-pts">${p.rider.pts}</div>
+        <div class="podium-pts-label">Punti</div>
+      </div>`;
+  });
+  html += '</div>';
+
+  // 3. RICERCA
+  html += `<div class="search-wrap">
+    <span class="search-label">🔍 Cerca pilota:</span>
+    <input type="text" class="search-input" placeholder="Nome pilota o team..." oninput="filterRiders(this)">
+  </div>`;
+
+  // 4. CLASSIFICA COMPLETA (due colonne affiancate)
+  const midpoint = Math.ceil(riders.length / 2);
+  const halves = [riders.slice(0, midpoint), riders.slice(midpoint)];
+  function generateTable(list, tableId) {
+    let t = `<div class="standings-table-wrap"><table id="${tableId}"><thead><tr>
+      <th class="pos">#</th><th>Pilota</th><th class="pts">Punti</th><th class="gap">Distacco</th>
+    </tr></thead><tbody>`;
+    list.forEach(r => {
+      const gapVal = r.pos === 1 ? 'Leader' : `-${leaderPts - r.pts}`;
+      const topClass = r.pos <= 5 ? 'top-5' : '';
+      t += `<tr class="${topClass}">
+        <td class="pos">${r.pos}</td>
+        <td><div class="rider-cell">
+          <span class="rider-flag">${r.flag}</span>
+          <span>${r.name} <span class="rider-num">${r.num}</span>
+            <span class="rider-team">${r.team}</span></span>
+        </div></td>
+        <td class="pts">${r.pts}</td>
+        <td class="gap">${gapVal}</td>
+      </tr>`;
+    });
+    t += '</tbody></table></div>';
+    return t;
+  }
+  html += `<div class="standings-tables-grid">
+    <div class="standings-table-column">${generateTable(halves[0], 'table-b-1')}</div>
+    <div class="standings-table-column">${generateTable(halves[1], 'table-b-2')}</div>
+  </div>`;
+
+  // 5. NOTA CLASSIFICA TEAM
+  html += `<div class="team-note-card">ℹ️ <strong>Classifica team:</strong> il regolamento 2026 della Bagger World Cup non prevede una classifica team ufficiale — il titolo viene assegnato ai soli piloti. Le squadre in gara: Joe Rascal Racing, Niti Racing, Saddlemen Racing, ParkinGO Team, Wenger x KWR.</div>`;
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// ── RICERCA PILOTI ──
+function filterRiders(input) {
+  const filter = input.value.toUpperCase();
+  ['table-b-1', 'table-b-2'].forEach(function(id) {
+    const table = document.getElementById(id);
+    if (!table) return;
+    const tr = table.getElementsByTagName('tr');
+    for (let i = 1; i < tr.length; i++) {
+      const td = tr[i].getElementsByTagName('td')[1];
+      if (td) {
+        const txt = (td.textContent || td.innerText).toUpperCase();
+        tr[i].style.display = txt.indexOf(filter) > -1 ? '' : 'none';
+      }
+    }
+  });
+}
+
+// ── CALENDARIO ──
+function renderCalendar() {
+  const el = document.getElementById('cal-container');
+  if (!el) return;
+  let html = '<div class="cal-block-title bagger">🏆 Bagger World Cup 2026 — 6 round nei weekend MotoGP</div>';
+  html += '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Gran Premio</th><th>Circuito</th><th>Gare</th><th>Stato</th></tr></thead><tbody>';
+  CALENDAR_2026.forEach(function(r) {
+    html += `<tr class="${r.done ? 'done' : 'upcoming'}">
+      <td class="cal-round">${r.r}</td>
+      <td class="cal-date">${r.date}<br><small style="color:var(--muted)">Gare: ${r.raceDate}</small></td>
+      <td>${r.gp}</td>
+      <td>${r.circuit}<br><small style="color:var(--muted)">${r.city} · ${r.country}</small></td>
+      <td>${r.races}</td>
+      <td><span class="cal-badge done">Disputato</span></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+
+  // Calendario 2027 annunciato (8 round · 16 gare) — informativo
+  html += '<div class="cal-block-title bagger" style="margin-top:2rem;">📅 Calendario 2027 annunciato — 8 round · 16 gare (da confermare)</div>';
+  html += '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Circuito</th><th>Sede</th></tr></thead><tbody>';
+  CALENDAR_2027.forEach(function(r) {
+    html += `<tr class="upcoming">
+      <td class="cal-round">${r.r}</td>
+      <td class="cal-date">${r.date}</td>
+      <td>${r.circuit}</td>
+      <td>${r.city} · ${r.country}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+// ── RISULTATI ──
+function renderResults() {
+  const el = document.getElementById('results-container');
+  if (!el) return;
+  let html = '';
+  RACES_2026.forEach(function(ev, evIdx) {
+    html += `<div class="res-card" data-ev="${evIdx}">
+      <div class="res-card-header">
+        <div class="res-gp">${ev.gp} <small>· ${ev.circuit} · ${ev.city} · ${ev.date}</small></div>
+        <span class="res-cat-tag bagger">Bagger</span>
+      </div>` +
+      ev.races.map(function(r, rIdx) { return raceRowHTML(r, evIdx, rIdx); }).join('') +
+    '</div>';
+  });
+  el.innerHTML = html;
+  bindRaceResultClicks();
+}
+
+function raceRowHTML(r, evIdx, raceIdx) {
+  const note = r.note ? '<div class="w-team" style="width:100%">ℹ️ ' + r.note + '</div>' : '';
+  let rows = '';
+  const pod = r.podium || [];
+  if (pod.length) {
+    const medals = ['🥇', '🥈', '🥉'];
+    rows = pod.slice(0, 3).map(function(p, i) {
+      return '<div class="res-podium-row">' +
+        '<span class="p-medal">' + medals[i] + '</span>' +
+        '<span class="w-flag">' + p.flag + '</span>' +
+        '<span class="w-name">' + p.name + ' <small style="color:var(--muted)">' + (p.num || '') + '</small></span>' +
+        (p.team ? '<span class="w-team">' + p.team + '</span>' : '') +
+      '</div>';
+    }).join('');
+  }
+  const hasFull = r.full && r.full.length;
+  const hint = hasFull ? '<span class="res-more-hint">Classifica completa <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' : '';
+  return '<div class="res-race' + (hasFull ? ' res-race-clickable' : '') + '"' + (hasFull ? ' data-ev="' + evIdx + '" data-race="' + raceIdx + '"' : '') + '>' +
+    '<div class="res-race-label">' + r.label + '</div>' +
+    '<div class="res-winner">' + rows + note + hint + '</div>' +
+  '</div>';
+}
+
+function bindRaceResultClicks() {
+  document.querySelectorAll('.res-race-clickable').forEach(function(el) {
+    el.addEventListener('click', function() {
+      const evIdx = parseInt(el.getAttribute('data-ev'), 10);
+      const raceIdx = parseInt(el.getAttribute('data-race'), 10);
+      const ev = RACES_2026[evIdx];
+      const race = ev && ev.races[raceIdx];
+      if (race && race.full && race.full.length) {
+        openRaceResults(ev, race);
+      }
+    });
+  });
+}
+
+// ── OVERLAY CLASSIFICA COMPLETA GARA ──
+function openRaceResults(ev, race) {
+  const modal = document.getElementById('raceResultsModal');
+  document.getElementById('rr-head-gp').textContent = ev.gp + ' — ' + race.label;
+  document.getElementById('rr-head-sub').textContent = ev.circuit + ' · ' + ev.city + ' · ' + ev.date;
+  const full = race.full;
+  const hasGaps = full.every(function(p) { return typeof p.gap === 'string' && p.gap; });
+  const head = '<thead><tr><th>Pos</th><th>Pilota</th><th>Team</th>' + (hasGaps ? '<th>Distacco</th>' : '') + '<th>Punti</th></tr></thead>';
+  const rows = full.map(function(p) {
+    const pos = String(p.pos);
+    const posCls = pos === '1' ? 'first' : pos === '2' ? 'second' : pos === '3' ? 'third' : '';
+    return '<tr>' +
+      '<td class="rr-pos ' + posCls + '">' + pos + '</td>' +
+      '<td class="rr-name">' + (p.flag || '') + ' ' + p.name + (p.num ? ' <small style="color:var(--muted)">' + p.num + '</small>' : '') + '</td>' +
+      '<td class="rr-team">' + (p.team || '') + '</td>' +
+      (hasGaps ? '<td class="rr-gap">' + (p.gap || '') + '</td>' : '') +
+      '<td class="rr-pts">' + (p.pts !== undefined ? p.pts : '') + '</td>' +
+    '</tr>';
+  }).join('');
+  document.getElementById('rr-body').innerHTML =
+    '<table class="rr-table">' + head + '<tbody>' + rows + '</tbody></table>' +
+    '<div class="rr-pts-note">Punti per gara: scala ufficiale 25-20-16-13-11-10-9-8-7-6-5-4-3-2-1 (top 15).</div>';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeRaceResults() {
+  document.getElementById('raceResultsModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── NOTIZIE ──
+function newsMeta(n) { return n.meta || ('📅 ' + n.date + ' · ✍️ ' + (n.author || 'Redazione')); }
+function getNews() { return typeof NEWS_INDEX !== 'undefined' ? NEWS_INDEX : []; }
+
+function newsThumb(n) {
+  if (n.img) return '<img src="' + escAttr(n.img) + '" alt="' + escAttr(n.title) + '" onerror="this.parentElement.innerHTML=\'🏍️\'">';
+  return '<div class="ncf-img-gen">' +
+    '<span class="ncf-img-gen-cat">Bagger</span>' +
+    '<span class="ncf-img-gen-icon">🏍️</span>' +
+    '<span class="ncf-img-gen-title">"' + truncateNews(n.title, 50) + '"</span>' +
+    '<span class="ncf-img-gen-date">' + n.date + '</span>' +
+  '</div>';
+}
+
+// ── COLONNA DESTRA: ULTIME NOTIZIE (max 4) + bottone "Mostra tutte" ──
+function renderLatestNews() {
+  const el = document.getElementById('latest-news-list');
+  if (!el) return;
+  const NEWS = getNews();
+  const box = el.closest('.news-box');
+  const oldBtn = document.getElementById('bagger-all-news-btn');
+  if (oldBtn) oldBtn.remove();
+
+  if (!NEWS.length) {
+    el.innerHTML = '<div class="lni-empty">Nessuna notizia Bagger World Cup al momento: le aggiungi tu in NEWS_INDEX (guida nel sorgente) e compaiono qui.</div>';
+    return;
+  }
+
+  el.innerHTML = NEWS.slice(0, 4).map(function(n) {
+    return '<div class="latest-news-item" data-nl-title="' + escAttr(n.title) + '" style="cursor:pointer;">' +
+      '<div class="lni-img">' + (n.img
+        ? '<img src="' + escAttr(n.img) + '" alt="' + escAttr(n.title) + '" onerror="this.outerHTML=\'<div class=&quot;ncf-img-gen&quot;><span class=&quot;ncf-img-gen-icon&quot;>🏍️</span><span class=&quot;ncf-img-gen-cat&quot;>Bagger</span></div>\'">'
+        : '<div class="ncf-img-gen"><span class="ncf-img-gen-icon">🏍️</span><span class="ncf-img-gen-cat">Bagger</span></div>') +
+        '<span class="lni-cat bagger">Bagger</span>' +
+      '</div>' +
+      '<div class="lni-title">' + n.title + '</div>' +
+      '<div class="lni-date">📅 ' + n.date + '</div>' +
+    '</div>';
+  }).join('');
+
+  if (NEWS.length > 4 && box) {
+    const btn = document.createElement('button');
+    btn.className = 'all-news-link';
+    btn.id = 'bagger-all-news-btn';
+    btn.type = 'button';
+    btn.innerHTML = 'Mostra tutte le notizie (' + NEWS.length + ')' +
+      ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+    btn.addEventListener('click', openNewsList);
+    box.appendChild(btn);
+  }
+
+  el.querySelectorAll('.latest-news-item').forEach(function(itemEl) {
+    itemEl.addEventListener('click', function() {
+      const t = itemEl.getAttribute('data-nl-title');
+      const news = getNews().find(function(n) { return n.title === t; });
+      if (news) openNewsArticle(news);
+    });
+  });
+}
+
+// ── VISTA NOTIZIE: archivio completo ──
+function renderNewsArchive() {
+  const grid = document.getElementById('news-grid');
+  const noRes = document.getElementById('news-no-results');
+  if (!grid) return;
+  const NEWS = getNews();
+  if (!NEWS.length) {
+    grid.innerHTML = '';
+    if (noRes) {
+      noRes.textContent = 'Nessuna notizia disponibile al momento: le notizie Bagger World Cup si aggiungono in NEWS_INDEX (la guida è nel sorgente della pagina) e compaiono qui automaticamente.';
+      noRes.style.display = 'block';
+    }
+    return;
+  }
+  grid.innerHTML = NEWS.map(function(n) {
+    return '<div class="news-card-full" data-nl-title="' + escAttr(n.title) + '" style="cursor:pointer;">' +
+      '<div class="ncf-img">' + newsThumb(n) + '</div>' +
+      '<div class="ncf-body">' +
+        '<span class="tag ' + newsTagCls(n) + '">Bagger</span>' +
+        '<div class="ncf-title">' + n.title + '</div>' +
+        '<div class="ncf-desc">' + truncateNews(n.excerpt, 120) + '</div>' +
+        '<div class="ncf-meta">📅 ' + n.date + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  if (noRes) noRes.style.display = 'none';
+  grid.querySelectorAll('.news-card-full').forEach(function(el) {
+    el.addEventListener('click', function() {
+      const t = el.getAttribute('data-nl-title');
+      const news = getNews().find(function(n) { return n.title === t; });
+      if (news) openNewsArticle(news);
+    });
+  });
+}
+
+// ── OVERLAY "MOSTRA TUTTE LE NOTIZIE" ──
+function openNewsList() {
+  const NEWS = getNews();
+  const grid = document.getElementById('nl-grid');
+  const count = document.getElementById('nl-count');
+  if (!grid) return;
+  if (count) count.textContent = NEWS.length + (NEWS.length === 1 ? ' notizia' : ' notizie');
+  grid.innerHTML = NEWS.length ? NEWS.map(function(n) {
+    return '<div class="nl-card" data-nl-title="' + escAttr(n.title) + '" style="cursor:pointer;">' +
+      '<div class="nl-thumb">' + (n.img
+        ? '<img src="' + escAttr(n.img) + '" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.innerHTML=\'🏍️\'">'
+        : '🏍️') + '</div>' +
+      '<div class="nl-body"><span class="tag ' + newsTagCls(n) + '">Bagger</span>' +
+      '<h3>' + n.title + '</h3><div class="meta">📅 ' + n.date + '</div></div></div>';
+  }).join('') : '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted);">Nessuna notizia.</div>';
+  grid.querySelectorAll('.nl-card').forEach(function(el) {
+    el.addEventListener('click', function() {
+      const t = el.getAttribute('data-nl-title');
+      const news = NEWS.find(function(n) { return n.title === t; });
+      if (news) openNewsArticle(news);
+    });
+  });
+  document.getElementById('newsListModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeNewsList() {
+  const m = document.getElementById('newsListModal');
+  if (m) m.classList.remove('open');
+  document.body.style.overflow = (document.getElementById('newsModal') && document.getElementById('newsModal').classList.contains('open')) ? 'hidden' : '';
+}
+
+// ── MODAL ARTICOLO ──
+function openNewsArticle(n) {
+  const modal = document.getElementById('newsModal');
+  document.getElementById('nm-img').innerHTML = n.img
+    ? '<img src="' + escAttr(n.img) + '" alt="' + escAttr(n.title) + '" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.innerHTML=\'🏍️\'">'
+    : '🏍️';
+  document.getElementById('nm-tag').innerHTML = '<span class="tag ' + newsTagCls(n) + '">Bagger</span>';
+  document.getElementById('nm-title').textContent = n.title;
+  document.getElementById('nm-meta').textContent = newsMeta(n);
+  document.getElementById('nm-text').innerHTML = n.body || n.excerpt || '';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeNewsArticle() {
+  document.getElementById('newsModal').classList.remove('open');
+  const list = document.getElementById('newsListModal');
+  document.body.style.overflow = (list && list.classList.contains('open')) ? 'hidden' : '';
+}
+
+// ── NAVIGAZIONE SEZIONE ──
+function switchView(view) {
+  document.querySelectorAll('.section-nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+  let navBtn = null;
+  document.querySelectorAll('.section-nav-btn').forEach(function(b) {
+    if (b.getAttribute('data-view') === view) navBtn = b;
+  });
+  if (navBtn) navBtn.classList.add('active');
+  const panel = document.getElementById('view-' + view);
+  if (panel) panel.classList.add('active');
+  const hashMap = { 'standings': 'classifiche', 'calendar': 'calendario', 'results': 'risultati', 'news': 'notizie' };
+  history.replaceState(null, null, '#' + (hashMap[view] || view));
+  // rendering lazy: rendi la vista solo alla prima apertura
+  if (view === 'calendar' && !renderCalendar.done) { renderCalendar(); renderCalendar.done = true; }
+  if (view === 'results' && !renderResults.done) { renderResults(); renderResults.done = true; }
+  if (view === 'news') { renderNewsArchive(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── TEMA ──
+function initTheme() {
+  const saved = localStorage.getItem('moto2026-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  const icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = saved === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('moto2026-theme', next);
+  const icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
+}
+
+// ── SCROLL TO TOP ──
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('scroll-top-btn');
+  if (btn) {
+    if (window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  }
+});
+
+// ── ESC CHIUDI OVERLAY ──
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('newsModal') && document.getElementById('newsModal').classList.contains('open')) closeNewsArticle();
+  else if (document.getElementById('newsListModal') && document.getElementById('newsListModal').classList.contains('open')) closeNewsList();
+  else if (document.getElementById('raceResultsModal') && document.getElementById('raceResultsModal').classList.contains('open')) closeRaceResults();
+  else if (document.getElementById('auth-overlay') && document.getElementById('auth-overlay').classList.contains('open')) closeAuthModal();
+});
+
+// ── AVVIO ──
+initTheme();
+generateStandings();
+renderLatestNews();
+
+// deep linking iniziale: #classifiche/#calendario/#risultati/#notizie
+(function initialView() {
+  const hash = window.location.hash.replace('#', '');
+  const viewMap = { 'calendario': 'calendar', 'risultati': 'results', 'notizie': 'news', 'classifiche': 'standings' };
+  if (viewMap[hash]) switchView(viewMap[hash]);
+})();
+
+
+// foto campione (CHAMPION.img in bagger_data.js): sostituisce il placeholder
+(function setChampionPhoto() {
+  const slot = document.getElementById('champion-photo');
+  if (slot && CHAMPION.img) slot.innerHTML = '<img src="' + escAttr(CHAMPION.img) + '" alt="' + escAttr(CHAMPION.name) + '">';
+})();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
