@@ -1785,6 +1785,136 @@ nav.section-nav { display: flex !important; }
 .cal-badge.done { background: rgba(46,204,113,.14); color: #2ecc71; }
 .cal-badge.upcoming { background: rgba(232,0,29,.12); color: var(--red); }
 
+/* ── righe calendario cliccabili + modal dettaglio round (come worldsbk/classifica-jgprcc) ── */
+.cal-row-click { cursor: pointer; transition: background .15s; }
+.cal-row-click:hover td { background: rgba(20,200,152,.08); }
+[data-theme="light"] .cal-row-click:hover td { background: rgba(20,200,152,.12); }
+.cal-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: middle; }
+.cal-dot.d-bagger { background: var(--bagger); box-shadow: 0 0 0 3px rgba(20,200,152,.18); }
+
+/* ── modal dettaglio round del calendario ── */
+.rm-img {
+  margin-bottom: 1.2rem; height: 240px; overflow: hidden;
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.04); font-size: 2.5rem;
+}
+[data-theme="light"] .rm-img { background: rgba(0,0,0,.05); }
+.rm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rm-cats { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.rm-cat {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .35rem .75rem; border-radius: 999px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--border);
+  font-size: .85rem; font-weight: 600;
+}
+.rm-cats-title {
+  font-family: var(--font-condensed); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; font-size: .78rem; color: var(--muted); margin: 1.2rem 0 .5rem;
+}
+.rm-tech-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.rm-tech-table td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.rm-tech-table td:first-child {
+  color: var(--muted); width: 30%; font-family: var(--font-condensed);
+  text-transform: uppercase; letter-spacing: .05em; font-size: .78rem;
+}
+.rm-tech-table tr:last-child td { border-bottom: none; }
+.rm-note-text { font-size: .92rem; line-height: 1.7; color: var(--white); margin: 0; }
+
+/* ── scheda del campione (click sulla card a sinistra) ── */
+.champion-card.cat-bagger { cursor: pointer; }
+.ch-hl { display: flex; flex-direction: column; gap: .45rem; }
+.ch-hl-row {
+  display: flex; gap: .7rem; align-items: baseline;
+  padding: .55rem .7rem; background: rgba(255,255,255,.03);
+  border: 1px solid var(--border); border-radius: 9px;
+}
+.ch-hl-medal { font-size: 1.05rem; line-height: 1; flex-shrink: 0; }
+.ch-hl-gp { font-family: var(--font-condensed); font-weight: 700; font-size: .9rem; color: var(--white); white-space: nowrap; }
+.ch-hl-txt { color: var(--muted); font-size: .85rem; line-height: 1.5; }
+[data-theme="light"] .ch-hl-row { background: rgba(0,0,0,.03); }
+[data-theme="light"] .ch-hl-gp { color: #111; }
+[data-theme="light"] .ch-hl-txt { color: #555; }
+
+/* ── lightbox foto campione (click sulla foto per vederla grande) ── */
+.champion-photo { position: relative; cursor: zoom-in; }
+.champion-photo img { cursor: zoom-in; }
+.champion-photo::after {
+  content: '🔍'; position: absolute; top: 8px; right: 8px;
+  width: 26px; height: 26px; border-radius: 7px;
+  background: rgba(0,0,0,.62); display: flex; align-items: center; justify-content: center;
+  font-size: 13px; line-height: 1; pointer-events: none;
+}
+#cm-img { cursor: zoom-in; }
+#photoModal {
+  display: none; position: fixed; inset: 0; z-index: 1200;
+  background: rgba(0,0,0,.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 2rem;
+  cursor: zoom-out;
+}
+#photoModal.open { display: flex; }
+#photoModal img {
+  max-width: 94vw; max-height: 86vh; object-fit: contain; display: block;
+  border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.7); cursor: zoom-out;
+}
+#photoModal .pm-caption {
+  position: absolute; bottom: 1.1rem; left: 0; right: 0; text-align: center;
+  color: var(--muted); font-size: .85rem;
+  font-family: var(--font-condensed); letter-spacing: .05em;
+}
+#photoModal .pm-close {
+  position: absolute; top: 1.1rem; right: 1.1rem;
+  background: rgba(0,0,0,.55); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; border-radius: 8px;
+  width: 34px; height: 34px; font-size: 1.05rem;
+  display: flex; align-items: center; justify-content: center; transition: all .2s;
+}
+#photoModal .pm-close:hover { border-color: var(--red); color: var(--red); }
+
+/* ── stato vuoto risultati 2027 (come le altre pagine) ── */
+.res-empty {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--mid);
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+.res-empty-icon { font-size: 2.2rem; margin-bottom: .5rem; }
+.res-empty h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: .05em;
+  color: var(--white);
+  margin-bottom: .6rem;
+}
+.res-empty p {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.65;
+  max-width: 560px;
+  margin: 0 auto 1rem;
+}
+.res-empty p strong { color: var(--white); }
+.res-empty code {
+  font-family: monospace;
+  font-size: .8rem;
+  color: var(--red);
+  background: rgba(232,0,29,.08);
+  padding: .1rem .35rem;
+  border-radius: 3px;
+}
+.res-empty-link {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: .92rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.res-empty-link:hover { text-decoration: underline; }
+
 /* =========================================================
    VISTA RISULTATI
    ========================================================= */
@@ -2008,7 +2138,6 @@ nav.section-nav { display: flex !important; }
   text-align: center;
   max-width: 90%;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -2036,7 +2165,7 @@ nav.section-nav { display: flex !important; }
 [data-theme="light"] .tag-sbk.spb,
 [data-theme="light"] .tag-sbk.wcr { filter: none; }
 .ncf-title { font-weight: 700; color: var(--white); font-size: .98rem; line-height: 1.25; }
-.ncf-desc { color: var(--muted); font-size: .84rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ncf-desc { color: var(--muted); font-size: .84rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .ncf-meta { color: var(--muted); font-size: .74rem; margin-top: auto; }
 
 .no-results { color: var(--muted); text-align: center; padding: 2rem 0; font-size: .95rem; }
@@ -2182,7 +2311,7 @@ nav.section-nav { display: flex !important; }
 .nl-card h3 {
   font-family: var(--font-condensed); font-size: .95rem; line-height: 1.25;
   color: var(--white); margin: .3rem 0;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
 }
 .nl-card .meta { font-size: .72rem; color: var(--muted); }
 
@@ -2793,15 +2922,21 @@ nav.section-nav { display: flex !important; }
             <p>FIM HD Bagger World Cup · 2026</p>
           </div>
         </div>
-        <div class="champion-card cat-bagger">
+        <div class="champion-card cat-bagger" onclick="openChampionDetail()" onkeydown="if(event.key==='Enter')openChampionDetail()" tabindex="0" role="button" title="Apri la scheda del Campione">
           <div class="champion-year">2026</div>
           <div class="champion-trophy">🏆</div>
           <div class="champion-category">Bagger World Cup</div>
-          <div class="champion-photo" id="champion-photo">🏍️</div>
+          <!-- 📷 FOTO ARCHIE McDONALD (crash.net). Cliccando la card si apre la
+               scheda del Campione; cliccando la FOTO si apre l'ingrandimento (lightbox).
+               La foto grande nella scheda è CHAMPION_PROFILE.photo nello script qui sotto. -->
+          <div class="champion-photo" id="champion-photo" onclick="openChampionPhoto(event)" title="Apri la foto ingrandita">
+            <img src="https://www.crash.net/sites/default/files/2026-09/r06-aut-archie-mcdonald-champion_004.jpg?width=1600" alt="Archie McDonald — Campione Bagger World Cup 2026" onerror="this.outerHTML='🏍️'">
+          </div>
           <div class="champion-name">Archie McDonald <span style="font-size:1.2rem">🇦🇺</span></div>
           <div class="champion-team">Joe Rascal Racing · #69</div>
           <div class="champion-detail">Primo Campione della Bagger World Cup · 202 punti · 2 vittorie (COTA G1, Silverstone G2) · 9 podi su 12 gare</div>
           <div class="champion-detail" style="margin-top:.5rem;font-size:.72rem;color:var(--muted);">Resta Campione in carica fino alla proclamazione del Campione 2027</div>
+          <div class="champion-detail" style="margin-top:.45rem;font-size:.72rem;color:var(--bagger);">👆 Clicca per la scheda del Campione</div>
         </div>
         <div class="serie-info-card">
           <h3>🏍️ La serie</h3>
@@ -2826,8 +2961,8 @@ nav.section-nav { display: flex !important; }
       <!-- VISTA: CALENDARIO -->
       <div class="view-panel" id="view-calendar">
         <div class="subpage-intro">
-          <h2>Calendario <span>2026</span></h2>
-          <p>Il calendario ufficiale della Bagger World Cup: sei round dentro i weekend MotoGP, con Gara 1 e Gara 2 valide per il punteggio.</p>
+          <h2>Calendario <span>2027</span></h2>
+          <p>Otto round da Austin a Portimão, sempre dentro i weekend MotoGP e con due gare valide per punti per weekend: il calendario della Bagger World Cup 2027. <strong>Clicca su un round</strong> per aprire la scheda con circuito, date e scheda tecnica.</p>
         </div>
         <div class="cal-block" id="cal-container"></div>
       </div>
@@ -2835,8 +2970,8 @@ nav.section-nav { display: flex !important; }
       <!-- VISTA: RISULTATI -->
       <div class="view-panel" id="view-results">
         <div class="subpage-intro">
-          <h2>Risultati <span>2026</span></h2>
-          <p>I podi di tutte le 12 gare della stagione. Clicca su una gara per visualizzare la classifica completa con punti e distacchi quando disponibili.</p>
+          <h2>Risultati <span>2027</span></h2>
+          <p>Solo i risultati ufficiali delle gare disputate. Durante la stagione 2027 i podi compaiono qui dopo ogni round disputato: clicca su una gara con la classifica completa per vederla in dettaglio con punti e distacchi.</p>
         </div>
         <div id="results-container"></div>
       </div>
@@ -2856,7 +2991,7 @@ nav.section-nav { display: flex !important; }
     <aside class="news-sidebar">
       <div class="news-box">
         <div class="news-box-header">
-          <h2>/ Ultime notizie</h2>
+          <h2>Ultime notizie</h2>
           <p>Bagger World Cup</p>
         </div>
         <div id="latest-news-list"></div>
@@ -2915,6 +3050,49 @@ nav.section-nav { display: flex !important; }
       </div>
       <div class="rr-body" id="rr-body"></div>
     </div>
+  </div>
+
+  <!-- ══ MODAL DETTAGLIO ROUND CALENDARIO (click sulla riga del round) ══ -->
+  <div class="news-modal-overlay" id="roundModal" onclick="if(event.target===this)closeRoundDetail()">
+    <div class="news-modal">
+      <div class="nm-header">
+        <div class="nm-tag"><span class="cal-badge upcoming" id="rm-badge">Da disputare</span></div>
+        <button class="nm-close" onclick="closeRoundDetail()" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="nm-body">
+        <div class="rm-img" id="rm-img"></div>
+        <div class="nm-title" id="rm-title"></div>
+        <div class="nm-meta" id="rm-meta"></div>
+        <div class="rm-cats" id="rm-cats"></div>
+        <div class="rm-tech" id="rm-tech"></div>
+        <div class="rm-note" id="rm-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL SCHEDA DEL CAMPIONE (click sulla card a sinistra) ══ -->
+  <div class="news-modal-overlay" id="championModal" onclick="if(event.target===this)closeChampionDetail()">
+    <div class="news-modal">
+      <div class="nm-header">
+        <div class="nm-tag"><span class="cal-badge done">🏆 Campione 2026</span></div>
+        <button class="nm-close" onclick="closeChampionDetail()" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="nm-body">
+        <div class="rm-img" id="cm-img" onclick="openChampionPhoto(event)" title="Apri la foto ingrandita"></div>
+        <div class="nm-title" id="cm-title"></div>
+        <div class="nm-meta" id="cm-meta"></div>
+        <div id="cm-stats"></div>
+        <div id="cm-story"></div>
+        <div id="cm-highlights"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LIGHTBOX FOTO CAMPIONE (click sulla foto) ══ -->
+  <div id="photoModal" onclick="if(event.target===this)closeChampionPhoto()">
+    <button class="pm-close" onclick="closeChampionPhoto()" type="button" aria-label="Chiudi">✕</button>
+    <img alt="" id="pm-img" onclick="closeChampionPhoto()" src=""/>
+    <div class="pm-caption" id="pm-caption"></div>
   </div>
 
 <footer>
@@ -3038,7 +3216,44 @@ const CHAMPION = {
   num: '#69',
   team: 'Joe Rascal Racing',
   detail: 'Primo Campione della Bagger World Cup · 202 punti · 2 vittorie (COTA G1, Silverstone G2) · 9 podi su 12 gare. Resta Campione in carica fino alla proclamazione del Campione 2027.',
-  img: ''   // slot fotografia: inserire qui il percorso (es. img/news/bagger/mcdonald.jpg)
+  img: ''   // facoltativo: percorso alternativo per la foto del campione (se impostato
+            // vince sul tag <img> presente nella card — vedi .champion-photo nell'HTML)
+};
+
+// ── SCHEDA DEL CAMPIONE (si apre cliccando la card a sinistra) ──
+// Tutto quello che compare nella scheda è qui sotto: foto, righe della tabella,
+// storia e pillole. I fatti sono quelli della stagione 2026 in questa pagina.
+const CHAMPION_PROFILE = {
+  photo: 'https://www.crash.net/sites/default/files/2026-09/r06-aut-archie-mcdonald-champion_004.jpg?width=1600',
+  meta: '🇦🇺 Australia · Joe Rascal Racing · #69 · Harley-Davidson Grand American Touring',
+  stats: [
+    ['Stagione', '2026 · 2027'],
+    ['Punti', '202'],
+    ['Vittorie', '2 · COTA Gara 1, Silverstone Gara 2'],
+    ['Podi', '9 / 12 gare'],
+    ['Pole e record', '1 pole · record sul giro 2:08.832 a Silverstone'],
+    ['Margine finale', '+9 su Gutiérrez (193) · +10 su Granado (192)']
+  ],
+ 
+story: [
+  'Archie McDonald, ventenne australiano di Jindera, entra nella storia conquistando il primo titolo della FIM Harley-Davidson Bagger World Cup. La sua stagione 2026, però, va ben oltre i risultati sportivi: dietro il successo del pilota del Joe Rascal Racing si nasconde una vicenda personale dolorosissima, segnata dalla morte del fratello maggiore Toby, di appena 22 anni. I due erano cresciuti insieme condividendo la passione per le moto: Toby non era soltanto suo fratello, ma anche il suo migliore amico e il suo primo tifoso.',
+  'L’inizio del campionato sembra quello di una favola: ad Austin, Archie vince la prima gara nella storia della Bagger World Cup, precedendo Jake Lewis e Filippo Rovelli, e conquista immediatamente la leadership con 41 punti. Ma poche settimane dopo, al ritorno in Australia, la sua vita viene sconvolta: trova il fratello Toby morto suicida. Una tragedia che lo lascia completamente devastato. Racconterà successivamente di essersi chiuso in sé stesso, incapace persino di parlare con i propri genitori per un periodo. Nonostante il dolore, dopo appena una settimana decide di ripartire per l’Europa, lasciando la famiglia, la fidanzata e gli amici per continuare a inseguire il sogno mondiale. Una scelta difficilissima, con il desiderio di portare avanti anche quel sogno che aveva condiviso con Toby.',
+  'La pista diventa progressivamente anche un modo per ricordare il fratello e trasformare la propria esperienza in un messaggio di sensibilizzazione sulla salute mentale. Archie aderisce alla Push-Up Challenge, completando 3.307 flessioni nel mese di giugno, mentre il team Joe Rascal Racing collabora con Push for Better, portando in pista una livrea dedicata alla salute mentale. Sul fronte sportivo, l’australiano continua a essere protagonista: dopo il Mugello resta al comando della classifica con 73 punti, mentre a Silverstone firma il suo weekend migliore, conquistando la pole position, il record della categoria in 2:08.832 e la vittoria di Gara 2, dopo il secondo posto in Gara 1 alle spalle della wildcard Bradley Smith.',
+  'Nel finale di stagione McDonald continua a lottare per il titolo, conquistando altri podi e arrivando al Red Bull Ring con un vantaggio importante. In Gara 1 chiude secondo, mentre nella decisiva Gara 2, nonostante un problema al freno posteriore, riesce a portare la moto al traguardo in ottava posizione: abbastanza per diventare il primo campione della storia della Bagger World Cup con 202 punti, nove davanti a Óscar Gutiérrez e dieci su Eric Granado. Nove podi in dodici gare e due vittorie coronano una stagione straordinaria. Ma il momento più emozionante arriva dopo il titolo, quando Archie dedica ufficialmente il mondiale a Toby: "I dedicate this completely to Toby. I love you and miss you so much". Il trofeo diventa così molto più di una coppa: il simbolo di un sogno inseguito insieme e portato a termine nonostante una perdita impossibile da dimenticare.'
+],
+
+  highlights: [
+    ['🥇', 'Austin · Gara 1', 'Vince la prima gara nella storia della Bagger World Cup'],
+    ['🥉', 'Austin · Gara 2', 'Terzo dietro Óscar Gutiérrez ed Eric Granado'],
+    ['🥉', 'Mugello · Gara 1', 'Terzo dietro Gutiérrez e Granado'],
+    ['🥉', 'Mugello · Gara 2', 'Ancora terzo, alle spalle di Andrea Iannone ed Eric Granado'],
+    ['🥈', 'Silverstone · Gara 1', 'Secondo a soli 0.112 secondi dalla wildcard Bradley Smith'],
+    ['🥇', 'Silverstone · Gara 2', 'Vince dalla pole e firma il record assoluto della categoria in qualifica'],
+    ['🥉', 'Aragón · Gara 1', 'Terzo dietro Andrea Iannone e Óscar Gutiérrez'],
+    ['🥉', 'Aragón · Gara 2', 'Ancora terzo, completando un doppio podio nel weekend'],
+    ['🥈', 'Red Bull Ring · Gara 1', 'Secondo dietro Gutiérrez, davanti a James Rispoli'],
+    ['🏆', 'Red Bull Ring · Gara 2', 'Ottavo al traguardo: conquista il primo titolo mondiale Bagger']
+]
 };
 
 // ── CLASSIFICA FINALE PILOTI 2026 (16 piloti classificati) ──
@@ -3061,279 +3276,52 @@ const STANDINGS_2026 = [
   { pos: 16, flag: '🇺🇸', num: '#88', name: 'Max Flinders',      team: 'ParkinGO Team',     pts: 14  }
 ];
 
-// ── CALENDARIO 2026 — 6 round nei weekend MotoGP, 12 gare ──
-const CALENDAR_2026 = [
-  { r: 1, date: '27–29 Marzo 2026',      raceDate: '29 Marzo',   gp: 'Red Bull Grand Prix of the United States', circuit: 'Circuit of the Americas', city: 'Austin', country: 'USA',          races: '2 gare (Gara 1 · Gara 2)', done: true },
-  { r: 2, date: '29–31 Maggio 2026',     raceDate: '31 Maggio',  gp: 'Brembo Grand Prix of Italy',               circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero', country: 'Italia', races: '2 gare (Gara 1 · Gara 2)', done: true },
-  { r: 3, date: '26–28 Giugno 2026',     raceDate: '28 Giugno',  gp: 'Tissot Grand Prix of the Netherlands',     circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi',            races: '2 gare (Gara 1 · Gara 2)', done: true },
-  { r: 4, date: '7–9 Agosto 2026',       raceDate: '9 Agosto',   gp: 'Qatar Airways Grand Prix of Great Britain', circuit: 'Silverstone Circuit', city: 'Silverstone', country: 'Regno Unito',   races: '2 gare (Gara 1 · Gara 2)', done: true },
-  { r: 5, date: '28–30 Agosto 2026',     raceDate: '30 Agosto',  gp: 'Michelin Grand Prix of Aragon',            circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna',           races: '2 gare (Gara 1 · Gara 2)', done: true },
-  { r: 6, date: '18–20 Settembre 2026',  raceDate: '20 Settembre', gp: 'Qatar Airways Grand Prix of Austria',    circuit: 'Red Bull Ring', city: 'Spielberg', country: 'Austria',          races: '2 gare (Gara 1 · Gara 2)', done: true }
-];
-
-// Calendario 2027 annunciato (8 round, 16 gare) — solo informazione, da confermare
+// Calendario 2027 annunciato (8 round, 16 gare) — da confermare:
+// righe cliccabili → scheda round con circuito, date e scheda tecnica.
 const CALENDAR_2027 = [
-  { r: 1, circuit: 'Circuit of the Americas', city: 'Austin', country: 'USA', date: '23–25 Aprile 2027' },
-  { r: 2, circuit: 'Circuit Bugatti', city: 'Le Mans', country: 'Francia', date: '14–16 Maggio 2027' },
-  { r: 3, circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero', country: 'Italia', date: '28–30 Maggio 2027' },
-  { r: 4, circuit: 'Circuit de Barcelona-Catalunya', city: 'Barcellona', country: 'Spagna', date: '11–13 Giugno 2027' },
-  { r: 5, circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', date: '25–27 Giugno 2027' },
-  { r: 6, circuit: 'Red Bull Ring', city: 'Spielberg', country: 'Austria', date: '27–29 Agosto 2027' },
-  { r: 7, circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', date: '17–19 Settembre 2027' },
-  { r: 8, circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', date: '1–3 Ottobre 2027' }
+  { key: 'cota',      r: 1, circuit: 'Circuit of the Americas', city: 'Austin', country: 'USA', date: '23–25 Aprile 2027' },
+  { key: 'lemans',    r: 2, circuit: 'Circuit Bugatti', city: 'Le Mans', country: 'Francia', date: '14–16 Maggio 2027' },
+  { key: 'mugello',   r: 3, circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero', country: 'Italia', date: '28–30 Maggio 2027' },
+  { key: 'catalunya', r: 4, circuit: 'Circuit de Barcelona-Catalunya', city: 'Barcellona', country: 'Spagna', date: '11–13 Giugno 2027' },
+  { key: 'assen',     r: 5, circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', date: '25–27 Giugno 2027' },
+  { key: 'rbr',       r: 6, circuit: 'Red Bull Ring', city: 'Spielberg', country: 'Austria', date: '27–29 Agosto 2027' },
+  { key: 'aragon',    r: 7, circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', date: '17–19 Settembre 2027' },
+  { key: 'portimao',  r: 8, circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', date: '1–3 Ottobre 2027' }
 ];
 
-// ── RISULTATI 2026 — 6 round, 2 gare ciascuno, classifiche complete ──
-// full: {pos, flag, num, name, team, pts, gap?} — pts da scala ufficiale,
-// gap solo dove pubblicato ufficialmente (Silverstone, margini di vittoria).
-const RACES_2026 = [
-  {
-    gp: 'Round 1 · Grand Prix of the United States', circuit: 'Circuit of the Americas', city: 'Austin (USA)', date: '27–29 Marzo 2026',
-    races: [
-      { label: 'Gara 1', note: 'Prima gara della storia della serie: McDonald vince, Lewis P2, Rovelli P3. Gutiérrez ottavo, Pratama ritirato.',
-        podium: [
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
-          { flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing' },
-          { flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team' }
-        ],
-        full: [
-          { pos: 1, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 25 },
-          { pos: 2, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 20 },
-          { pos: 3, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 16 },
-          { pos: 4, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 13 },
-          { pos: 5, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 11 },
-          { pos: 6, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 10 },
-          { pos: 7, flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 9 },
-          { pos: 8, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 8 },
-          { pos: 'Rit.', flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 0 }
-        ] },
-      { label: 'Gara 2', note: 'Gutiérrez riporta la Niti Racing sul gradino più alto; doppio ritiro Saddlemen (T. Wyman e C. Wyman).',
-        podium: [
-          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25 },
-          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20 },
-          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
-          { pos: 4, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 13 },
-          { pos: 5, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 11 },
-          { pos: 6, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 10 },
-          { pos: 7, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 9 },
-          { pos: 'Rit.', flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 0 },
-          { pos: 'Rit.', flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 0 }
-        ] }
-    ]
-  },
-  {
-    gp: 'Round 2 · Grand Prix of Italy', circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero (Italia)', date: '29–31 Maggio 2026',
-    races: [
-      { label: 'Gara 1', note: 'Gutiérrez batte Granado di 0.171 secondi; Iannone, al debutto sulla Bagger, quarto con due long-lap penalty.',
-        podium: [
-          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25, gap: '—' },
-          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20, gap: '+0.171' },
-          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
-          { pos: 4, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 13 },
-          { pos: 5, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 11 },
-          { pos: 6, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 10 },
-          { pos: 7, flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 9 },
-          { pos: 8, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 8 },
-          { pos: 9, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 7 },
-          { pos: 'Rit.', flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 0 }
-        ] },
-      { label: 'Gara 2', note: 'Iannone vince la sua prima gara nella serie con il giro record 1:56.804; Gutiérrez cade mentre duellava per la vittoria.',
-        podium: [
-          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 25, gap: '—' },
-          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20, gap: '+0.512' },
-          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
-          { pos: 4, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 13 },
-          { pos: 5, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 11 },
-          { pos: 6, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 10 },
-          { pos: 7, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 9 },
-          { pos: 8, flag: '🇺🇸', num: '#34', name: 'Cody Wyman', team: 'Joe Rascal Racing', pts: 8 },
-          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7 },
-          { pos: 10, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 6 }
-        ] }
-    ]
-  },
-  {
-    gp: 'Round 3 · Grand Prix of the Netherlands', circuit: 'TT Circuit Assen', city: 'Assen (Paesi Bassi)', date: '26–28 Giugno 2026',
-    races: [
-      { label: 'Gara 1', note: 'Granado si impone con 2.358 secondi di margine su Gutiérrez e prende per la prima volta la testa del campionato.',
-        podium: [
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
-          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
-          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 25, gap: '—' },
-          { pos: 2, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 20, gap: '+2.358' },
-          { pos: 3, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 16 },
-          { pos: 4, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 13 },
-          { pos: 5, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 11 },
-          { pos: 6, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 10 },
-          { pos: 7, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 9 },
-          { pos: 8, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 8 },
-          { pos: 9, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 7 },
-          { pos: 10, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 6 }
-        ] },
-      { label: 'Gara 2', note: 'Gutiérrez risponde e vince la seconda gara olandese; Iannone e Granado completano il podio.',
-        podium: [
-          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
-          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25 },
-          { pos: 2, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 20 },
-          { pos: 3, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 16 },
-          { pos: 4, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 13 },
-          { pos: 5, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 11 },
-          { pos: 6, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 10 },
-          { pos: 7, flag: '🇺🇸', num: '#13', name: 'Cory West', team: 'Saddlemen Racing', pts: 9 },
-          { pos: 8, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 8 },
-          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7 },
-          { pos: 10, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 6 }
-        ] }
-    ]
-  },
-  {
-    gp: 'Round 4 · Grand Prix of Great Britain', circuit: 'Silverstone Circuit', city: 'Silverstone (Regno Unito)', date: '7–9 Agosto 2026',
-    races: [
-      { label: 'Gara 1', note: 'Wildcard vincente: Bradley Smith (ParkinGO Team) batte McDonald di 0.112 secondi dopo il duello dell\'ultimo giro.',
-        podium: [
-          { flag: '🇬🇧', num: '#38', name: 'Bradley Smith', team: 'ParkinGO Team' },
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇬🇧', num: '#38', name: 'Bradley Smith', team: 'ParkinGO Team', pts: 25, gap: '15:10.265' },
-          { pos: 2, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 20, gap: '+0.112' },
-          { pos: 3, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 16, gap: '+0.724' },
-          { pos: 4, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 13, gap: '+2.433' },
-          { pos: 5, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 11, gap: '+2.578' },
-          { pos: 6, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 10, gap: '+11.113' },
-          { pos: 7, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 9, gap: '+16.718' },
-          { pos: 8, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 8, gap: '+29.887' },
-          { pos: 9, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 7, gap: '+32.417' },
-          { pos: 10, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 6, gap: '+45.001' }
-        ] },
-      { label: 'Gara 2', note: 'McDonald, partito dalla pole con record assoluto della categoria (2:08.832), vince davanti a Granado e Torres: podio tutto Joe Rascal Racing.',
-        podium: [
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
-          { flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 25, gap: '15:13.752' },
-          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20, gap: '+0.757' },
-          { pos: 3, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 16, gap: '+2.164' },
-          { pos: 4, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 13, gap: '+4.149' },
-          { pos: 5, flag: '🇬🇧', num: '#38', name: 'Bradley Smith', team: 'ParkinGO Team', pts: 11, gap: '+4.391' },
-          { pos: 6, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 10, gap: '+5.240' },
-          { pos: 7, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 9, gap: '+15.154' },
-          { pos: 8, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 8, gap: '+19.959' },
-          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7, gap: '+20.519' },
-          { pos: 10, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 6, gap: '+21.135' }
-        ] }
-    ]
-  },
-  {
-    gp: 'Round 5 · Grand Prix of Aragon', circuit: 'MotorLand Aragón', city: 'Alcañiz (Spagna)', date: '28–30 Agosto 2026',
-    races: [
-      { label: 'Gara 1', note: 'Iannone vince in Spagna; Granado, Lewis e Pratama ritirati.',
-        podium: [
-          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
-          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 25 },
-          { pos: 2, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 20 },
-          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
-          { pos: 4, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 13 },
-          { pos: 5, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 11 },
-          { pos: 6, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 10 },
-          { pos: 7, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 9 },
-          { pos: 'Rit.', flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 0 },
-          { pos: 'Rit.', flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 0 },
-          { pos: 'Rit.', flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 0 }
-        ] },
-      { label: 'Gara 2', note: 'Prima doppietta nella storia della serie: Iannone si impone anche in Gara 2; Gutiérrez ritirato.',
-        podium: [
-          { flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing' },
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 25 },
-          { pos: 2, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 20 },
-          { pos: 3, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 16 },
-          { pos: 4, flag: '🇪🇸', num: '#81', name: 'Jordi Torres', team: 'Joe Rascal Racing', pts: 13 },
-          { pos: 5, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 11 },
-          { pos: 6, flag: '🇮🇹', num: '#27', name: 'Filippo Rovelli', team: 'ParkinGO Team', pts: 10 },
-          { pos: 7, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 9 },
-          { pos: 8, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 8 },
-          { pos: 9, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 7 },
-          { pos: 'Rit.', flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 0 }
-        ] }
-    ]
-  },
-  {
-    gp: 'Round 6 · Grand Prix of Austria — Finale', circuit: 'Red Bull Ring', city: 'Spielberg (Austria)', date: '18–20 Settembre 2026',
-    races: [
-      { label: 'Gara 1', note: 'Gutiérrez vince e rimonta a −7; McDonald secondo a +0.8s. Iannone e Granado a terra nello stesso punto.',
-        podium: [
-          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
-          { flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing' },
-          { flag: '🇺🇸', num: '#43', name: 'James Rispoli', team: 'Joe Rascal Racing' }
-        ],
-        full: [
-          { pos: 1, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 25 },
-          { pos: 2, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 20 },
-          { pos: 3, flag: '🇺🇸', num: '#43', name: 'James Rispoli', team: 'Joe Rascal Racing', pts: 16 },
-          { pos: 4, flag: '🇺🇸', num: '#33', name: 'Kyle Wyman', team: 'Wenger x KWR', pts: 13 },
-          { pos: 5, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 11 },
-          { pos: 6, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 10 },
-          { pos: 7, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 9 },
-          { pos: 8, flag: '🇺🇸', num: '#88', name: 'Max Flinders', team: 'ParkinGO Team', pts: 8 },
-          { pos: 9, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 7 },
-          { pos: 'Rit.', flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 0 },
-          { pos: 'Rit.', flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 0 }
-        ] },
-      { label: 'Gara 2', note: 'Granado vince l\'ultima gara della stagione; McDonald, ottavo, si laurea primo Campione Bagger World Cup con 202 punti.',
-        podium: [
-          { flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing' },
-          { flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing' },
-          { flag: '🇺🇸', num: '#33', name: 'Kyle Wyman', team: 'Wenger x KWR' }
-        ],
-        full: [
-          { pos: 1, flag: '🇧🇷', num: '#51', name: 'Eric Granado', team: 'Joe Rascal Racing', pts: 25 },
-          { pos: 2, flag: '🇪🇸', num: '#99', name: 'Óscar Gutiérrez', team: 'Niti Racing', pts: 20 },
-          { pos: 3, flag: '🇺🇸', num: '#33', name: 'Kyle Wyman', team: 'Wenger x KWR', pts: 16 },
-          { pos: 4, flag: '🇺🇸', num: '#43', name: 'James Rispoli', team: 'Joe Rascal Racing', pts: 13 },
-          { pos: 5, flag: '🇺🇸', num: '#2', name: 'Maxwell Toth', team: 'Saddlemen Racing', pts: 11 },
-          { pos: 6, flag: '🇮🇹', num: '#29', name: 'Andrea Iannone', team: 'Niti Racing', pts: 10 },
-          { pos: 7, flag: '🇺🇸', num: '#85', name: 'Jake Lewis', team: 'Saddlemen Racing', pts: 9 },
-          { pos: 8, flag: '🇦🇺', num: '#69', name: 'Archie McDonald', team: 'Joe Rascal Racing', pts: 8 },
-          { pos: 9, flag: '🇮🇩', num: '#20', name: 'Dimas Ekky Pratama', team: 'Niti Racing', pts: 7 },
-          { pos: 10, flag: '🇺🇸', num: '#88', name: 'Max Flinders', team: 'ParkinGO Team', pts: 6 },
-          { pos: 11, flag: '🇺🇸', num: '#10', name: 'Travis Wyman', team: 'Saddlemen Racing', pts: 5 }
-        ] }
-    ]
-  }
-];
+// ═══════════════════════════════════════════════════════════════
+// CIRCUIT_INFO — scheda tecnica dei 9 circuiti (calendario 2027 + Silverstone, round del 2026)
+// (dati verificati via Wikipedia / motogp.com / siti ufficiali dei circuiti;
+//  immagini aeree image-search, fallback onerror 🏍️). key = chiave del round.
+// ═══════════════════════════════════════════════════════════════
+const CIRCUIT_INFO = {
+  cota:       { name: 'Circuit of the Americas', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d8817edc8bc7.jpg', len: '5.513 m', turns: '20 curve (11 sx · 9 dx)', dir: 'senso antiorario', since: 'inaugurato nel 2012 · esordio MotoGP nel 2013', record: 'MotoGP · M. Márquez · 2\'00.864 (2024)', note: 'La curva 1 sale di 41 metri verso il cielo di Austin: staccata al vertice, in leggera discesa, tra le più iconiche del calendario.' },
+  mugello:    { name: 'Autodromo Internazionale del Mugello', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6bd60821a983.jpg', len: '5.245 m', turns: '15 curve', dir: 'senso orario', since: 'impianto definitivo dal 1974 · tempio della velocità in Toscana', record: 'MotoGP · M. Márquez · 1\'44.169 (2025)', note: 'Il rettilineo dei box di 1.141 km è tra i più veloci del motociclismo: si superano i 350 km/h prima di San Donato.' },
+  silverstone:{ name: 'Silverstone Circuit', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4d5ea5f45f1b.jpg', len: '5.891 m', turns: '18 curve', dir: 'senso orario', since: 'ospita il GP di Gran Bretagna dal 1948', record: 'MotoGP · F. Quartararo · 1\'57.233 (2025)', note: 'La sequenza Maggotts-Becketts-Chapel è il serpentello veloce più celebre del calendario: cambi di direzione in pieno, uno dopo l\'altro.' },
+  lemans:    { name: 'Circuit Bugatti', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d25a04c8f4e6.jpg', len: '4.185 m', turns: '14 curve (5 sx · 9 dx)', dir: 'senso orario', since: 'inaugurato nel 1965 · ricavato dentro il tracciato della 24 Ore', record: 'MotoGP · F. Quartararo · 1\'29.324 (2025)', note: 'Frenate continue e sorpassi al Garage Vert: il tracciato corto di Le Mans premia chi stacca tardi. Rettilineo più lungo: 674 m.' },
+  catalunya: { name: 'Circuit de Barcelona-Catalunya', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/15bf24d1af92.jpg', len: '4.657 m', turns: '14 curve', dir: 'senso orario', since: 'inaugurato nel 1991 · sede del GP di Catalogna', record: 'MotoGP · Á. Márquez · 1\'37.536 (2025)', note: 'Le curve 13-14, doppia destra in sesta marcia verso il traguardo, sono il punto dove nasce il sorpasso decisivo.' },
+  assen:     { name: 'TT Circuit Assen', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10f178675b37.jpg', len: '4.542 m', turns: '18 curve', dir: 'senso antiorario', since: 'layout stradale dal 1926 · circuito dal 1955, "Cattedrale della velocità"', record: 'MotoGP · F. Bagnaia · 1\'31.866 (2024)', note: 'Il Geert Timmerbocht e la curva finale Stekkenwheel, ricostruite nel 2006, chiudono il giro con l\'inclinazione massima.' },
+  rbr:       { name: 'Red Bull Ring', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5ae4146caf00.jpg', len: '4.318 m', turns: '10 curve (3 sx · 7 dx)', dir: 'senso orario', since: 'ridisegnato nel 1996 come A1 Ring · Red Bull Ring dal 2011', record: 'MotoGP · M. Bezzecchi · 1\'28.060 (2025)', note: 'Salita massima del 12% e discesa del 9,3%: il tracciato di Spielberg è un rollercoaster tra i prati della Stiria.' },
+  aragon:    { name: 'MotorLand Aragón', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/15577f4b84dd.jpg', len: '5.077 m', turns: '17 curve (10 sx · 7 dx)', dir: 'senso orario', since: 'inaugurato nel 2009', record: 'MotoGP · J. Zarco · 1\'46.195 (2023)', note: 'Le curve 8-9 scendono con una pendenza del 7%: "la collina" di Alcañiz che lascia senza fiato ai piloti.' },
+  portimao:  { name: 'Autódromo Internacional do Algarve', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ca6efd50b13.jpg', len: '4.653 m', turns: '15 curve', dir: 'senso orario', since: 'inaugurato nel 2008', record: 'WSBK · T. Razgatlıoğlu · 1\'40.519 (2024)', note: 'Dislivelli da rollercoaster: la discesa verso il "Turn 1" nascosto è il punto più spettacolare del tracciato algarvio.' }
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  RACES_2027 — risultati della stagione 2027: si aggiungono round dopo round
+//  durante la stagione. Struttura di ogni round:
+//
+//  { gp: 'Round 1 · Grand Prix of the Americas', circuit: 'Circuit of the Americas',
+//    city: 'Austin (USA)', date: '23–25 Aprile 2027',
+//    races: [
+//      { label: 'Gara 1', podium: [{flag,num,name,team}, ...],
+//        full: [{pos,flag,num,name,team,pts,gap?}, ...] },
+//      { label: 'Gara 2', ... }
+//    ] }
+//
+//  Finché l'array è vuoto, la vista Risultati mostra lo stato
+//  «stagione in attesa del via» con il primo round del calendario 2027.
+// ═══════════════════════════════════════════════════════════════
+const RACES_2027 = [];
 
 // ═══════════════════════════════════════════════════════════════
 //  NEWS_INDEX — ARCHIVIO NOTIZIE BAGGER WORLD CUP
@@ -3342,60 +3330,15 @@ const RACES_2026 = [
 //  Tutte le notizie sono categoria 'Bagger' → tag viola (come le notizie del sito).
 // ═══════════════════════════════════════════════════════════════
 const NEWS_INDEX = [
-  { cat: 'Bagger',
-    title: 'McDonald è il primo Campione della Bagger World Cup',
-    excerpt: 'A Spielberg l\'australiano della Joe Rascal Racing conquista il titolo inaugurale: l\'ottavo posto in Gara 2 basta per il mondiale. Granado vince l\'ultima gara della stagione.',
-    date: '20 set 2026', author: 'Redazione', img: '',
-    body: '<p>Archie McDonald è il primo Campione della Harley-Davidson Bagger World Cup. Al Red Bull Ring l\'australiano della Joe Rascal Racing chiude la stagione inaugurale con 202 punti, nove podi e due vittorie — la Gara 1 ad Austin e la Gara 2 a Silverstone — mantenendo nove punti di vantaggio su Oscar Gutiérrez (Niti Racing, 193) e dieci su Eric Granado (Joe Rascal Racing, 192).</p><p>Nella Gara 2 finale a triumphare è Granado, che dopo il ritiro di Gara 1 rimonta fino al successo davanti a Gutiérrez e Kyle Wyman (Wenger x KWR, al podio alla sua seconda gara nel mondiale). McDonald, ottavo al traguardo, può festeggiare: bastava arrivare a punti.</p><p>In Gara 1 il weekend era iniziato con la vittoria di Gutiérrez davanti a McDonald e al wildcard James Rispoli, mentre Andrea Iannone — doppio vincitore ad Aragón — ed Eric Granado erano caduti nello stesso punto della pista.</p>',
-    meta: '📅 20 set 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'Iannone firma la prima doppietta nella storia della Bagger World Cup',
-    excerpt: 'A MotorLand Aragón il pilota Niti Racing vince Gara 1 e Gara 2: nessuno prima di lui era riuscito a fare doppio nella giovane serie.',
-    date: '30 ago 2026', author: 'Redazione', img: '',
-    body: '<p>Andrea Iannone entra nella storia della Harley-Davidson Bagger World Cup: al MotorLand Aragón il pilota della Niti Racing vince entrambe le gare del weekend, prima doppietta mai realizzata nella stagione inaugurale della serie.</p><p>Un weekend perfetto quello dell\'italiano, autore del giro più veloce in entrambe le gare. Nel finale di campionato Iannone si riporta a 157 punti, mentre il mondiale resta in tre: Granado conduce con 147 punti prima del round, McDonald segue a 142 e Gutiérrez a 128.</p>',
-    meta: '📅 30 ago 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'Silverstone: Smith vince in casa, McDonald torna sul gradino più alto',
-    excerpt: 'Wildcard vincente per Bradley Smith in Gara 1; in Gara 2 McDonald, partito dalla pole con il record assoluto della categoria, completa il podio tutto Joe Rascal.',
-    date: '9 ago 2026', author: 'Redazione', img: '',
-    body: '<p>Round 4 della Bagger World Cup davanti a oltre 105.000 spettatori nel weekend del Gran Premio di Gran Bretagna di MotoGP. In Gara 1 la wildcard Bradley Smith (ParkinGO Team) realizza il sogno: vince davanti ad Archie McDonald di appena 0.112 secondi, dopo un ultimo giro di duello record.</p><p>In Gara 2 McDonald non sbaglia: partito dalla pole con il nuovo record assoluto della categoria a Silverstone (2:08.832), l\'australiano si impone davanti ai compagni di squadra Eric Granado e Jordi Torres — podio interamente Joe Rascal Racing.</p><p>Il campionato si stringe: Granado conduce con 5 punti di margine su McDonald, con due round ancora in programma.</p>',
-    meta: '📅 9 ago 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'Assen: Granado e Gutiérrez si dividono le vittorie',
-    excerpt: 'Granado conquista la sua prima vittoria nella serie con 2.358 secondi di margine e prende la testa del campionato; Gutiérrez risponde in Gara 2.',
-    date: '28 giu 2026', author: 'Redazione', img: '',
-    body: '<p>Il Tissot Grand Prix of the Netherlands rimanda la lotta al titolo in pieno equilibrio. In Gara 1 Eric Granado, in pole per la terza volta consecutiva, si impone con 2.358 secondi di margine su Oscar Gutiérrez, con Andrea Iannone sul terzo gradino del podio.</p><p>In Gara 2 tocca a Gutiérrez: la Niti Racing torna a vincere con il brasiliano Granado terzo. Dopo Assen Granado è il nuovo leader del mondiale con 111 punti, seguito da Gutiérrez a 109.</p>',
-    meta: '📅 28 giu 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'Mugello: Gutiérrez e Iannone vincono davanti al pubblico italiano',
-    excerpt: 'Gutiérrez batte Granado di 0.171 secondi in Gara 1; Iannone, al debutto sulla Road Glide, vince Gara 2 con il giro record 1:56.804.',
-    date: '30 mag 2026', author: 'Redazione', img: '',
-    body: '<p>La Bagger World Cup arriva in Europa e al Mugello regala due finali emozionanti. In Gara 1 Oscar Gutiérrez respinge l\'assalto di Eric Granado e vince di 0.171 secondi, con Archie McDonald a completare il podio dopo un Otto giri di battaglia a tre.</p><p>In Gara 2 tocca ad Andrea Iannone: al debutto sulla Road Glide con quasi nessuna esperienza sulla Bagger, il pilota della Niti Racing supera Granado negli ultimi giri e vince con il giro più veloce in gara (1:56.804), salutando il pubblico italiano.</p><p>Dopo il round toscano McDonald guida il campionato con 73 punti, davanti a Granado (70) e Gutiérrez (64).</p>',
-    meta: '📅 30 mag 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'Austin: McDonald e Gutiérrez vincono il round inaugurale',
-    excerpt: 'McDonald conquista la prima gara della storia della Bagger World Cup al Circuit of the Americas; Gutiérrez risponde in Gara 2.',
-    date: '29 mar 2026', author: 'Redazione', img: '',
-    body: '<p>La storia è stata scritta al Circuit of the Americas: Archie McDonald (Joe Rascal Racing) vince la prima gara della Harley-Davidson Bagger World Cup, precedendo Jake Lewis (Saddlemen Racing) e Filippo Rovelli (ParkinGO Team).</p><p>Nella Gara 2 della domenica Oscar Gutiérrez (Niti Racing) si impone davanti a Eric Granado e McDonald. Dopo il round inaugurale McDonald guida il campionato con 41 punti, davanti a Gutiérrez e Lewis (33).</p>',
-    meta: '📅 29 mar 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'La griglia globale prende forma: ecco la entry list 2026',
-    excerpt: 'Joe Rascal Racing (3 moto), Saddlemen (3), Niti Racing (2), ParkinGO (1) e le wildcard: la griglia inaugurale del mondiale Bagger si completa.',
-    date: '16 mar 2026', author: 'Redazione', img: '',
-    body: '<p>A poche settimane dal debutto la griglia della Harley-Davidson Bagger World Cup prende forma. La entry list 2026 comprende Joe Rascal Racing (Australia, 3 moto), Saddlemen Racing (USA, 3 moto), Niti Racing (Indonesia, 2 moto) e il ParkinGO Team (Italia, 1 moto), con Cecchini Racing tra le voci in trattna e le wildcard di programma durante la stagione.</p><p>Tutte le squadre utilizzano la piattaforma Harley-Davidson Grand American Touring specificata dalla serie.</p>',
-    meta: '📅 16 mar 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'Confermati nuovi team e formato weekend, aperta la vendita biglietti',
-    excerpt: 'Harley-Davidson aggiorna la griglia con Niti Racing (Indonesia) e definisce il format: gare sabato e domenica nei weekend MotoGP.',
-    date: '22 gen 2026', author: 'Redazione', img: '',
-    body: '<p>Harley-Davidson conferma gli accordi con i nuovi team della Bagger World Cup: alla Saddlemen Race Development (USA), al Joe Rascal Racing (Australia) e alla Cecchini Racing (Italia) si aggiunge la Niti Racing (Indonesia), prima squadra indonesiana a correre sulla piattaforma MotoGP.</p><p>Contestualmente la serie ha rivelato il formato del weekend: due gare valide per il punteggio, sabato e domenica, dentro il programma ufficiale dei Gran Premi MotoGP. Aperta anche la vendita dei biglietti.</p>',
-    meta: '📅 22 gen 2026 · ✍️ Redazione' },
-  { cat: 'Bagger',
-    title: 'Nata la Harley-Davidson Bagger World Cup: 6 weekend MotoGP, 12 gare',
-    excerpt: 'Svelata al Red Bull Ring la prima serie mondiale dedicata alle bagger: calendario 2026 da Austin a Spielberg, gare nei weekend MotoGP.',
-    date: '15 ago 2025', author: 'Redazione', img: '',
-    body: '<p>Harley-Davidson e MotoGP svelano al Red Bull Ring la «Harley-Davidson Bagger World Cup», il primo campionato mondiale dedicato alle motociclette bagger da competizione. La serie debutta nel 2026 su sei weekend MotoGP, per un totale di dodici gare valide per il punteggio.</p><p>Il calendario della stagione inaugurale: Circuit of the Americas (27–29 marzo), Mugello (29–31 maggio), Assen (26–28 giugno), Silverstone (7–9 agosto), MotorLand Aragón (28–30 agosto) e Red Bull Ring (18–20 settembre). Moto derivate dalla piattaforma Grand American Touring, oltre 200 CV.</p>',
-    meta: '📅 15 ago 2025 · ✍️ Redazione' }
+//{ cat: 'Bagger', title: 'McDonald è il primo Campione della Bagger World Cup', excerpt: 'A Spielberg l’australiano della Joe Rascal Racing conquista il titolo inaugurale: l’ottavo posto in Gara 2 basta per il mondiale. Granado vince l’ultima gara della stagione.', date: '20 set 2026', author: 'Redazione', img: '', body: '<p>Archie McDonald è il primo Campione della Harley-Davidson Bagger World Cup. Al Red Bull Ring l’australiano della Joe Rascal Racing chiude la stagione inaugurale con 202 punti, nove podi e due vittorie — la Gara 1 ad Austin e la Gara 2 a Silverstone — mantenendo nove punti di vantaggio su Oscar Gutiérrez (Niti Racing, 193) e dieci su Eric Granado (Joe Rascal Racing, 192).</p><p>Nella Gara 2 finale a trionfare è Granado, che dopo il ritiro di Gara 1 rimonta fino al successo davanti a Gutiérrez e Kyle Wyman (Wenger x KWR, al podio alla sua seconda gara nel mondiale). McDonald, ottavo al traguardo, può festeggiare: bastava arrivare a punti.</p><p>In Gara 1 il weekend era iniziato con la vittoria di Gutiérrez davanti a McDonald e al wildcard James Rispoli, mentre Andrea Iannone ed Eric Granado erano caduti nello stesso punto della pista.</p>', meta: '📅 20 set 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'Iannone firma la prima doppietta nella storia della Bagger World Cup', excerpt: 'A MotorLand Aragón il pilota Niti Racing vince Gara 1 e Gara 2: nessuno prima di lui era riuscito a fare doppietta nella giovane serie.', date: '30 ago 2026', author: 'Redazione', img: '', body: '<p>Andrea Iannone entra nella storia della Harley-Davidson Bagger World Cup: al MotorLand Aragón il pilota della Niti Racing vince entrambe le gare del weekend, prima doppietta mai realizzata nella stagione inaugurale della serie.</p><p>Un weekend perfetto quello dell’italiano, autore del giro più veloce in entrambe le gare. Nel finale di campionato Iannone si riporta a 157 punti, mentre il mondiale resta in tre: Granado conduce con 147 punti prima del round, McDonald segue a 142 e Gutiérrez a 128.</p>', meta: '📅 30 ago 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'Silverstone: Smith vince in casa, McDonald torna sul gradino più alto', excerpt: 'Wildcard vincente per Bradley Smith in Gara 1; in Gara 2 McDonald, partito dalla pole con il record assoluto della categoria, completa il podio tutto Joe Rascal.', date: '9 ago 2026', author: 'Redazione', img: '', body: '<p>Round 4 della Bagger World Cup davanti a oltre 105.000 spettatori nel weekend del Gran Premio di Gran Bretagna di MotoGP. In Gara 1 la wildcard Bradley Smith (ParkinGO Team) realizza il sogno: vince davanti ad Archie McDonald di appena 0.112 secondi, dopo un ultimo giro di duello record.</p><p>In Gara 2 McDonald non sbaglia: partito dalla pole con il nuovo record assoluto della categoria a Silverstone (2:08.832), l’australiano si impone davanti ai compagni di squadra Eric Granado e Jordi Torres — podio interamente Joe Rascal Racing.</p><p>Il campionato si stringe: Granado conduce con 5 punti di margine su McDonald, con due round ancora in programma.</p>', meta: '📅 9 ago 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'Assen: Granado e Gutiérrez si dividono le vittorie', excerpt: 'Granado conquista la sua prima vittoria nella serie con 2.358 secondi di margine e prende la testa del campionato; Gutiérrez risponde in Gara 2.', date: '28 giu 2026', author: 'Redazione', img: '', body: '<p>Il Tissot Grand Prix of the Netherlands rimanda la lotta al titolo in pieno equilibrio. In Gara 1 Eric Granado, in pole per la terza volta consecutiva, si impone con 2.358 secondi di margine su Oscar Gutiérrez, con Andrea Iannone sul terzo gradino del podio.</p><p>In Gara 2 tocca a Gutiérrez: la Niti Racing torna a vincere con il brasiliano Granado terzo. Dopo Assen Granado è il nuovo leader del mondiale con 111 punti, seguito da Gutiérrez a 109.</p>', meta: '📅 28 giu 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'Mugello: Gutiérrez e Iannone vincono davanti al pubblico italiano', excerpt: 'Gutiérrez batte Granado di 0.171 secondi in Gara 1; Iannone, al debutto sulla Road Glide, vince Gara 2 con il giro record 1:56.804.', date: '30 mag 2026', author: 'Redazione', img: '', body: '<p>La Bagger World Cup arriva in Europa e al Mugello regala due finali emozionanti. In Gara 1 Oscar Gutiérrez respinge l’assalto di Eric Granado e vince di 0.171 secondi, con Archie McDonald a completare il podio dopo otto giri di battaglia a tre.</p><p>In Gara 2 tocca ad Andrea Iannone: al debutto sulla Road Glide con quasi nessuna esperienza sulla Bagger, il pilota della Niti Racing supera Granado negli ultimi giri e vince con il giro più veloce in gara (1:56.804), salutando il pubblico italiano.</p><p>Dopo il round toscano McDonald guida il campionato con 73 punti, davanti a Granado (70) e Gutiérrez (64).</p>', meta: '📅 30 mag 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'Austin: McDonald e Gutiérrez vincono il round inaugurale', excerpt: 'McDonald conquista la prima gara della storia della Bagger World Cup al Circuit of the Americas; Gutiérrez risponde in Gara 2.', date: '29 mar 2026', author: 'Redazione', img: '', body: '<p>La storia è stata scritta al Circuit of the Americas: Archie McDonald (Joe Rascal Racing) vince la prima gara della Harley-Davidson Bagger World Cup, precedendo Jake Lewis (Saddlemen Racing) e Filippo Rovelli (ParkinGO Team).</p><p>Nella Gara 2 della domenica Oscar Gutiérrez (Niti Racing) si impone davanti a Eric Granado e McDonald. Dopo il round inaugurale McDonald guida il campionato con 41 punti, davanti a Gutiérrez e Lewis (33).</p>', meta: '📅 29 mar 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'La griglia globale prende forma: ecco la entry list 2026', excerpt: 'Joe Rascal Racing (3 moto), Saddlemen (3), Niti Racing (2), ParkinGO (1) e le wildcard: la griglia inaugurale del mondiale Bagger si completa.', date: '16 mar 2026', author: 'Redazione', img: '', body: '<p>A poche settimane dal debutto la griglia della Harley-Davidson Bagger World Cup prende forma. La entry list 2026 comprende Joe Rascal Racing (Australia, 3 moto), Saddlemen Racing (USA, 3 moto), Niti Racing (Indonesia, 2 moto) e il ParkinGO Team (Italia, 1 moto), con Cecchini Racing tra le voci in trattativa e le wildcard di programma durante la stagione.</p><p>Tutte le squadre utilizzano la piattaforma Harley-Davidson Grand American Touring specificata dalla serie.</p>', meta: '📅 16 mar 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'Confermati nuovi team e formato weekend, aperta la vendita biglietti', excerpt: 'Harley-Davidson aggiorna la griglia con Niti Racing (Indonesia) e definisce il format: gare sabato e domenica nei weekend MotoGP.', date: '22 gen 2026', author: 'Redazione', img: '', body: '<p>Harley-Davidson conferma gli accordi con i nuovi team della Bagger World Cup: alla Saddlemen Race Development (USA), al Joe Rascal Racing (Australia) e alla Cecchini Racing (Italia) si aggiunge la Niti Racing (Indonesia), prima squadra indonesiana a correre sulla piattaforma MotoGP.</p><p>Contestualmente la serie ha rivelato il formato del weekend: due gare valide per il punteggio, sabato e domenica, dentro il programma ufficiale dei Gran Premi MotoGP. Aperta anche la vendita dei biglietti.</p>', meta: '📅 22 gen 2026 · ✍️ Redazione' },
+//{ cat: 'Bagger', title: 'Nata la Harley-Davidson Bagger World Cup: 6 weekend MotoGP, 12 gare', excerpt: 'Svelata al Red Bull Ring la prima serie mondiale dedicata alle bagger: calendario 2026 da Austin a Spielberg, gare nei weekend MotoGP.', date: '15 ago 2025', author: 'Redazione', img: '', body: '<p>Harley-Davidson e MotoGP svelano al Red Bull Ring la Harley-Davidson Bagger World Cup, il primo campionato mondiale dedicato alle motociclette bagger da competizione. La serie debutta nel 2026 su sei weekend MotoGP, per un totale di dodici gare valide per il punteggio.</p><p>Il calendario della stagione inaugurale: Circuit of the Americas (27–29 marzo), Mugello (29–31 maggio), Assen (26–28 giugno), Silverstone (7–9 agosto), MotorLand Aragón (28–30 agosto) e Red Bull Ring (18–20 settembre). Moto derivate dalla piattaforma Grand American Touring, oltre 200 CV.</p>', meta: '📅 15 ago 2025 · ✍️ Redazione' }
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -3412,7 +3355,7 @@ function truncateNews(s, n) {
   s = String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
   return s.length > n ? s.slice(0, n).trim() + '…' : s.trim();
 }
-function newsTagCls(n) { return 'tag-bagger'; }   // notizie Bagger: viola, come nel sito
+function newsTagCls(n) { return 'tag-bagger'; }   // notizie Bagger: teal (come il resto della pagina)
 function newsCatLabel(cat) { return 'Bagger'; }
 
 // ── CLASSIFICHE ──
@@ -3518,33 +3461,124 @@ function filterRiders(input) {
   });
 }
 
+// ── MODAL DETTAGLIO ROUND (click sulla riga del calendario — come worldsbk/juniorgp) ──
+function openRoundDetail(key) {
+  var round = null;
+  for (var i = 0; i < CALENDAR_2027.length; i++) { if (CALENDAR_2027[i].key === key) { round = CALENDAR_2027[i]; break; } }
+  if (!round) return;
+  var info = CIRCUIT_INFO[key] || {};
+  var badge = round.done
+    ? '<span class="cal-badge done">Disputato</span>'
+    : '<span class="cal-badge upcoming">Da disputare</span>';
+  document.getElementById('rm-badge').outerHTML = badge.replace('<span', '<span id="rm-badge"');
+  // immagine aerea con fallback 🏍️
+  document.getElementById('rm-img').innerHTML = info.img
+    ? '<img src="' + escAttr(info.img) + '" alt="' + escAttr(info.name || round.circuit) + '" onerror="this.parentElement.innerHTML=\'🏍️\'">'
+    : '🏍️';
+  document.getElementById('rm-title').textContent = 'Round ' + round.r + ' · ' + round.circuit;
+  document.getElementById('rm-meta').innerHTML =
+    '📅 ' + escAttr(round.date) + ' · 📍 ' + escAttr((round.city || '') + (round.country ? ', ' + round.country : '')) +
+    (info.len ? ' · ⏱️ ' + info.len + ' · ' + info.turns + ' · ' + info.dir : '');
+  // unica categoria in gara: Bagger World Cup (2 gare per weekend)
+  document.getElementById('rm-cats').innerHTML =
+    '<div class="rm-cats-title">In gara</div>' +
+    '<span class="rm-cat" title="Bagger World Cup · due gare valide per punti per weekend">' +
+    '<i class="cal-dot d-bagger"></i>Bagger World Cup · 2 gare (Gara 1 · Gara 2)</span>';
+  // scheda tecnica
+  var tech = [];
+  tech.push(['Stato round', round.done ? 'Disputato' : 'Da disputare']);
+  tech.push(['Stagione', '2027 · date da confermare']);
+  if (round.gp) tech.push(['Gran Premio', round.gp]);
+  if (info.len) tech.push(['Lunghezza', info.len]);
+  if (info.turns) tech.push(['Curve', info.turns]);
+  if (info.dir) tech.push(['Direzione', info.dir]);
+  if (info.since) tech.push(['Storia', info.since]);
+  if (info.record) tech.push(['Record pista', info.record]);
+  document.getElementById('rm-tech').innerHTML =
+    '<div class="rm-cats-title">Scheda tecnica</div><table class="rm-tech-table">' +
+    tech.map(function(row) { return '<tr><td>' + escAttr(row[0]) + '</td><td>' + escAttr(row[1]) + '</td></tr>'; }).join('') +
+    '</table>';
+  document.getElementById('rm-note').innerHTML = info.note
+    ? '<div class="rm-cats-title">Il perché del circuito</div><p class="rm-note-text">' + escAttr(info.note) + '</p>' : '';
+  document.getElementById('roundModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeRoundDetail() {
+  document.getElementById('roundModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── SCHEDA DEL CAMPIONE (click sulla card a sinistra) ──
+function openChampionDetail() {
+  const p = CHAMPION_PROFILE || {};
+  document.getElementById('cm-img').innerHTML = p.photo
+    ? '<img src="' + escAttr(p.photo) + '" alt="' + escAttr(CHAMPION.name) + ' — Campione Bagger World Cup 2026" onerror="this.parentElement.innerHTML=\'🏍️\'">'
+    : '🏍️';
+  document.getElementById('cm-title').textContent = CHAMPION.name + ' · ' + CHAMPION.num;
+  document.getElementById('cm-meta').textContent = p.meta || '';
+  document.getElementById('cm-stats').innerHTML =
+    '<div class="rm-cats-title">Il Campione in numeri</div><table class="rm-tech-table">' +
+    (p.stats || []).map(function(row) { return '<tr><td>' + escAttr(row[0]) + '</td><td>' + escAttr(row[1]) + '</td></tr>'; }).join('') +
+    '</table>';
+  document.getElementById('cm-story').innerHTML =
+    '<div class="rm-cats-title" style="margin-top:1.2rem;">La storia del titolo</div>' +
+    (p.story || []).map(function(t) { return '<p class="rm-note-text" style="margin:.7rem 0 0;">' + escAttr(t) + '</p>'; }).join('');
+  document.getElementById('cm-highlights').innerHTML =
+    '<div class="rm-cats-title" style="margin-top:1.2rem;">Stagione in pillole</div><div class="ch-hl">' +
+    (p.highlights || []).map(function(h) {
+      return '<div class="ch-hl-row"><span class="ch-hl-medal">' + h[0] + '</span>' +
+        '<span class="ch-hl-gp">' + escAttr(h[1]) + '</span>' +
+        '<span class="ch-hl-txt">' + escAttr(h[2]) + '</span></div>';
+    }).join('') + '</div>';
+  document.getElementById('championModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeChampionDetail() {
+  document.getElementById('championModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── LIGHTBOX FOTO CAMPIONE (click sulla foto, nella card o nella scheda) ──
+function openChampionPhoto(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  var img = null;
+  if (ev && ev.target) img = ev.target.tagName === 'IMG' ? ev.target : (ev.target.querySelector && ev.target.querySelector('img'));
+  if (!img) img = document.querySelector('#champion-photo img');
+  var src = (img && img.getAttribute('src')) || (CHAMPION_PROFILE && CHAMPION_PROFILE.photo) || '';
+  if (!src) return;
+  var big = document.getElementById('pm-img');
+  big.src = src;
+  big.alt = CHAMPION.name + ' — Campione Bagger World Cup ' + CHAMPION.year;
+  document.getElementById('pm-caption').textContent =
+    CHAMPION.name + ' · Campione Bagger World Cup ' + CHAMPION.year + ' · clicca per chiudere';
+  document.getElementById('photoModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeChampionPhoto() {
+  document.getElementById('photoModal').classList.remove('open');
+  // non sblocca lo scroll se sotto è rimasta aperta un'altra scheda
+  var anyOpen = ['championModal', 'roundModal', 'raceResultsModal', 'newsModal', 'newsListModal'].some(function(id) {
+    var el = document.getElementById(id);
+    return el && el.classList.contains('open');
+  });
+  document.body.style.overflow = anyOpen ? 'hidden' : '';
+}
+
 // ── CALENDARIO ──
 function renderCalendar() {
   const el = document.getElementById('cal-container');
   if (!el) return;
-  let html = '<div class="cal-block-title bagger">🏆 Bagger World Cup 2026 — 6 round nei weekend MotoGP</div>';
-  html += '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Gran Premio</th><th>Circuito</th><th>Gare</th><th>Stato</th></tr></thead><tbody>';
-  CALENDAR_2026.forEach(function(r) {
-    html += `<tr class="${r.done ? 'done' : 'upcoming'}">
-      <td class="cal-round">${r.r}</td>
-      <td class="cal-date">${r.date}<br><small style="color:var(--muted)">Gare: ${r.raceDate}</small></td>
-      <td>${r.gp}</td>
-      <td>${r.circuit}<br><small style="color:var(--muted)">${r.city} · ${r.country}</small></td>
-      <td>${r.races}</td>
-      <td><span class="cal-badge done">Disputato</span></td>
-    </tr>`;
-  });
-  html += '</tbody></table>';
-
-  // Calendario 2027 annunciato (8 round · 16 gare) — informativo
-  html += '<div class="cal-block-title bagger" style="margin-top:2rem;">📅 Calendario 2027 annunciato — 8 round · 16 gare (da confermare)</div>';
-  html += '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Circuito</th><th>Sede</th></tr></thead><tbody>';
+  // Calendario 2027 (8 round · 16 gare) — righe cliccabili con scheda round
+  let html = '<div class="cal-block-title bagger">Harley-Davidson Bagger World Cup 2027 — 8 round · 16 gare</div>';
+  html += '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Circuito</th><th>Sede</th><th>Gare</th><th>Stato</th></tr></thead><tbody>';
   CALENDAR_2027.forEach(function(r) {
-    html += `<tr class="upcoming">
+    html += `<tr class="upcoming cal-row-click" data-key="${r.key}" onclick="openRoundDetail('${r.key}')" title="Apri la scheda del round">
       <td class="cal-round">${r.r}</td>
       <td class="cal-date">${r.date}</td>
-      <td>${r.circuit}</td>
-      <td>${r.city} · ${r.country}</td>
+      <td>${r.circuit}<br><small style="color:var(--muted)">${r.city} · ${r.country}</small></td>
+      <td>Weekend MotoGP</td>
+      <td>2 gare (Gara 1 · Gara 2)</td>
+      <td><span class="cal-badge upcoming">Da disputare</span></td>
     </tr>`;
   });
   html += '</tbody></table>';
@@ -3556,20 +3590,39 @@ function renderResults() {
   const el = document.getElementById('results-container');
   if (!el) return;
   let html = '';
-  RACES_2026.forEach(function(ev, evIdx) {
-    html += `<div class="res-card" data-ev="${evIdx}">
-      <div class="res-card-header">
-        <div class="res-gp">${ev.gp} <small>· ${ev.circuit} · ${ev.city} · ${ev.date}</small></div>
-        <span class="res-cat-tag bagger">Bagger</span>
-      </div>` +
-      ev.races.map(function(r, rIdx) { return raceRowHTML(r, evIdx, rIdx); }).join('') +
+  // ── stagione 2027: risultati man mano che vengono disputati (come WSBK/JuniorGP) ──
+  if (RACES_2027.length) {
+    html += '<div class="cal-block-title bagger">📅 Risultati 2027 — 8 round · 16 gare</div>';
+    RACES_2027.forEach(function(ev, evIdx) {
+      html += `<div class="res-card" data-ev="${evIdx}">
+        <div class="res-card-header">
+          <div class="res-gp">${ev.gp} <small>· ${ev.circuit} · ${ev.city} · ${ev.date}</small></div>
+          <span class="res-cat-tag bagger">Bagger</span>
+        </div>` +
+        ev.races.map(function(r, rIdx) { return raceRowHTML(r, '2027', evIdx, rIdx); }).join('') +
+      '</div>';
+    });
+  } else {
+    // stagione 2027 non ancora iniziata: stato elegante col primo round
+    const first = CALENDAR_2027[0];
+    html += '<div class="res-empty">' +
+      '<div class="res-empty-icon">🏁</div>' +
+      '<h3>Bagger World Cup 2027 · stagione in attesa del via</h3>' +
+      (first
+        ? '<p>Il primo round è il <strong>' + first.date + '</strong> al <strong>' + first.circuit +
+          '</strong> (' + first.city + ', ' + first.country +
+          '). Dopo ogni gara disputata i risultati compaiono qui: si aggiungono in ' +
+          '<code>RACES_2027</code> (la guida è nel sorgente della pagina).</p>'
+        : '<p>I risultati della stagione 2027 compaiono qui dopo ogni round: si aggiungono in ' +
+          '<code>RACES_2027</code> (la guida è nel sorgente della pagina).</p>') +
+      '<button type="button" class="res-empty-link" onclick="switchView(\'calendar\')">Vedi il calendario 2027 →</button>' +
     '</div>';
-  });
+  }
   el.innerHTML = html;
   bindRaceResultClicks();
 }
 
-function raceRowHTML(r, evIdx, raceIdx) {
+function raceRowHTML(r, poolName, evIdx, raceIdx) {
   const note = r.note ? '<div class="w-team" style="width:100%">ℹ️ ' + r.note + '</div>' : '';
   let rows = '';
   const pod = r.podium || [];
@@ -3586,7 +3639,7 @@ function raceRowHTML(r, evIdx, raceIdx) {
   }
   const hasFull = r.full && r.full.length;
   const hint = hasFull ? '<span class="res-more-hint">Classifica completa <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' : '';
-  return '<div class="res-race' + (hasFull ? ' res-race-clickable' : '') + '"' + (hasFull ? ' data-ev="' + evIdx + '" data-race="' + raceIdx + '"' : '') + '>' +
+  return '<div class="res-race' + (hasFull ? ' res-race-clickable' : '') + '"' + (hasFull ? ' data-pool="' + poolName + '" data-ev="' + evIdx + '" data-race="' + raceIdx + '"' : '') + '>' +
     '<div class="res-race-label">' + r.label + '</div>' +
     '<div class="res-winner">' + rows + note + hint + '</div>' +
   '</div>';
@@ -3595,9 +3648,10 @@ function raceRowHTML(r, evIdx, raceIdx) {
 function bindRaceResultClicks() {
   document.querySelectorAll('.res-race-clickable').forEach(function(el) {
     el.addEventListener('click', function() {
+      const pool = RACES_2027;   // unica stagione in pagina: 2027
       const evIdx = parseInt(el.getAttribute('data-ev'), 10);
       const raceIdx = parseInt(el.getAttribute('data-race'), 10);
-      const ev = RACES_2026[evIdx];
+      const ev = pool[evIdx];
       const race = ev && ev.races[raceIdx];
       if (race && race.full && race.full.length) {
         openRaceResults(ev, race);
@@ -3829,9 +3883,11 @@ window.addEventListener('scroll', function() {
 // ── ESC CHIUDI OVERLAY ──
 document.addEventListener('keydown', function(e) {
   if (e.key !== 'Escape') return;
-  if (document.getElementById('newsModal') && document.getElementById('newsModal').classList.contains('open')) closeNewsArticle();
+  if (document.getElementById('photoModal') && document.getElementById('photoModal').classList.contains('open')) closeChampionPhoto();
+  else if (document.getElementById('newsModal') && document.getElementById('newsModal').classList.contains('open')) closeNewsArticle();
   else if (document.getElementById('newsListModal') && document.getElementById('newsListModal').classList.contains('open')) closeNewsList();
   else if (document.getElementById('raceResultsModal') && document.getElementById('raceResultsModal').classList.contains('open')) closeRaceResults();
+  else if (document.getElementById('championModal') && document.getElementById('championModal').classList.contains('open')) closeChampionDetail();
   else if (document.getElementById('auth-overlay') && document.getElementById('auth-overlay').classList.contains('open')) closeAuthModal();
 });
 
