@@ -1209,10 +1209,11 @@
   --jgp-m2: #f7a600;   /* JuniorGP Moto2 */
   --jgp-m3: #00b4d8;   /* JuniorGP Moto3 */
   --jgp-m4: #ff6b35;   /* JuniorGP Moto4 */
+  --jgp-stk: #128a46;  /* JuniorGP Stock — verde scuro: niente viola (SBK nella pagina WSBK) e niente teal (risultava uguale all'azzurro del Moto3); distinto anche dal verde brillante SPB #22c55e del WSBK */
 }
 /* ── PAGE HERO ── */
     .page-hero {
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a0015 60%, #0a0a0a 100%);
+      background: linear-gradient(135deg, #0a0a0a 0%, #160002 55%, #240006 100%);
       padding: 3rem 2rem; text-align: center;
       border-bottom: 1px solid var(--border);
     }
@@ -1258,6 +1259,7 @@
     .tab-btn[data-cat="jgp_m2"].active { border-bottom-color: var(--jgp-m2); color: var(--jgp-m2); }
     .tab-btn[data-cat="jgp_m3"].active { border-bottom-color: var(--jgp-m3); color: var(--jgp-m3); }
     .tab-btn[data-cat="jgp_m4"].active { border-bottom-color: var(--jgp-m4); color: var(--jgp-m4); }
+    .tab-btn[data-cat="stock"].active { border-bottom-color: var(--jgp-stk); color: var(--jgp-stk); }
 
     /* ── STANDINGS CARD ── */
     .standings-card {
@@ -1276,6 +1278,7 @@
     .standings-card .sc-header.jgp_m2 { background: rgba(247,166,0,.1); color: var(--jgp-m2); border-bottom: 2px solid var(--jgp-m2); }
     .standings-card .sc-header.jgp_m3 { background: rgba(0,180,216,.1); color: var(--jgp-m3); border-bottom: 2px solid var(--jgp-m3); }
     .standings-card .sc-header.jgp_m4 { background: rgba(255,107,53,.1); color: var(--jgp-m4); border-bottom: 2px solid var(--jgp-m4); }
+    .standings-card .sc-header.stock { background: rgba(18,138,70,.1); color: var(--jgp-stk); border-bottom: 2px solid var(--jgp-stk); }
 
     /* ── BARRA PROGRESSIONE STAGIONE ── */
     .season-progress-wrap {
@@ -1297,6 +1300,7 @@
     .standings-card.jgp_m2 .season-progress-fill { background: linear-gradient(90deg, var(--jgp-m2), #ffd966); }
     .standings-card.jgp_m3 .season-progress-fill { background: linear-gradient(90deg, var(--jgp-m3), #66d9ff); }
     .standings-card.jgp_m4 .season-progress-fill { background: linear-gradient(90deg, var(--jgp-m4), #ff9c66); }
+    .standings-card.stock .season-progress-fill { background: linear-gradient(90deg, var(--jgp-stk), #4ade80); }
 
     /* ── TOP 3 PODIO CARD ── */
     .podium-wrap {
@@ -1615,6 +1619,14 @@ rankings-layout {
   color: var(--rrc);
 }
 
+.champion-card.stock {
+  border-top: 3px solid var(--jgp-stk);
+}
+
+.champion-card.stock .champion-category {
+  color: var(--jgp-stk);
+}
+
 
 /* =========================================================
    NAVIGAZIONE SEZIONE: CLASSIFICHE | CALENDARIO | RISULTATI | NOTIZIE
@@ -1714,7 +1726,45 @@ nav.section-nav { display: flex !important; }
 .cal-block-title.junior { background: linear-gradient(135deg, #3a7bd5, #1d4f8f); }
 .cal-block-title.rookies { background: linear-gradient(135deg, var(--rrc), #7a1f47); }
 
-.cal-table {
+
+    /* ── calendario 2027: righe cliccabili + modal dettaglio round ── */
+    .cal-row-click { cursor: pointer; transition: background .15s; }
+    .cal-row-click:hover td { background: rgba(224,26,43,.07); }
+    .cal-races { font-size: .85rem; }
+    .rm-img {
+      margin-bottom: 1.2rem; height: 240px; overflow: hidden;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.04); font-size: 2.5rem;
+    }
+    .rm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rm-cats { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; align-items: center; }
+    .rm-cat {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .35rem .75rem; border-radius: 999px; cursor: help;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      font-size: .85rem; font-weight: 600;
+    }
+    .rm-cat-title-note {
+      flex-basis: 100%; font-size: .78rem; color: var(--muted);
+      line-height: 1.5; margin-top: .2rem;
+    }
+    .cal-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: middle; cursor: help; }
+    .cal-dot.d-junior { background: #6d5cf0; box-shadow: 0 0 0 3px rgba(109,92,240,.18); }
+    .cal-dot.d-rrc { background: #2f6fed; box-shadow: 0 0 0 3px rgba(47,111,237,.18); }
+    .cal-dot.d-stock { background: #128a46; box-shadow: 0 0 0 3px rgba(18,138,70,.18); }
+    .rm-cats-title {
+      font-family: var(--font-condensed); font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; font-size: .78rem; color: var(--muted); margin: 1.2rem 0 .5rem;
+    }
+    .rm-tech-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .rm-tech-table td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .rm-tech-table td:first-child {
+      color: var(--muted); width: 30%; font-family: var(--font-condensed);
+      text-transform: uppercase; letter-spacing: .05em; font-size: .78rem;
+    }
+    .rm-tech-table tr:last-child td { border-bottom: none; }
+    .rm-note-text { font-size: .92rem; line-height: 1.7; color: var(--white); margin: 0; }
+    .cal-table {
   width: 100%;
   border-collapse: collapse;
   background: var(--card);
@@ -1819,10 +1869,11 @@ nav.section-nav { display: flex !important; }
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.res-cat-tag.m2 { background: rgba(232,160,32,.14); color: #e8a020; }
-.res-cat-tag.m3 { background: rgba(58,123,213,.16); color: #5aa7ff; }
-.res-cat-tag.m4 { background: rgba(0,200,150,.14); color: #00c896; }
-.res-cat-tag.rrc { background: rgba(200,40,80,.18); color: #ff5c7a; }
+.res-cat-tag.m2 { background: rgba(247,166,0,.14); color: #f7a600; }
+.res-cat-tag.m3 { background: rgba(0,180,216,.14); color: #00b4d8; }
+.res-cat-tag.m4 { background: rgba(255,107,53,.14); color: #ff6b35; }
+.res-cat-tag.rrc { background: rgba(50,93,233,.16); color: #5a7ff5; }
+.res-cat-tag.stock { background: rgba(18,138,70,.16); color: #2ec272; }
 
 .res-race {
   display: grid;
@@ -1899,6 +1950,53 @@ nav.section-nav { display: flex !important; }
 [data-theme="light"] .rr-table td { color: #111; }
 [data-theme="light"] .rr-box { background: #fff; border-color: #d0d0d0; }
 [data-theme="light"] .res-race-clickable:hover { background: rgba(0,0,0,.04); }
+
+/* ══ STATO VUOTO RISULTATI (stagione 2027 non ancora iniziata) ══ */
+.res-empty {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--mid);
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+}
+.res-empty-icon { font-size: 2.2rem; margin-bottom: .5rem; }
+.res-empty h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: .05em;
+  color: var(--white);
+  margin-bottom: .6rem;
+}
+.res-empty p {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.65;
+  max-width: 560px;
+  margin: 0 auto 1rem;
+}
+.res-empty p strong { color: var(--white); }
+.res-empty code {
+  font-family: monospace;
+  font-size: .8rem;
+  color: var(--red);
+  background: rgba(232,0,29,.08);
+  padding: .1rem .35rem;
+  border-radius: 3px;
+}
+.res-empty-link {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: .92rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+  padding: .2rem 0;
+}
+.res-empty-link:hover { text-decoration: underline; }
+[data-theme="light"] .res-empty h3 { color: #111; }
+[data-theme="light"] .res-empty p strong { color: #111; }
 
 
 /* =========================================================
@@ -2647,6 +2745,18 @@ nav.section-nav { display: flex !important; }
             1° Titolo FIM JuniorGP Moto4 · 1 Titolo totale FIM MotoJunior World Championship
           </div>
         </div>
+        <div class="champion-card stock">
+          <div class="champion-year">2026</div>
+          <div class="champion-trophy">🏆</div>
+          <div class="champion-category">Stock</div>
+          <div class="champion-name">Lorenzo Fellon</div>
+          <div class="champion-team">
+            SF RACING · Yamaha
+          </div>
+          <div class="champion-detail">
+            1° Titolo FIM Stock European Championship · titolo conquistato nell'ultimo round a Misano
+          </div>
+        </div>
       </div>
   </aside>
     <!-- COLONNA CLASSIFICHE -->
@@ -2666,6 +2776,9 @@ nav.section-nav { display: flex !important; }
           <button class="tab-btn" data-cat="jgp_m4" onclick="switchTab('jgp_m4')">
             JuniorGP Moto4
           </button>
+          <button class="tab-btn" data-cat="stock" onclick="switchTab('stock')">
+            JuniorGP Stock
+          </button>
         </div>
         <div id="standings-container"></div>
       </div>
@@ -2673,8 +2786,8 @@ nav.section-nav { display: flex !important; }
       <!-- ══ VISTA: CALENDARIO — due calendari SEPARATI ══ -->
       <div class="view-panel" id="view-calendar">
         <div class="subpage-intro">
-          <h2>Calendari <span>2026</span></h2>
-          <p>Due campionati, due calendari separati: il FIM MotoJunior World Championship (Moto2, Moto3 e Moto4) e la Red Bull MotoGP Rookies Cup.</p>
+          <h2>Calendari <span>2027</span></h2>
+          <p>Due campionati, due calendari separati: il FIM MotoJunior World Championship (Moto2, Moto3, Moto4 e Stock) e la Red Bull MotoGP Rookies Cup. <strong>Clicca su un round</strong> per aprire la scheda con circuito, categorie in gara e scheda tecnica.</p>
         </div>
         <div class="cal-block" id="cal-junior"></div>
         <div class="cal-block" id="cal-rookies"></div>
@@ -2683,15 +2796,19 @@ nav.section-nav { display: flex !important; }
       <!-- ══ VISTA: RISULTATI — solo gare disputate (no prove/qualifiche/griglie) ══ -->
       <div class="view-panel" id="view-results">
         <div class="subpage-intro">
-          <h2>Risultati <span>2026</span></h2>
-          <p>Solo i risultati ufficiali delle gare disputate: nessuna prova libera, qualifica o griglia di partenza.</p>
+          <h2>Risultati <span>2027</span></h2>
+          <p>Solo i risultati ufficiali delle gare disputate: nessuna prova libera, qualifica o griglia di partenza. Durante la stagione 2027 i risultati compaiono qui dopo ogni round; clicca su una gara con la classifica completa per vederla in dettaglio.</p>
         </div>
         <div class="res-ctrl">
-          <button class="res-tab active" data-res="jgp" onclick="switchResults('jgp')" type="button">JuniorGP</button>
-          <button class="res-tab" data-res="rrc" onclick="switchResults('rrc')" type="button">Rookies Cup</button>
+          <button class="res-tab active" data-res="rrc" onclick="switchResults('rrc')" type="button">Rookies Cup</button>
+          <button class="res-tab" data-res="jgp_m2" onclick="switchResults('jgp_m2')" type="button">Moto2</button>
+          <button class="res-tab" data-res="jgp_m3" onclick="switchResults('jgp_m3')" type="button">Moto3</button>
+          <button class="res-tab" data-res="jgp_m4" onclick="switchResults('jgp_m4')" type="button">Moto4</button>
+          <button class="res-tab" data-res="stock" onclick="switchResults('stock')" type="button">Stock</button>
         </div>
         <div id="results-container"></div>
       </div>
+
 
       <!-- ══ VISTA: NOTIZIE — archivio completo JuniorGP / Rookies Cup ══ -->
       <div class="view-panel" id="view-news">
@@ -2755,6 +2872,15 @@ nav.section-nav { display: flex !important; }
     </div>
   </div>
 
+  
+
+
+  </div>
+
+</div>
+
+
+
   <!-- ══ OVERLAY CLASSIFICA COMPLETA GARA (click sulla gara con classifica) ══ -->
   <div class="news-modal-overlay" id="raceResultsModal" onclick="if(event.target===this)closeRaceResults()">
     <div class="rr-box">
@@ -2769,12 +2895,23 @@ nav.section-nav { display: flex !important; }
     </div>
   </div>
 
-
-
+  <!-- ══ MODAL DETTAGLIO ROUND CALENDARIO (click sulla riga del round) ══ -->
+  <div class="news-modal-overlay" id="roundModal" onclick="if(event.target===this)closeRoundDetail()">
+    <div class="news-modal">
+      <div class="nm-header">
+        <div class="nm-tag"><span class="cal-badge upcoming" id="rm-badge">Da disputare</span></div>
+        <button class="nm-close" onclick="closeRoundDetail()" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="nm-body">
+        <div class="rm-img" id="rm-img"></div>
+        <div class="nm-title" id="rm-title"></div>
+        <div class="nm-meta" id="rm-meta"></div>
+        <div class="rm-cats" id="rm-cats"></div>
+        <div class="rm-tech" id="rm-tech"></div>
+        <div class="rm-note" id="rm-note"></div>
+      </div>
+    </div>
   </div>
-
-</div>
-
 
 <footer>
 <a class="logo" href="index.html">MOTO<span style="color:var(--red)">2026</span></a>
@@ -2960,6 +3097,50 @@ jgp_m4: {
     {pos: 34, flag: "🇮🇹", name: "Mathias Tamburini", team: "AC RACING TEAM", pts: 2},
     {pos: 35, flag: "🇲🇽", name: "José Reyes", team: "TEAM HONDA LAGLISSE FPS", pts: 1}
   ]
+},
+
+stock: {
+  // ── FIM STOCK EUROPEAN CHAMPIONSHIP 2026 — classifica finale
+  // Fonti: fimmotojunior.com, Wikipedia (2026 FIM Stock European Championship),
+  // motorsportstandings.com, mcnews.com.au. Campione: Lorenzo Fellon (SF Racing),
+  // titolo deciso nell'ultimo round a Misano (5° posto) davanti a Yeray Ruiz.
+  name: "FIM Stock European Championship", colorClass: "stock", roundsDone: 7, roundsTotal: 7,
+  riders: [
+    {pos: 1, flag: "🇫🇷", name: "👑Lorenzo Fellon · FIM Stock European Championship Winner 🏆", team: "SF RACING", pts: 117},
+    {pos: 2, flag: "🇪🇸", name: "Yeray Ruiz", team: "TEAM HONDA LAGLISSE", pts: 108},
+    {pos: 3, flag: "🇪🇸", name: "Jacobo Hinojosa", team: "FUTUROTEL FACE RACING", pts: 102},
+    {pos: 4, flag: "🇪🇸", name: "Blai Trias", team: "GV TAMOIL RACING", pts: 87},
+    {pos: 5, flag: "🇪🇸", name: "Alberto García", team: "TOP SURFACE ASPAR TEAM", pts: 66},
+    {pos: 6, flag: "🇮🇹", name: "Jacopo Cretaro", team: "ZIVIMOTOR", pts: 64},
+    {pos: 7, flag: "🇪🇸", name: "Miguel Bernal", team: "MDR COMPETICION", pts: 56},
+    {pos: 8, flag: "🇪🇸", name: "David Jiménez", team: "MDR COMPETICION", pts: 43},
+    {pos: 9, flag: "🇩🇪", name: "Mitja Borgelt", team: "RAVENOL MOTORSPORT BY PLANAM", pts: 43},
+    {pos: 10, flag: "🇮🇹", name: "Cristian Lolli", team: "MDR COMPETICION", pts: 39},
+    {pos: 11, flag: "🇮🇹", name: "Filippo Fuligni", team: "FUTUROTEL FACE RACING", pts: 36},
+    {pos: 12, flag: "🇭🇺", name: "Bence Kecskés", team: "IUM MOTORSPORTS", pts: 32},
+    {pos: 13, flag: "🇵🇹", name: "Gonçalo Capote", team: "PROMORACING FACTORY TEAM", pts: 25},
+    {pos: 14, flag: "🇨🇴", name: "Juanes Rivera", team: "DA CORSA RACING TEAM", pts: 24},
+    {pos: 15, flag: "🇪🇸", name: "Álvaro Díaz", team: "ZIVIMOTOR", pts: 20},
+    {pos: 16, flag: "🇮🇹", name: "Lorenzo Pontillo", team: "LODISNA TEAM TORRENTÓ", pts: 17},
+    {pos: 17, flag: "🇪🇸", name: "Marcos Ludeña", team: "IUM MOTORSPORTS", pts: 16},
+    {pos: 18, flag: "🇮🇳", name: "Sarthak Chavan", team: "JUNIOR TEAM DA CORSA", pts: 12},
+    {pos: 19, flag: "🇫🇷", name: "Matthias Rostagni", team: "BRS - BRECHON RACING SCHOOL", pts: 10},
+    {pos: 20, flag: "🇮🇹", name: "Gabriele Giannini", team: "TEAM HONDA LAGLISSE FPS", pts: 9},
+    {pos: 21, flag: "🇯🇵", name: "Kotaro Uchiumi", team: "PROMORACING FACTORY TEAM", pts: 9},
+    {pos: 22, flag: "🇮🇹", name: "Emanuele Andrenacci", team: "FUTUROTEL FACE RACING", pts: 8},
+    {pos: 23, flag: "🇵🇱", name: "Mateusz Molik", team: "WÓJCIK RACING TEAM", pts: 7},
+    {pos: 24, flag: "🇪🇸", name: "Jordi Losada", team: "GV TAMOIL RACING", pts: 5},
+    {pos: 25, flag: "🇪🇸", name: "Alfonso Linares", team: "GV TAMOIL RACING", pts: 5},
+    {pos: 26, flag: "🇮🇹", name: "Filippo Orlandi", team: "RC113 REPARTO CORSE", pts: 5},
+    {pos: 27, flag: "🇪🇸", name: "Adrián Torrelo", team: "JDO RACING TEAM", pts: 3},
+    {pos: 28, flag: "🇿🇦", name: "Diego de Ponte", team: "IUM MOTORSPORTS", pts: 3},
+    {pos: 29, flag: "🇩🇪", name: "Felix Kauertz", team: "RAVENOL MOTORSPORT BY PLANAM", pts: 3},
+    {pos: 30, flag: "🇬🇷", name: "Vasilis Panteleakis", team: "VPS RACING TEAM BY ILLUSION RACING", pts: 2},
+    {pos: 31, flag: "🇵🇱", name: "Bartosz Bambecki", team: "WÓJCIK RACING TEAM", pts: 1},
+    {pos: 32, flag: "🇪🇸", name: "Daniel Lanuza", team: "LODISNA TEAM TORRENTÓ", pts: 1},
+    {pos: 33, flag: "🇪🇸", name: "Roberto Blázquez", team: "GV TAMOIL RACING", pts: 1},
+    {pos: 34, flag: "🇮🇹", name: "Cristian D'Arliano", team: "CIP GREEN POWER JUNIOR TEAM", pts: 1}
+  ]
 }
 };
 
@@ -3124,12 +3305,17 @@ function filterRiders(input, catKey) {
 }
 
 // ── LOGICA TABS E DEEP LINKING ──
+var currentCat = 'rrc';
 function switchTab(cat) {
+  currentCat = cat;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.standings-card').forEach(c => c.classList.remove('active'));
   document.querySelector(`.tab-btn[data-cat="${cat}"]`).classList.add('active');
   document.getElementById(`tab-${cat}`).classList.add('active');
   
+  // categoria persistente: aggiorna anche la vista risultati (come in worldsbk.html)
+  if (typeof switchResults === 'function') switchResults(cat);
+
   // Aggiorna l'URL per la condivisione diretta
   history.replaceState(null, null, "#" + cat);
 }
@@ -3162,49 +3348,78 @@ function switchView(view) {
   history.replaceState(null, null, '#' + hash);
   // view lazy: rendi solo la prima volta che si apre
   if (view === 'calendar' && !renderCalendar.done) { renderCalendar(); renderCalendar.done = true; }
-  if (view === 'results' && !renderResults.done)  { renderResults('jgp'); renderResults.done = true; }
+  if (view === 'results' && !renderResults.done) { renderResults(currentCat); renderResults.done = true; }
   if (view === 'news') { renderNewsArchive(); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  CALENDARI 2026 — DUE CALENDARI SEPARATI (fonti: fimmotojunior.com,
-//  Wikipedia 2026 FIM Moto3 Junior WCh / 2026 RBR MotoGP Rookies Cup)
-//  Solo date e circuiti: nessun orario, nessuna griglia inventata.
 // ═══════════════════════════════════════════════════════════════
+//  CALENDARI 2027 — DUE CAMPIONATI SEPARATI (fonti ufficiali:
+//  fimmotojunior.com — PDF Provisional 2027 FIM MotoJunior Calendar;
+//  Rookies Cup: annuncio roadracingworld.com / redbullrookiescup).
+//  Ogni round è cliccabile: apre il modal con circuito, categorie,
+//  scheda tecnica e immagine. done:false = 'Da disputare' (durante la
+//  stagione si mette done:true e lo stato passa a 'Disputato').
+//  Per il Junior: Moto2/Moto3/Moto4/Stock corrono tutte; il numero di gare
+//  per categoria (1 o 2) si sa solo con i protocolli orari pubblicati
+//  il lunedì della settimana di gara.
 const JGP_CALENDAR = [
-  { r: 1, date: '22–24 Maggio 2026', circuit: 'Circuit de Barcelona-Catalunya', city: 'Montmeló', country: 'Spagna', cat: 'Moto2 · Moto3 · Moto4', done: true },
-  { r: 2, date: '12–14 Giugno 2026', circuit: 'Circuito do Estoril', city: 'Alcabideche', country: 'Portogallo', cat: 'Moto2 · Moto3 · Moto4', done: true },
-  { r: 3, date: '3–5 Luglio 2026', circuit: 'Circuito de Jerez – Ángel Nieto', city: 'Jerez de la Frontera', country: 'Spagna', cat: 'Moto2 · Moto3 · Moto4', done: true },
-  { r: 4, date: '24–26 Luglio 2026', circuit: 'Circuit de Nevers Magny-Cours', city: 'Magny-Cours', country: 'Francia', cat: 'Moto2 · Moto3 · Moto4', done: true },
-  { r: 5, date: '4–6 Settembre 2026', circuit: 'Circuit Ricardo Tormo', city: 'Cheste, Valencia', country: 'Spagna', cat: 'Moto2 · Moto3 · Moto4', done: true },
-  { r: 6, date: '25–27 Settembre 2026', circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', cat: 'Moto2 · Moto3 · Moto4', done: true },
-  { r: 7, date: '16–18 Ottobre 2026', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', cat: 'Moto2 · Moto3 · Moto4', done: true }
+    { key: 'estoril', r: 1, date: '30 Apr – 2 Maggio 2027', circuit: 'Circuito do Estoril', city: 'Alcabideche', country: 'Portogallo', done: false },
+    { key: 'catalunya', r: 2, date: '4–6 Giugno 2027', circuit: 'Circuit de Barcelona-Catalunya', city: 'Montmeló', country: 'Spagna', done: false },
+    { key: 'brno', r: 3, date: '18–20 Giugno 2027', circuit: 'Creditas Autodrom Brno', city: 'Brno', country: 'Rep. Ceca', done: false },
+    { key: 'misano', r: 4, date: '2–4 Luglio 2027', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', done: false },
+    { key: 'magny', r: 5, date: '23–25 Luglio 2027', circuit: 'Circuit de Nevers Magny-Cours', city: 'Magny-Cours', country: 'Francia', done: false },
+    { key: 'aragon', r: 6, date: '3–5 Settembre 2027', circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', done: false },
+    { key: 'valencia', r: 7, date: '24–26 Settembre 2027', circuit: 'Circuit Ricardo Tormo', city: 'Cheste, Valencia', country: 'Spagna', done: false },
 ];
 
 const RRC_CALENDAR = [
-  { r: 1, date: '25–26 Aprile 2026', circuit: 'Circuito de Jerez', city: 'Jerez de la Frontera', country: 'Spagna', races: '2 gare (R1–R2)', done: true },
-  { r: 2, date: '9–10 Maggio 2026', circuit: 'Bugatti Circuit', city: 'Le Mans', country: 'Francia', races: '2 gare (R1–R2)', done: true },
-  { r: 3, date: '30–31 Maggio 2026', circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero', country: 'Italia', races: '2 gare (R1–R2)', done: true },
-  { r: 4, date: '27–28 Giugno 2026', circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', races: '2 gare (R1–R2)', done: true },
-  { r: 5, date: '11–12 Luglio 2026', circuit: 'Sachsenring', city: 'Hohenstein-Ernstthal', country: 'Germania', races: '2 gare (R1–R2)', done: true },
-  { r: 6, date: '12–13 Settembre 2026', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'San Marino', races: '2 gare (R1–R2)', done: true },
-  { r: 7, date: '19–20 Settembre 2026', circuit: 'Red Bull Ring', city: 'Spielberg', country: 'Austria', races: '2 gare (R1–R2)', done: true }
+    { key: 'jerez', r: 1, date: '7–9 Maggio 2027', circuit: 'Circuito de Jerez – Ángel Nieto', city: 'Jerez de la Frontera', country: 'Spagna', done: false },
+    { key: 'lemans', r: 2, date: '14–16 Maggio 2027', circuit: 'Bugatti Circuit', city: 'Le Mans', country: 'Francia', done: false },
+    { key: 'mugello', r: 3, date: '28–30 Maggio 2027', circuit: 'Autodromo Internazionale del Mugello', city: 'Scarperia e San Piero', country: 'Italia', done: false },
+    { key: 'assen', r: 4, date: '25–27 Giugno 2027', circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', done: false },
+    { key: 'sachsenring', r: 5, date: '9–11 Luglio 2027', circuit: 'Sachsenring', city: 'Hohenstein-Ernstthal', country: 'Germania', done: false },
+    { key: 'spielberg', r: 6, date: '27–29 Agosto 2027', circuit: 'Red Bull Ring', city: 'Spielberg', country: 'Austria', done: false },
+    { key: 'misano', r: 7, date: '10–12 Settembre 2027', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', done: false },
 ];
 
+// ═══════════════════════════════════════════════════════════════
+// CIRCUIT_INFO — scheda tecnica dei circuiti (dati verificati via
+// Wikipedia/siti ufficiali; immagini aeree image-search, fallback 🏍️).
+const CIRCUIT_INFO = {
+  estoril: { name: 'Circuito do Estoril', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8ea6ee085472.png', len: '4.182 m', turns: '13 curve', dir: 'senso orario', since: 'inaugurato nel 1972', record: 'MotoGP · M. Oliveira · 1\'39.988 (2020)', note: 'Il rettilineo principale di 1.200 m è tra i più lunghi d\'Europa: la staccata alla curva 1 arriva oltre i 300 km/h.' },
+  catalunya: { name: 'Circuit de Barcelona-Catalunya', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9385036637e7.jpg', len: '4.657 m', turns: '14 curve', dir: 'senso orario', since: 'inaugurato nel 1991', record: 'MotoGP · M. Marquez · 1\'38.053 (2019)', note: 'La "MotoGP-elica" dietro il traguardo e il rettilineo di 1.047 m: sede storica delle finali del campionato junior spagnolo.' },
+  brno: { name: 'Creditas Autodrom Brno', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/170b2d149e4e.jpg', len: '5.403 m', turns: '14 curve', dir: 'senso orario', since: 'inaugurato nel 1987 (tracciato attuale)', record: 'MotoGP · M. Marquez · 1\'56.142 (2019)', note: 'Il "cavatappi" in discesa dopo il rettilineo dei box è il punto più celebre del circuito boemo, tra boschi e dislivelli.' },
+  misano: { name: 'Misano World Circuit Marco Simoncelli', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f2b807f778af.jpg', len: '4.226 m', turns: '16 curve', dir: 'senso orario', since: 'inaugurato nel 1972 · intitolato a Marco Simoncelli dal 2012', record: 'MotoGP · J. Zarco · 1\'30.437 (2024)', note: 'Il "Quercia" e il curvone finale verso il rettilineo del box: i punti dove nascono i sorpassi che decidono le gare.' },
+  magny: { name: 'Circuit de Nevers Magny-Cours', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0b55df588eac.jpg', len: '4.411 m', turns: '17 curve', dir: 'senso orario', since: 'inaugurato nel 1960', record: 'WSBK · N. Bulega · 1\'36.742 (2025)', note: 'L\'ultima curva "Lycée" è una never-ending destra che porta dritti verso il traguardo: la più lunga del mondiale.' },
+  aragon: { name: 'MotorLand Aragón', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/15577f4b84dd.jpg', len: '5.077 m', turns: '17 curve (10 sx · 7 dx)', dir: 'senso orario', since: 'inaugurato nel 2009', record: 'MotoGP · J. Zarco · 1\'46.195 (2023)', note: 'Le curve 8-9 scendono con una pendenza del 7%: "la collina" di Alcañiz che lascia senza fiato ai piloti.' },
+  valencia: { name: 'Circuit Ricardo Tormo', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9020cc976378.jpg', len: '4.005 m', turns: '14 curve (9 dx · 5 sx)', dir: 'senso antiorario', since: 'inaugurato nel 1999', record: 'MotoGP · M. Oliveira · 1\'29.253 (2022)', note: 'Il "bottleneck" della curva 2 compatta il campo dopo il rettilineo: il tracciato chiude sempre le stagioni junior.' },
+  jerez: { name: 'Circuito de Jerez – Ángel Nieto', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/37b9a2c2780d.jpg', len: '4.428 m', turns: '13 curve (8 dx · 5 sx)', dir: 'senso orario', since: 'inaugurato nel 1986 · intitolato ad Ángel Nieto', record: 'MotoGP · M. Marquez · 1\'37.003 (2019)', note: 'La curva finale "Dry Sack" chiusa davanti al traguardo: il banco di prova dove nascono i campioni spagnoli.' },
+  lemans: { name: 'Bugatti Circuit', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a10e0b754e26.jpg', len: '4.185 m', turns: '11 curve', dir: 'senso orario', since: 'inaugurato nel 1965 · ricostruito nel 2002', record: 'MotoGP · M. Marquez · 1\'31.064 (2019)', note: 'La "S de la Chapelle" e il tratto che entra dentro il circuito delle 24 Ore: due mondi in un solo giro.' },
+  mugello: { name: 'Autodromo Internazionale del Mugello', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/991edda14679.jpg', len: '5.245 m', turns: '15 curve', dir: 'senso orario', since: 'layout dal 1974 · ristrutturato nel 1988', record: 'MotoGP · F. Bagnaia · 1\'44.482 (2024)', note: 'Il rettilineo di 1.141 m in discesa verso la "San Donato": qui si toccano i 360 km/h in MotoGP.' },
+  assen: { name: 'TT Circuit Assen', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10f178675b37.jpg', len: '4.542 m', turns: '18 curve', dir: 'senso antiorario', since: 'layout stradale dal 1926 · circuito dal 1955', record: 'MotoGP · F. Bagnaia · 1\'31.866 (2024)', note: 'La "Cattedrale della velocità": l\'unico circuito con curve a raggio variabile progettate per le moto.' },
+  sachsenring: { name: 'Sachsenring', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/47c759e1a3ee.jpg', len: '3.671 m', turns: '13 curve', dir: 'senso orario', since: 'strada dal 1927 · tracciato fisso dal 1996', record: 'MotoGP · M. Marquez · 1\'20.270 (2019)', note: 'La "Wasserfall" (cascata) in piena discesa: il cuore del Sachsenring, segno distintivo di ogni giro.' },
+  spielberg: { name: 'Red Bull Ring', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ca7c81ce78bc.jpg', len: '4.326 m', turns: '10 curve', dir: 'senso orario', since: 'riaperto nel 2011 (come Red Bull Ring)', record: 'MotoGP · M. Marquez · 1\'23.759 (2019)', note: 'La "Remus" in salita al via e la discesa "Bosch-Kurve": dislivelli da rollercoaster in soli 10 curvoni.' },
+};
+
+// ── CALENDARIO 2027: righe cliccabili + modal dettaglio round ──────────
 function calRowHTML(round, isRRC) {
   var badge = round.done
     ? '<span class="cal-badge done">Disputato</span>'
     : '<span class="cal-badge upcoming">Da disputare</span>';
-  var extra = isRRC ? round.races : round.cat;
-  return `<tr class="${round.done ? 'done' : 'upcoming'}">
+  var extra = isRRC
+    ? '<span class="cal-races">2 gare (R1–R2)</span>'
+    : '<span class="cal-races" title="' + RACES_NOTE + '">Moto2 · Moto3 · Moto4 · Stock</span>';
+  return `<tr class="${round.done ? 'done' : 'upcoming'} cal-row-click" data-key="${round.key}" onclick="openRoundDetail('${round.key}', ${isRRC})" title="Apri la scheda del round">
     <td class="cal-round">${round.r}</td>
     <td class="cal-date">${round.date}</td>
     <td>${round.circuit}<br><small style="color:var(--muted)">${round.city} · ${round.country}</small></td>
     <td>${extra}</td>
-    <td>${badge}</td>
+    <td class="cal-status">${badge}</td>
   </tr>`;
 }
+const RACES_NOTE = 'Moto2, Moto3, Moto4 e Stock corrono tutte; il numero di gare per categoria (1 o 2) viene definito nei protocolli orari che l\'organizzazione pubblica il lunedì della settimana di gara.';
 
 function renderCalendar() {
   var junior = '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Circuito</th><th>Categorie</th><th>Stato</th></tr></thead><tbody>'
@@ -3212,489 +3427,171 @@ function renderCalendar() {
   var rookies = '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Circuito</th><th>Gare</th><th>Stato</th></tr></thead><tbody>'
     + RRC_CALENDAR.map(r => calRowHTML(r, true)).join('') + '</tbody></table>';
   document.getElementById('cal-junior').innerHTML =
-    '<div class="cal-block-title junior">🏆 FIM JuniorGP World Championship</div>' + junior;
+    '<div class="cal-block-title junior">🏆 FIM JuniorGP World Championship 2027</div>' + junior;
   document.getElementById('cal-rookies').innerHTML =
-    '<div class="cal-block-title rookies">🏆 Red Bull MotoGP Rookies Cup</div>' + rookies;
+    '<div class="cal-block-title rookies">🏆 Red Bull MotoGP Rookies Cup 2027</div>' + rookies;
+}
+
+// ── MODAL DETTAGLIO ROUND (click sulla riga del calendario) ──────────────
+function openRoundDetail(key, isRRC) {
+  var cal = isRRC ? RRC_CALENDAR : JGP_CALENDAR;
+  var round = null;
+  for (var i = 0; i < cal.length; i++) { if (cal[i].key === key) { round = cal[i]; break; } }
+  if (!round) return;
+  var info = CIRCUIT_INFO[key] || {};
+  var badge = round.done
+    ? '<span class="cal-badge done">Disputato</span>'
+    : '<span class="cal-badge upcoming">Da disputare</span>';
+  document.getElementById('rm-badge').outerHTML = badge.replace('<span', '<span id="rm-badge"');
+  document.getElementById('rm-img').innerHTML = info.img
+    ? '<img src="' + escAttr(info.img) + '" alt="' + escAttr(info.name || round.circuit) + '" onerror="this.parentElement.innerHTML=\'🏍️\'">'
+    : '🏍️';
+  document.getElementById('rm-title').textContent = 'Round ' + round.r + ' · ' + round.circuit;
+  document.getElementById('rm-meta').innerHTML =
+    '📅 ' + escAttr(round.date) + ' · 📍 ' + escAttr(round.city + ', ' + round.country) +
+    (info.len ? ' · ⏱️ ' + info.len + ' · ' + info.turns + ' · ' + info.dir : '');
+  // categorie in gara
+  var catHTML = isRRC
+    ? '<span class="rm-cat" title="2 gare: Race 1 · Race 2"><i class="cal-dot d-rrc"></i>Red Bull Rookies Cup · 2 gare</span>'
+    : '<span class="rm-cat" title="Moto2"><i class="cal-dot d-junior"></i>Moto2</span>' +
+      '<span class="rm-cat" title="Moto3"><i class="cal-dot d-junior"></i>Moto3</span>' +
+      '<span class="rm-cat" title="Moto4"><i class="cal-dot d-junior"></i>Moto4</span>' +
+      '<span class="rm-cat" title="Stock"><i class="cal-dot d-stock"></i>Stock</span>' +
+      '<span class="rm-cat-title-note">' + escAttr(RACES_NOTE) + '</span>';
+  document.getElementById('rm-cats').innerHTML = '<div class="rm-cats-title">Categorie in gara</div>' + catHTML;
+  // scheda tecnica
+  var tech = [];
+  tech.push(['Stato round', round.done ? 'Disputato' : 'Da disputare']);
+  if (info.len) tech.push(['Lunghezza', info.len]);
+  if (info.turns) tech.push(['Curve', info.turns]);
+  if (info.dir) tech.push(['Direzione', info.dir]);
+  if (info.since) tech.push(['Storia', info.since]);
+  if (info.record) tech.push(['Record pista', info.record]);
+  document.getElementById('rm-tech').innerHTML = tech.length
+    ? '<div class="rm-cats-title">Scheda tecnica</div><table class="rm-tech-table">' +
+      tech.map(function(row) {
+        return '<tr><td>' + escAttr(row[0]) + '</td><td>' + escAttr(row[1]) + '</td></tr>';
+      }).join('') + '</table>' : '';
+  document.getElementById('rm-note').innerHTML = info.note
+    ? '<div class="rm-cats-title">Il perché del circuito</div><p class="rm-note-text">' + escAttr(info.note) + '</p>' : '';
+  document.getElementById('roundModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeRoundDetail() {
+  document.getElementById('roundModal').classList.remove('open');
+  document.body.style.overflow = '';
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  RISULTATI 2026 — SOLO GARE DISPUTATE, per ordine cronologico.
-//  Fonti: Wikipedia 2026 (Moto3 Jr WCh, Moto2 ECh, Moto4 EC, RBR Cup).
-//  Nessuna prova libera, qualifica o griglia di partenza.
-//
-//  ── COME AGGIUNGERE PODIO E CLASSIFICA COMPLETA (opzionale) ──
-//  Per ogni gara puoi aggiungere due campi, come per le notizie:
-//
-//    podium:[ {flag:'🇮🇹',name:'Rossi',team:'Team X'},   // P1
-//             {flag:'🇪🇸',name:'Peris',team:'Team Y'},   // P2
-//             {flag:'🇵🇱',name:'Kowal',team:'Team Z'} ]   // P3
-//    → la riga della gara mostra 🥇🥈🥉 invece del solo vincitore.
-//
-//    full:[ {pos:1, flag:'🇮🇹', name:'Rossi', team:'Team X', gap:'—'},
-//           {pos:2, flag:'🇪🇸', name:'Peris', team:'Team Y', gap:'+0.421'},
-//           … ]
-//    → la gara diventa cliccabile ("Classifica completa") e apre
-//      l'overlay con tutta la classifica. gap è opzionale.
-//
-//  Esempio completo:
-//  { label:'Gara 1', flag:'🇵🇱', name:'Milan Pawelec', team:'AGR Team',
-//    podium:[{flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-//            {flag:'🇪🇸',name:'Unai Orradre',team:'Team Ciatti'},
-//            {flag:'🇮🇹',name:'Altri',team:'Altri'}],
-//    full:[{pos:1,flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team',gap:'—'},
-//          {pos:2,flag:'🇪🇸',name:'Unai Orradre',team:'Team Ciatti',gap:'+0.352'}] }
+//  VISTA RISULTATI 2027 — come in worldsbk.html: si aggiungono
+//  round dopo round durante la stagione. Finché un array è vuoto la
+//  vista mostra lo stato "stagione in attesa del via" con il primo
+//  round del calendario di riferimento della categoria.
 // ═══════════════════════════════════════════════════════════════
-const JGP_RESULTS = [
-  { gp: 'Catalunya', circuit: 'Circuit de Barcelona-Catalunya', date: '24 Maggio 2026', cat: 'Moto3', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Leonardo Zanni', team: 'Momoven Racing',
-      podium:[ {flag:'🇮🇹',name:'Leonardo Zanni',team:'Momoven Racing'},
-              {flag:'🇮🇹',name:'Giulio Pugliese',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇮🇩',name:'Kiandra Ramadhipa',team:'Honda Asia-Dream Racing Junior Team'} ],
-      full:[
-        {pos:1, flag:'🇮🇹', name:'Leonardo Zanni', team:'Momoven Racing'},
-        {pos:2, flag:'🇮🇹', name:'Giulio Pugliese', team:'CFMoto Aspar Junior Team'},
-        {pos:3, flag:'🇮🇩', name:'Kiandra Ramadhipa', team:'Honda Asia-Dream Racing Junior Team'},
-        {pos:4, flag:'🇯🇵', name:'Ryota Ogiwara', team:'Asia Talent Team'},
-        {pos:5, flag:'🇿🇦', name:'Kgopotso Mononyane', team:'AGR Team'},
-        {pos:6, flag:'🇹🇭', name:'Kiattisak Singhapong', team:'Honda Asia-Dream Racing Junior Team'},
-        {pos:7, flag:'🇵🇹', name:'David Da Costa', team:'JEG Take Off GP'},
-        {pos:8, flag:'🇪🇸', name:'Carlos Cano', team:'CFMoto Aspar Junior Team'},
-        {pos:9, flag:'🇪🇸', name:'Guillem Planques', team:'Momoven Racing'},
-        {pos:10, flag:'🇪🇸', name:'Kerman Tinez', team:'Team Monlau Motul'}] },    { label: 'Gara 2', flag: '🇮🇹', name: 'Giulio Pugliese', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇮🇹',name:'Giulio Pugliese',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇲🇹',name:'Travis Borg',team:'Team Monlau Motul'},
-              {flag:'🇪🇸',name:'Fernando Bujosa',team:'AC Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇮🇹', name:'Giulio Pugliese', team:'CFMoto Aspar Junior Team'},
-        {pos:2, flag:'🇲🇹', name:'Travis Borg', team:'Team Monlau Motul'},
-        {pos:3, flag:'🇪🇸', name:'Fernando Bujosa', team:'AC Racing Team'},
-        {pos:4, flag:'🇪🇸', name:'Carlos Cano', team:'CFMoto Aspar Junior Team'},
-        {pos:5, flag:'🇮🇹', name:'Leonardo Abruzzo', team:'Team FPS Laglisse'},
-        {pos:6, flag:'🇮🇩', name:'Kiandra Ramadhipa', team:'Honda Asia-Dream Racing Junior Team'},
-        {pos:7, flag:'🇯🇵', name:'Ryota Ogiwara', team:'Asia Talent Team'},
-        {pos:8, flag:'🇪🇸', name:'Guillem Planques', team:'Momoven Racing'},
-        {pos:9, flag:'🇰🇬', name:'Yaroslav Karpushin', team:'CFMoto Aspar Junior Team'},
-        {pos:10, flag:'🇺🇸', name:'Kristian Daniel Jr', team:'American Talent Team-GRYD Racing'}] }
-    ] },
-  { gp: 'Catalunya', circuit: 'Circuit de Barcelona-Catalunya', date: '24 Maggio 2026', cat: 'Moto2', races: [
-    { label: 'Gara 1', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'},
-              {flag:'🇮🇹',name:'Francesco Mongiardo',team:'MMR'} ],
-      full:[
-        {pos:1, flag:'🇵🇱', name:'Milan Pawelec', team:'AGR Team'},
-        {pos:2, flag:'🇪🇸', name:'Unai Orradre', team:'Momoven Racing'},
-        {pos:3, flag:'🇮🇹', name:'Francesco Mongiardo', team:'MMR'},
-        {pos:4, flag:'🇮🇹', name:'Alessandro Morosi', team:'Eagle-1'},
-        {pos:5, flag:'🇵🇭', name:'Javier Palomera', team:'Team Stylobike Yamaha Philippines'},
-        {pos:6, flag:'🇮🇹', name:'Dennis Foggia', team:'Team Ciatti-Boscoscuro'},
-        {pos:7, flag:'🇦🇺', name:'Jacob Roulstone', team:'Team Ciatti-Boscoscuro'},
-        {pos:8, flag:'🇦🇺', name:'Harrison Voight', team:'Cardoso Racing'},
-        {pos:9, flag:'🇫🇷', name:'Johan Gimbert', team:'Top Surface Aspar Team'},
-        {pos:10, flag:'🇮🇹', name:'Stefano Nepa', team:'Klint Junior Team Da Corsa'}] },    { label: 'Gara 2', flag: '🇮🇹', name: 'Dennis Foggia', team: 'Team Ciatti-Boscoscuro',
-      podium:[ {flag:'🇮🇹',name:'Dennis Foggia',team:'Team Ciatti-Boscoscuro'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'},
-              {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'} ],
-      full:[
-        {pos:1, flag:'🇮🇹', name:'Dennis Foggia', team:'Team Ciatti-Boscoscuro'},
-        {pos:2, flag:'🇪🇸', name:'Unai Orradre', team:'Momoven Racing'},
-        {pos:3, flag:'🇵🇱', name:'Milan Pawelec', team:'AGR Team'},
-        {pos:4, flag:'🇵🇭', name:'Javier Palomera', team:'Team Stylobike Yamaha Philippines'},
-        {pos:5, flag:'🇪🇸', name:'Eric Fernández', team:'Fau55 Tey Racing'},
-        {pos:6, flag:'🇮🇹', name:'Alessandro Morosi', team:'Eagle-1'},
-        {pos:7, flag:'🇦🇺', name:'Jacob Roulstone', team:'Team Ciatti-Boscoscuro'},
-        {pos:8, flag:'🇮🇹', name:'Francesco Mongiardo', team:'MMR'},
-        {pos:9, flag:'🇦🇺', name:'Harrison Voight', team:'Cardoso Racing'},
-        {pos:10, flag:'🇭🇺', name:'Rossi Moor', team:'RM92 Racing'}] }
-    ] },
-  { gp: 'Catalunya', circuit: 'Circuit de Barcelona-Catalunya', date: '24 Maggio 2026', cat: 'Moto4', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Álvaro Lucas', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇮🇹',name:'Edoardo Savino',team:'Leopard Junior'},
-              {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Álvaro Lucas', team:'CFMoto Aspar Junior Team'},
-        {pos:2, flag:'🇮🇹', name:'Edoardo Savino', team:'Leopard Junior'},
-        {pos:3, flag:'🇮🇹', name:'Lorenzo Pritelli', team:'Team Echovit Pasini Racing'},
-        {pos:4, flag:'🇲🇾', name:'Qabil Irfan', team:'SIC-GRYD Racing'},
-        {pos:5, flag:'🇮🇹', name:'Cristian Borrelli', team:'Team Echovit Pasini Racing'},
-        {pos:6, flag:'🇺🇸', name:'Evan Boxberger', team:'JEG Take Off GP'},
-        {pos:7, flag:'🇮🇹', name:'Leonardo Casadei', team:'Team Echovit Pasini Racing'},
-        {pos:8, flag:'🇨🇴', name:'Mateo Marulanda', team:'AC Racing Team'},
-        {pos:9, flag:'🇪🇸', name:'Víctor Cubeles', team:'Team Impala Honda'},
-        {pos:10, flag:'🇵🇹', name:'Afonso Almeida', team:'Frando Racing VHC Team'}] }
-    ] },
-  { gp: 'Estoril', circuit: 'Circuito do Estoril', date: '14 Giugno 2026', cat: 'Moto3', races: [
-    { label: 'Gara 1', flag: '🇮🇩', name: 'Kiandra Ramadhipa', team: 'Honda Asia-Dream Racing Junior Team',
-      podium:[ {flag:'🇮🇩',name:'Kiandra Ramadhipa',team:'Honda Asia-Dream Racing Junior Team'},
-              {flag:'🇲🇹',name:'Travis Borg',team:'Team Monlau Motul'},
-              {flag:'🇪🇸',name:'Carlos Cano',team:'CFMoto Aspar Junior Team'} ],
-      full:[
-        {pos:1, flag:'🇮🇩', name:'Kiandra Ramadhipa', team:'Honda Asia-Dream Racing Junior Team'},
-        {pos:2, flag:'🇲🇹', name:'Travis Borg', team:'Team Monlau Motul'},
-        {pos:3, flag:'🇪🇸', name:'Carlos Cano', team:'CFMoto Aspar Junior Team'},
-        {pos:4, flag:'🇮🇹', name:'Giulio Pugliese', team:'CFMoto Aspar Junior Team'},
-        {pos:5, flag:'🇪🇸', name:'David González', team:'AC Racing Team'},
-        {pos:6, flag:'🇮🇹', name:'Leonardo Zanni', team:'Momoven Racing'},
-        {pos:7, flag:'🇹🇭', name:'Kiattisak Singhapong', team:'Honda Asia-Dream Racing Junior Team'},
-        {pos:8, flag:'🇪🇸', name:'Fernando Bujosa', team:'AC Racing Team'},
-        {pos:9, flag:'🇪🇸', name:'Guillem Planques', team:'Momoven Racing'}] }
-    ] },
-  { gp: 'Estoril', circuit: 'Circuito do Estoril', date: '14 Giugno 2026', cat: 'Moto2', races: [
-    { label: 'Gara 1', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇪🇸',name:'Eric Fernández',team:'Fau55 Tey Racing'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'} ] },    { label: 'Gara 2', flag: '🇪🇸', name: 'Eric Fernández', team: 'Fau55 Tey Racing',
-      podium:[ {flag:'🇪🇸',name:'Eric Fernández',team:'Fau55 Tey Racing'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'},
-              {flag:'🇮🇹',name:'Dennis Foggia',team:'Team Ciatti-Boscoscuro'} ] }
-    ] },
-  { gp: 'Estoril', circuit: 'Circuito do Estoril', date: '14 Giugno 2026', cat: 'Moto4', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Álvaro Lucas', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇮🇹',name:'Edoardo Savino',team:'Leopard Junior'},
-              {flag:'🇵🇭',name:'Alfonsi Daquigan',team:'Honda Asia-Dream Racing Junior Team'} ] },    { label: 'Gara 2', flag: '🇪🇸', name: 'Álvaro Lucas', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'},
-              {flag:'🇪🇸',name:'Víctor Cubeles',team:'Team Impala Honda'} ] }
-    ] },
-  { gp: 'Jerez', circuit: 'Circuito de Jerez – Ángel Nieto', date: '5 Luglio 2026', cat: 'Moto3', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Carlos Cano', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Carlos Cano',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇪🇸',name:'Fernando Bujosa',team:'AC Racing Team'} ] },    { label: 'Gara 2', flag: '🇰🇬', name: 'Yaroslav Karpushin', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇰🇬',name:'Yaroslav Karpushin',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇪🇸',name:'David González',team:'AC Racing Team'},
-              {flag:'🇲🇹',name:'Travis Borg',team:'Team Monlau Motul'} ] }
-    ] },
-  { gp: 'Jerez', circuit: 'Circuito de Jerez – Ángel Nieto', date: '5 Luglio 2026', cat: 'Moto2', races: [
-    { label: 'Gara 1', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇮🇹',name:'Francesco Mongiardo',team:'MMR'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'} ] }
-    ] },
-  { gp: 'Jerez', circuit: 'Circuito de Jerez – Ángel Nieto', date: '5 Luglio 2026', cat: 'Moto4', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Lorenzo Pritelli', team: 'Team Echovit Pasini Racing',
-      podium:[ {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'},
-              {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇮🇹',name:'Edoardo Savino',team:'Leopard Junior'} ] },    { label: 'Gara 2', flag: '🇨🇴', name: 'Mateo Marulanda', team: 'AC Racing Team',
-      podium:[ {flag:'🇨🇴',name:'Mateo Marulanda',team:'AC Racing Team'},
-              {flag:'🇪🇸',name:'Ignacio Galán',team:'Frando Racing VHC Team'},
-              {flag:'🇲🇾',name:'Qabil Irfan',team:'SIC-GRYD Racing'} ] }
-    ] },
-  { gp: 'Magny-Cours', circuit: 'Circuit de Nevers Magny-Cours', date: '26 Luglio 2026', cat: 'Moto3', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Carlos Cano', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Carlos Cano',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇪🇸',name:'Fernando Bujosa',team:'AC Racing Team'},
-              {flag:'🇲🇹',name:'Travis Borg',team:'Team Monlau Motul'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Carlos Cano', team:'CFMoto Aspar Junior Team'},
-        {pos:2, flag:'🇪🇸', name:'Fernando Bujosa', team:'AC Racing Team'},
-        {pos:3, flag:'🇲🇹', name:'Travis Borg', team:'Team Monlau Motul'},
-        {pos:4, flag:'🇰🇬', name:'Yaroslav Karpushin', team:'CFMoto Aspar Junior Team'},
-        {pos:5, flag:'🇮🇹', name:'Matteo Gabarrini', team:'MTA Junior Team'},
-        {pos:6, flag:'🇯🇵', name:'Ryota Ogiwara', team:'Asia Talent Team'},
-        {pos:7, flag:'🇪🇸', name:'Guillem Planques', team:'Momoven Racing'},
-        {pos:8, flag:'🇹🇭', name:'Kiattisak Singhapong', team:'Honda Asia-Dream Racing Junior Team'},
-        {pos:9, flag:'🇮🇹', name:'Leonardo Zanni', team:'Momoven Racing'},
-        {pos:10, flag:'🇮🇹', name:'Giulio Pugliese', team:'CFMoto Aspar Junior Team'}] }
-    ] },
-  { gp: 'Magny-Cours', circuit: 'Circuit de Nevers Magny-Cours', date: '26 Luglio 2026', cat: 'Moto2', races: [
-    { label: 'Gara 1', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'},
-              {flag:'🇮🇹',name:'Alessandro Morosi',team:'Eagle-1'} ] },    { label: 'Gara 2', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'},
-              {flag:'🇮🇹',name:'Alessandro Morosi',team:'Eagle-1'} ] }
-    ] },
-  { gp: 'Magny-Cours', circuit: 'Circuit de Nevers Magny-Cours', date: '26 Luglio 2026', cat: 'Moto4', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Víctor Cubeles', team: 'Team Impala Honda',
-      podium:[ {flag:'🇪🇸',name:'Víctor Cubeles',team:'Team Impala Honda'},
-              {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇨🇴',name:'Mateo Marulanda',team:'AC Racing Team'} ] },    { label: 'Gara 2', flag: '🇮🇹', name: 'Lorenzo Pritelli', team: 'Team Echovit Pasini Racing',
-      podium:[ {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'},
-              {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇪🇸',name:'Víctor Cubeles',team:'Team Impala Honda'} ] }
-    ] },
-  { gp: 'Valencia', circuit: 'Circuit Ricardo Tormo', date: '6 Settembre 2026', cat: 'Moto3', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Carlos Cano', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Carlos Cano',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇪🇸',name:'David González',team:'AC Racing Team'} ] },    { label: 'Gara 2', flag: '🇪🇸', name: 'Carlos Cano', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Carlos Cano',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇪🇸',name:'Fernando Bujosa',team:'AC Racing Team'} ] }
-    ] },
-  { gp: 'Valencia', circuit: 'Circuit Ricardo Tormo', date: '6 Settembre 2026', cat: 'Moto2', races: [
-    { label: 'Gara 1', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇦🇺',name:'Harrison Voight',team:'Cardoso Racing'},
-              {flag:'🇮🇹',name:'Alessandro Morosi',team:'Eagle-1'} ],
-      full:[
-        {pos:1, flag:'🇵🇱', name:'Milan Pawelec', team:'AGR Team'},
-        {pos:2, flag:'🇦🇺', name:'Harrison Voight', team:'Cardoso Racing'},
-        {pos:3, flag:'🇮🇹', name:'Alessandro Morosi', team:'Eagle-1'},
-        {pos:4, flag:'🇮🇹', name:'Francesco Mongiardo', team:'MMR'},
-        {pos:5, flag:'🇮🇹', name:'Dennis Foggia', team:'Team Ciatti-Boscoscuro'},
-        {pos:6, flag:'🇦🇷', name:'Facundo Llambias', team:'Team Estrella Galicia 0,0'},
-        {pos:7, flag:'🇫🇷', name:'David Réal', team:'Team Stylobike Yamaha Philippines'},
-        {pos:8, flag:'🇪🇸', name:'Marco Tapia', team:'Fau55 Tey Racing'},
-        {pos:9, flag:'🇪🇸', name:'Marcos Ludeña', team:'Top Surface Aspar Team'},
-        {pos:10, flag:'🇪🇸', name:'Rubén Romero', team:'SF Racing'}] }
-    ] },
-  { gp: 'Valencia', circuit: 'Circuit Ricardo Tormo', date: '6 Settembre 2026', cat: 'Moto4', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Álvaro Lucas', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇩🇪',name:'Fynn Kratochwil',team:'Snipers Igax Team'},
-              {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'} ] },    { label: 'Gara 2', flag: '🇮🇹', name: 'Lorenzo Pritelli', team: 'Team Echovit Pasini Racing',
-      podium:[ {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'},
-              {flag:'🇮🇹',name:'Edoardo Savino',team:'Leopard Junior'},
-              {flag:'🇪🇸',name:'Álvaro Lucas',team:'CFMoto Aspar Junior Team'} ] }
-    ] },
-  { gp: 'Aragón', circuit: 'MotorLand Aragón', date: '27 Settembre 2026', cat: 'Moto3', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Carlos Cano', team: 'CFMoto Aspar Junior Team',
-      podium:[ {flag:'🇪🇸',name:'Carlos Cano',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇮🇩',name:'Kiandra Ramadhipa',team:'Honda Asia-Dream Racing Junior Team'},
-              {flag:'🇮🇹',name:'Giulio Pugliese',team:'CFMoto Aspar Junior Team'} ] },    { label: 'Gara 2', flag: '🇪🇸', name: 'Fernando Bujosa', team: 'AC Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Fernando Bujosa',team:'AC Racing Team'},
-              {flag:'🇮🇹',name:'Giulio Pugliese',team:'CFMoto Aspar Junior Team'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin',team:'CFMoto Aspar Junior Team'} ] }
-    ] },
-  { gp: 'Aragón', circuit: 'MotorLand Aragón', date: '27 Settembre 2026', cat: 'Moto2', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Alessandro Morosi', team: 'Eagle-1',
-      podium:[ {flag:'🇮🇹',name:'Alessandro Morosi',team:'Eagle-1'},
-              {flag:'🇦🇺',name:'Harrison Voight',team:'Cardoso Racing'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'} ] },    { label: 'Gara 2', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇪🇸',name:'Unai Orradre',team:'Momoven Racing'},
-              {flag:'🇦🇺',name:'Jacob Roulstone',team:'Team Ciatti-Boscoscuro'} ] }
-    ] },
-  { gp: 'Aragón', circuit: 'MotorLand Aragón', date: '27 Settembre 2026', cat: 'Moto4', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Lorenzo Pritelli', team: 'Team Echovit Pasini Racing',
-      podium:[ {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'},
-              {flag:'🇨🇴',name:'Mateo Marulanda',team:'AC Racing Team'},
-              {flag:'🇮🇹',name:'Edoardo Savino',team:'Leopard Junior'} ],
-      full:[
-        {pos:1, flag:'🇮🇹', name:'Lorenzo Pritelli', team:'Team Echovit Pasini Racing'},
-        {pos:2, flag:'🇨🇴', name:'Mateo Marulanda', team:'AC Racing Team'},
-        {pos:3, flag:'🇮🇹', name:'Edoardo Savino', team:'Leopard Junior'},
-        {pos:4, flag:'🇪🇸', name:'Víctor Cubeles', team:'Team Impala Honda'},
-        {pos:5, flag:'🇪🇸', name:'Álvaro Lucas', team:'CFMoto Aspar Junior Team'},
-        {pos:6, flag:'🇮🇹', name:'Leonardo Casadei', team:'Team Echovit Pasini Racing'},
-        {pos:7, flag:'🇮🇹', name:'Cristian Borrelli', team:'Team Echovit Pasini Racing'},
-        {pos:8, flag:'🇪🇸', name:'Ignacio Galán', team:'Frando Racing VHC Team'},
-        {pos:9, flag:'🇪🇸', name:'Eneko Osorio', team:'Frando Racing VHC Team'},
-        {pos:10, flag:'🇪🇸', name:'Eric Ruz', team:'Team Impala Honda'}] }
-    ] },
-  { gp: 'Misano', circuit: 'Misano World Circuit Marco Simoncelli', date: '18 Ottobre 2026', cat: 'Moto3', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Fernando Bujosa', team: 'AC Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Fernando Bujosa',team:'AC Racing Team'},
-              {flag:'🇹🇭',name:'Kiattisak Singhapong',team:'Honda Asia-Dream Racing Junior Team'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin',team:'CFMoto Aspar Junior Team'} ] },    { label: 'Gara 2', flag: '🇪🇸', name: 'Fernando Bujosa', team: 'AC Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Fernando Bujosa',team:'AC Racing Team'},
-              {flag:'🇮🇩',name:'Kiandra Ramadhipa',team:'Honda Asia-Dream Racing Junior Team'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin',team:'CFMoto Aspar Junior Team'} ] }
-    ] },
-  { gp: 'Misano', circuit: 'Misano World Circuit Marco Simoncelli', date: '18 Ottobre 2026', cat: 'Moto2', races: [
-    { label: 'Gara 1', flag: '🇵🇱', name: 'Milan Pawelec', team: 'AGR Team',
-      podium:[ {flag:'🇵🇱',name:'Milan Pawelec',team:'AGR Team'},
-              {flag:'🇮🇹',name:'Francesco Mongiardo',team:'MMR'},
-              {flag:'🇺🇾',name:'Facundo Llambias',team:'Team Estrella Galicia 0,0'} ] }
-    ] },
-  { gp: 'Misano', circuit: 'Misano World Circuit Marco Simoncelli', date: '18 Ottobre 2026', cat: 'Moto4', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Lorenzo Pritelli', team: 'Team Echovit Pasini Racing',
-      podium:[ {flag:'🇮🇹',name:'Lorenzo Pritelli',team:'Team Echovit Pasini Racing'},
-              {flag:'🇬🇧',name:'Ethan Sparks',team:'British Talent Team-GRYD Racing'},
-              {flag:'🇪🇸',name:'Víctor Cubeles',team:'Team Impala Honda'} ] }
-    ] }
-];
 
-const RRC_RESULTS = [
-  { gp: 'Jerez', circuit: 'Circuito de Jerez', date: '25–26 Aprile 2026', cat: 'Rookies Cup', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Beñat Fernández',
-      podium:[ {flag:'🇪🇸',name:'Beñat Fernández'},
-              {flag:'🇪🇸',name:'Fernando Bujosa'},
-              {flag:'🇹🇭',name:'Kiattisak Singhapong'} ] },    { label: 'Gara 2', flag: '🇮🇩', name: 'Kiandra Ramadhipa',
-      podium:[ {flag:'🇮🇩',name:'Kiandra Ramadhipa'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin'},
-              {flag:'🇪🇸',name:'Beñat Fernández'} ],
-      full:[
-        {pos:1, flag:'🇮🇩', name:'Kiandra Ramadhipa'},
-        {pos:2, flag:'🇰🇬', name:'Yaroslav Karpushin'},
-        {pos:3, flag:'🇪🇸', name:'Beñat Fernández'},
-        {pos:4, flag:'🇨🇴', name:'Mateo Marulanda'},
-        {pos:5, flag:'🇪🇸', name:'Fernando Bujosa'}] }
-    ] },
-  { gp: 'Le Mans', circuit: 'Bugatti Circuit', date: '9–10 Maggio 2026', cat: 'Rookies Cup', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Beñat Fernández',
-      podium:[ {flag:'🇪🇸',name:'Beñat Fernández'},
-              {flag:'🇯🇵',name:'Ryota Ogiwara'},
-              {flag:'🇨🇴',name:'Mateo Marulanda'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Beñat Fernández'},
-        {pos:2, flag:'🇯🇵', name:'Ryota Ogiwara'},
-        {pos:3, flag:'🇨🇴', name:'Mateo Marulanda'},
-        {pos:4, flag:'🇪🇸', name:'Fernando Bujosa'},
-        {pos:5, flag:'🇲🇹', name:'Travis Borg'}] },    { label: 'Gara 2', flag: '🇪🇸', name: 'David González',
-      podium:[ {flag:'🇪🇸',name:'David González'},
-              {flag:'🇪🇸',name:'Fernando Bujosa'},
-              {flag:'🇬🇧',name:'Sullivan Mounsey'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'David González'},
-        {pos:2, flag:'🇪🇸', name:'Fernando Bujosa'},
-        {pos:3, flag:'🇬🇧', name:'Sullivan Mounsey'},
-        {pos:4, flag:'🇲🇹', name:'Travis Borg'},
-        {pos:8, flag:'🇪🇸', name:'Beñat Fernández'}] }
-    ] },
-  { gp: 'Mugello', circuit: 'Autodromo Internazionale del Mugello', date: '30–31 Maggio 2026', cat: 'Rookies Cup', races: [
-    { label: 'Gara 1', flag: '🇯🇵', name: 'Ryota Ogiwara',
-      podium:[ {flag:'🇯🇵',name:'Ryota Ogiwara'},
-              {flag:'🇪🇸',name:'Beñat Fernández'},
-              {flag:'🇩🇪',name:'Fynn Kratochwil'} ] },    { label: 'Gara 2', flag: '🇯🇵', name: 'Ryota Ogiwara',
-      podium:[ {flag:'🇯🇵',name:'Ryota Ogiwara'},
-              {flag:'🇩🇪',name:'Fynn Kratochwil'},
-              {flag:'🇫🇷',name:'Guillem Planques'} ],
-      full:[
-        {pos:1, flag:'🇯🇵', name:'Ryota Ogiwara'},
-        {pos:2, flag:'🇩🇪', name:'Fynn Kratochwil'},
-        {pos:3, flag:'🇫🇷', name:'Guillem Planques'},
-        {pos:4, flag:'🇪🇸', name:'Beñat Fernández'},
-        {pos:5, flag:'🇹🇭', name:'Kiattisak Singhapong'},
-        {pos:6, flag:'🇺🇸', name:'Kristian Daniel Jr'},
-        {pos:7, flag:'🇲🇹', name:'Travis Borg'},
-        {pos:8, flag:'🇬🇧', name:'Sullivan Mounsey'}] }
-    ] },
-  { gp: 'Assen', circuit: 'TT Circuit Assen', date: '27–28 Giugno 2026', cat: 'Rookies Cup', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Carlos Cano',
-      podium:[ {flag:'🇪🇸',name:'Carlos Cano'},
-              {flag:'🇺🇸',name:'Kristian Daniel Jr'},
-              {flag:'🇪🇸',name:'Beñat Fernández'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Carlos Cano'},
-        {pos:2, flag:'🇺🇸', name:'Kristian Daniel Jr'},
-        {pos:3, flag:'🇪🇸', name:'Beñat Fernández'},
-        {pos:4, flag:'🇯🇵', name:'Ryota Ogiwara'},
-        {pos:5, flag:'🇪🇸', name:'Fernando Bujosa'}] },    { label: 'Gara 2', flag: '🇪🇸', name: 'Beñat Fernández',
-      podium:[ {flag:'🇪🇸',name:'Beñat Fernández'},
-              {flag:'🇪🇸',name:'David González'},
-              {flag:'🇲🇹',name:'Travis Borg'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Beñat Fernández'},
-        {pos:2, flag:'🇪🇸', name:'David González'},
-        {pos:3, flag:'🇲🇹', name:'Travis Borg'},
-        {pos:4, flag:'🇪🇸', name:'Carlos Cano'},
-        {pos:5, flag:'🇹🇭', name:'Kiattisak Singhapong'},
-        {pos:18, flag:'🇯🇵', name:'Ryota Ogiwara'}] }
-    ] },
-  { gp: 'Sachsenring', circuit: 'Sachsenring', date: '11–12 Luglio 2026', cat: 'Rookies Cup', races: [
-    { label: 'Gara 1', flag: '🇯🇵', name: 'Ryota Ogiwara',
-      podium:[ {flag:'🇯🇵',name:'Ryota Ogiwara'},
-              {flag:'🇪🇸',name:'David González'},
-              {flag:'🇹🇭',name:'Kiattisak Singhapong'} ],
-      full:[
-        {pos:1, flag:'🇯🇵', name:'Ryota Ogiwara'},
-        {pos:2, flag:'🇪🇸', name:'David González'},
-        {pos:3, flag:'🇹🇭', name:'Kiattisak Singhapong'},
-        {pos:4, flag:'🇩🇪', name:'Fynn Kratochwil'},
-        {pos:5, flag:'🇮🇩', name:'Kiandra Ramadhipa'}] },    { label: 'Gara 2', flag: '🇮🇩', name: 'Kiandra Ramadhipa',
-      podium:[ {flag:'🇮🇩',name:'Kiandra Ramadhipa'},
-              {flag:'🇰🇬',name:'Yaroslav Karpushin'},
-              {flag:'🇩🇪',name:'Fynn Kratochwil'} ],
-      full:[
-        {pos:1, flag:'🇮🇩', name:'Kiandra Ramadhipa'},
-        {pos:2, flag:'🇰🇬', name:'Yaroslav Karpushin'},
-        {pos:3, flag:'🇩🇪', name:'Fynn Kratochwil'},
-        {pos:4, flag:'🇺🇸', name:'Kristian Daniel Jr'},
-        {pos:5, flag:'🇫🇷', name:'Guillem Planques'}] }
-    ] },
-  { gp: 'Misano', circuit: 'Misano World Circuit Marco Simoncelli', date: '12–13 Settembre 2026', cat: 'Rookies Cup', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Fernando Bujosa',
-      podium:[ {flag:'🇪🇸',name:'Fernando Bujosa'},
-              {flag:'🇫🇷',name:'Guillem Planques'},
-              {flag:'🇪🇸',name:'Carlos Cano'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Fernando Bujosa'},
-        {pos:2, flag:'🇫🇷', name:'Guillem Planques'},
-        {pos:3, flag:'🇪🇸', name:'Carlos Cano'},
-        {pos:4, flag:'🇺🇸', name:'Kristian Daniel Jr'},
-        {pos:5, flag:'🇩🇪', name:'Fynn Kratochwil'},
-        {pos:10, flag:'🇯🇵', name:'Ryota Ogiwara'},
-        {pos:12, flag:'🇪🇸', name:'Beñat Fernández'}] },    { label: 'Gara 2', flag: '🇪🇸', name: 'Carlos Cano',
-      podium:[ {flag:'🇪🇸',name:'Carlos Cano'},
-              {flag:'🇺🇸',name:'Kristian Daniel Jr'},
-              {flag:'🇩🇪',name:'Fynn Kratochwil'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Carlos Cano'},
-        {pos:2, flag:'🇺🇸', name:'Kristian Daniel Jr'},
-        {pos:3, flag:'🇩🇪', name:'Fynn Kratochwil'},
-        {pos:4, flag:'🇪🇸', name:'Fernando Bujosa'},
-        {pos:5, flag:'🇬🇧', name:'Ethan Sparks'},
-        {pos:7, flag:'🇯🇵', name:'Ryota Ogiwara'},
-        {pos:14, flag:'🇪🇸', name:'Beñat Fernández'}] }
-    ] },
-  { gp: 'Red Bull Ring', circuit: 'Red Bull Ring', date: '19–20 Settembre 2026', cat: 'Rookies Cup', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Fernando Bujosa',
-      podium:[ {flag:'🇪🇸',name:'Fernando Bujosa'},
-              {flag:'🇺🇸',name:'Kristian Daniel Jr'},
-              {flag:'🇩🇪',name:'Fynn Kratochwil'} ],
-      note: 'Kristian Daniel Jr. primo al traguardo, penalizzato di una posizione per track limits' },    { label: 'Gara 2', flag: '🇪🇸', name: 'David González',
-      podium:[ {flag:'🇪🇸',name:'David González'},
-              {flag:'🇩🇪',name:'Fynn Kratochwil'},
-              {flag:'🇺🇸',name:'Kristian Daniel Jr'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'David González'},
-        {pos:2, flag:'🇩🇪', name:'Fynn Kratochwil'},
-        {pos:3, flag:'🇺🇸', name:'Kristian Daniel Jr'},
-        {pos:4, flag:'🇬🇧', name:'Ethan Sparks'},
-        {pos:5, flag:'🇪🇸', name:'Beñat Fernández'},
-        {pos:6, flag:'🇪🇸', name:'Fernando Bujosa'}] }
-    ] }
-];
+// etichette corte per la vista risultati
+var CAT_LABELS = {
+  rrc: 'Rookies Cup',
+  jgp_m2: 'Moto2',
+  jgp_m3: 'Moto3',
+  jgp_m4: 'Moto4',
+  stock: 'Stock'
+};
 
-var resultsCat = 'jgp';
+const JRGP_RESULTS = {
+  // ══ RISULTATI 2027 — si aggiungono round dopo round durante la stagione ══
+  //
+  // ── COME AGGIUNGERE UN ROUND (una riga per gara dentro races[]) ──
+  // Round: { gp:'Round 1 · Estoril', circuit:'Circuito do Estoril',
+  //          date:'30 Apr – 2 Maggio 2027', races:[ …gare… ] },
+  // Gara:  { label:'Gara 1', flag:'🇫🇷', name:'Lorenzo Fellon',
+  //          team:'SF Racing',
+  //          podium:[ …3 piloti… ], full:[ …classifica… ], note:'facoltativa' },
+  //
+  //  - label: 'Gara 1' | 'Gara 2' (nella Rookies Cup: 'Gara 1' | 'Gara 2',
+  //           dette anche R1–R2 nel calendario)
+  //  - senza podium: flag+name del vincitore → riga singola con 🥇
+  //  - podium:[3 elementi {flag,name,num,team}] → riga con 🥇🥈🥉
+  //  - full:[{pos,flag,name,num,team}] → la gara diventa cliccabile e apre
+  //    l'overlay con la classifica completa
+  //  - note: testo facoltativo, appare sotto il podio con ℹ️
+  //  - per il Junior: quante gare disputa ogni categoria (1 o 2) si sa
+  //    solo coi protocolli orari del lunedì della settimana di gara
+  //
+  // ROUND PRONTO DA COPIARE (scommenta, riempi e mettilo nell'array giusto):
+  // { gp:'Round 1 · Estoril', circuit:'Circuito do Estoril',
+  //   date:'30 Apr – 2 Maggio 2027', races: [
+  //   { label:'Gara 1', flag:'🇫🇷', name:'Lorenzo Fellon', team:'SF Racing',
+  //     podium:[ {flag:'🇫🇷',name:'Lorenzo Fellon',num:'',team:'SF Racing'},
+  //              {flag:'🇪🇸',name:'Yeray Ruiz',num:'',team:'Team Honda Laglisse'},
+  //              {flag:'🇪🇸',name:'Jacobo Hinojosa',num:'',team:'Futurotel Face Racing'} ],
+  //     full:[ {pos:1,flag:'🇫🇷',name:'Lorenzo Fellon',num:'',team:''},
+  //            {pos:2,flag:'🇪🇸',name:'Yeray Ruiz',num:'',team:''},
+  //            {pos:3,flag:'🇪🇸',name:'Jacobo Hinojosa',num:'',team:''} ] },
+  //   { label:'Gara 2', flag:'🇫🇷', name:'Lorenzo Fellon', team:'SF Racing' }
+  // ] },
+  rrc: [],
+  jgp_m2: [],
+  jgp_m3: [],
+  jgp_m4: [],
+  stock: [],
+};
+
+// calendario di riferimento per l'empty-state di ogni categoria
+function firstRoundFor(cat) {
+  if (cat === 'rrc') return (RRC_CALENDAR && RRC_CALENDAR[0]) || null;
+  return (JGP_CALENDAR && JGP_CALENDAR[0]) || null;
+}
+
+var resultsCat = 'rrc';
 function switchResults(cat) {
   resultsCat = cat;
-  document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
-  var resBtn = null;
-  document.querySelectorAll('.res-tab').forEach(function(t) {
-    if (t.getAttribute('data-res') === cat) resBtn = t;
+  document.querySelectorAll('.res-tab[data-res]').forEach(function(t) {
+    t.classList.toggle('active', t.getAttribute('data-res') === cat);
   });
-  if (resBtn) resBtn.classList.add('active');
-  renderResults(cat);
+  if (document.getElementById('view-results') && document.getElementById('view-results').classList.contains('active')) {
+    renderResults(cat);
+  }
 }
 
 function renderResults(cat) {
   var el = document.getElementById('results-container');
+  if (!el) return;
   var html = '';
-  if (cat === 'jgp') {
-    JGP_RESULTS.forEach((ev, evIdx) => {
-      var catCls = ev.cat === 'Moto2' ? 'm2' : (ev.cat === 'Moto3' ? 'm3' : 'm4');
-      html += `<div class="res-card" data-pool="jgp" data-ev="${evIdx}">
-        <div class="res-card-header">
-          <div class="res-gp">${ev.gp} <small>· ${ev.circuit} · ${ev.date}</small></div>
-          <span class="res-cat-tag ${catCls}">${ev.cat}</span>
-        </div>` + ev.races.map((r, rIdx) => raceRowHTML(r, evIdx, rIdx, 'jgp')).join('') + `</div>`;
-    });
-  } else {
-    RRC_RESULTS.forEach((ev, evIdx) => {
-      html += `<div class="res-card" data-pool="rrc" data-ev="${evIdx}">
-        <div class="res-card-header">
-          <div class="res-gp">${ev.gp} <small>· ${ev.circuit} · ${ev.date}</small></div>
-          <span class="res-cat-tag rrc">Rookies Cup</span>
-        </div>` + ev.races.map((r, rIdx) => raceRowHTML(r, evIdx, rIdx, 'rrc')).join('') + `</div>`;
-    });
+  var pool = JRGP_RESULTS[cat] || [];
+  var catLabel = CAT_LABELS[cat] || '';
+  if (!pool.length) {
+    // stagione 2027 non ancora iniziata: stato elegante col primo round
+    var first = firstRoundFor(cat);
+    el.innerHTML = '<div class="res-empty">' +
+      '<div class="res-empty-icon">🏁</div>' +
+      '<h3>' + catLabel + ' 2027 · stagione in attesa del via</h3>' +
+      (first
+        ? '<p>Il primo round è il <strong>' + first.date + '</strong> al <strong>' +
+          first.circuit + '</strong> (' + first.city + ', ' + first.country +
+          '). Dopo ogni gara disputata i risultati compaiono qui: si aggiungono ' +
+          'in <code>JRGP_RESULTS</code> (la guida è nel sorgente della pagina).</p>'
+        : '<p>I risultati della stagione 2027 compaiono qui dopo ogni round: ' +
+          'si aggiungono in <code>JRGP_RESULTS</code> (la guida è nel sorgente ' +
+          'della pagina).</p>') +
+      '<button type="button" class="res-empty-link" onclick="switchView(\'calendar\')">Vedi il calendario 2027 →</button>' +
+    '</div>';
+    return;
   }
+  pool.forEach(function(ev, evIdx) {
+    html += '<div class="res-card" data-ev="' + evIdx + '">' +
+      '<div class="res-card-header">' +
+        '<div class="res-gp">' + ev.gp + ' <small>· ' + ev.circuit + ' · ' + ev.date + '</small></div>' +
+        '<span class="res-cat-tag ' + (cat) + '">' + catLabel + '</span>' +
+      '</div>' + ev.races.map(function(r, rIdx) { return raceRowHTML(r, cat, evIdx, rIdx); }).join('') + '</div>';
+  });
   el.innerHTML = html;
   bindRaceResultClicks();
 }
 
-function raceRowHTML(r, evIdx, raceIdx, pool) {
-  var note = r.note ? `<div class="w-team" style="width:100%">ℹ️ ${r.note}</div>` : '';
-  // ── PODIO: P1/P2/P3 se presenti in r.podium; altrimenti solo vincitore (🥇) ──
-  //  Struttura da aggiungere a ogni gara (opzionale, come le notizie):
-  //    podium:[{flag:'🇮🇹',name:'…',team:'…'}, …P2…, …P3…]
-  //    full:[{pos:1,flag:'🇮🇹',name:'…',team:'…',gap:'—'}, …]  → classifica completa (rende la gara cliccabile)
+function raceRowHTML(r, poolName, evIdx, raceIdx) {
+  var note = r.note ? '<div class="w-team" style="width:100%">ℹ️ ' + r.note + '</div>' : '';
+  // PODIO: P1/P2/P3 da r.podium (flag,name,num,team); fallback: solo vincitore 🥇
   var pod = r.podium || [];
   var rows = '';
   if (pod.length) {
@@ -3703,7 +3600,7 @@ function raceRowHTML(r, evIdx, raceIdx, pool) {
       return '<div class="res-podium-row">' +
         '<span class="p-medal">' + medals[i] + '</span>' +
         '<span class="w-flag">' + p.flag + '</span>' +
-        '<span class="w-name">' + p.name + '</span>' +
+        '<span class="w-name">' + p.name + ' <small style="color:var(--muted)">' + (p.num || '') + '</small></span>' +
         (p.team ? '<span class="w-team">' + p.team + '</span>' : '') +
       '</div>';
     }).join('');
@@ -3717,12 +3614,26 @@ function raceRowHTML(r, evIdx, raceIdx, pool) {
   }
   var hasFull = r.full && r.full.length;
   var hint = hasFull ? '<span class="res-more-hint">Classifica completa <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>' : '';
-  return `<div class="res-race${hasFull ? ' res-race-clickable' : ''}"${hasFull ? ` data-pool="${pool}" data-ev="${evIdx}" data-race="${raceIdx}"` : ''}>
-    <div class="res-race-label">${r.label}</div>
-    <div class="res-winner">
-      ${rows}${note}${hint}
-    </div>
-  </div>`;
+  return '<div class="res-race' + (hasFull ? ' res-race-clickable' : '') + '"' + (hasFull ? ' data-pool="' + poolName + '" data-ev="' + evIdx + '" data-race="' + raceIdx + '"' : '') + '>' +
+    '<div class="res-race-label">' + r.label + '</div>' +
+    '<div class="res-winner">' + rows + note + hint + '</div>' +
+  '</div>';
+}
+
+function bindRaceResultClicks() {
+  document.querySelectorAll('.res-race-clickable').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var poolName = el.getAttribute('data-pool');
+      var evIdx = parseInt(el.getAttribute('data-ev'), 10);
+      var raceIdx = parseInt(el.getAttribute('data-race'), 10);
+      var poolArr = JRGP_RESULTS[poolName];
+      var ev = poolArr && poolArr[evIdx];
+      var race = ev && ev.races[raceIdx];
+      if (race && race.full && race.full.length) {
+        openRaceResults(ev.gp, ev.circuit, ev.date, CAT_LABELS[poolName], race.label, race.full);
+      }
+    });
+  });
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -3740,13 +3651,12 @@ function openRaceResults(gp, circuit, date, catLabel, raceLabel, full) {
     return '<tr>' +
       '<td class="rr-pos ' + posCls + '">' + pos + '</td>' +
       '<td class="rr-flag">' + (p.flag || '') + '</td>' +
-      '<td class="rr-name">' + p.name + '</td>' +
+      '<td class="rr-name">' + p.name + (p.num ? ' <small style="color:var(--muted)">' + p.num + '</small>' : '') + '</td>' +
       '<td class="rr-team">' + (p.team || '') + '</td>' +
-      '<td class="rr-gap">' + (p.gap || '—') + '</td>' +
     '</tr>';
   }).join('');
   body.innerHTML = '<table class="rr-table"><thead><tr>' +
-    '<th>Pos</th><th></th><th>Pilota</th><th>Team</th><th>Gap</th></tr></thead>' +
+    '<th>Pos</th><th></th><th>Pilota</th><th>Team</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table>';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -3756,25 +3666,7 @@ function closeRaceResults() {
   document.body.style.overflow = '';
 }
 
-// binding dei click sulle gare cliccabili (chiamato dopo ogni renderResults)
-function bindRaceResultClicks() {
-  document.querySelectorAll('.res-race-clickable').forEach(function(el) {
-    el.addEventListener('click', function() {
-      var poolName = el.getAttribute('data-pool');   // 'jgp' | 'rrc'
-      var evIdx = parseInt(el.getAttribute('data-ev'), 10);
-      var raceIdx = parseInt(el.getAttribute('data-race'), 10);
-      var poolArr = poolName === 'rrc' ? RRC_RESULTS : JGP_RESULTS;
-      var ev = poolArr && poolArr[evIdx];
-      var race = ev && ev.races[raceIdx];
-      if (race && race.full && race.full.length) {
-        var catLabel = poolName === 'rrc' ? 'Rookies Cup' : ev.cat;
-        openRaceResults(ev.gp, ev.circuit, ev.date, catLabel, race.label, race.full);
-      }
-    });
-  });
-}
-
-
+// ═══════════════════════════════════════════════════════════════
 // ═══════════════════════════════════════════════════════════════
 //  NEWS_INDEX — Notizie JuniorGP / Red Bull Rookies Cup
 //  Sistema identico alla pagina Test di Valencia: le notizie le
@@ -4022,6 +3914,7 @@ document.addEventListener('keydown', function(e) {
   if (e.key !== 'Escape') return;
   if (document.getElementById('newsModal') && document.getElementById('newsModal').classList.contains('open')) closeNewsArticle();
   else if (document.getElementById('newsListModal') && document.getElementById('newsListModal').classList.contains('open')) closeNewsList();
+  else if (document.getElementById('roundModal') && document.getElementById('roundModal').classList.contains('open')) closeRoundDetail();
 });
 
 // render unico: colonna destra + archivio vista NOTIZIE (se gia' aperto)

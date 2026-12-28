@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>WorldSBK 2026 — Moto2026</title>
+<title>WorldSBK 2027 — Moto2026</title>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -1746,8 +1746,11 @@ nav.section-nav { display: flex !important; }
   border-radius: 0 0 8px 8px;
   overflow: hidden;
 }
-.cal-table thead { display: table; width: 100%; table-layout: fixed; }
-.cal-table tbody { display: table; width: 100%; table-layout: fixed; }
+/* matrice round: layout tabella normale (colgroup dà le larghezze);
+   il vecchio hack thead/tbody display:table la faceva collassare a 8 colonne
+   uguali e tagliava Data/Circuito/Stato */
+.cal-table.cal-matrix thead, .cal-table.cal-matrix tbody { display: contents; }
+.cal-table.cal-matrix { table-layout: fixed; }
 .cal-table th {
   text-align: left;
   padding: .6rem .8rem;
@@ -1784,6 +1787,79 @@ nav.section-nav { display: flex !important; }
 }
 .cal-badge.done { background: rgba(46,204,113,.14); color: #2ecc71; }
 .cal-badge.upcoming { background: rgba(232,0,29,.12); color: var(--red); }
+    /* ── calendario unificato 2027: pallini per categoria ── */
+    .cal-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      vertical-align: middle;
+      cursor: help;
+    }
+    .cal-dot.d-sbk { background: #e01a2b; box-shadow: 0 0 0 3px rgba(224,26,43,.18); }
+    .cal-dot.d-ssp { background: #2ecc71; box-shadow: 0 0 0 3px rgba(46,204,113,.18); }
+    .cal-dot.d-spb { background: #ff9f1c; box-shadow: 0 0 0 3px rgba(255,159,28,.18); }
+    .cal-dot.d-wcr { background: #ffd60a; box-shadow: 0 0 0 3px rgba(255,214,10,.22); }
+    .cal-dot-none { color: var(--muted); }
+    .cal-table.cal-matrix th, .cal-table.cal-matrix td { vertical-align: middle; }
+    /* larghezze colonne della matrice: circuito/data larghe, pallini compatte,
+       Stato abbastanza largo da non tagliare il badge (no ellipsis) */
+    .cal-table.cal-matrix col.c-round { width: 8%; }
+    .cal-table.cal-matrix col.c-date { width: 15%; }
+    .cal-table.cal-matrix col.c-circ { width: 33%; }
+    .cal-table.cal-matrix col.c-dot { width: 6%; }
+    .cal-table.cal-matrix col.c-status { width: 12%; }
+    .cal-table.cal-matrix th:first-child, .cal-table.cal-matrix td:first-child { text-align: center; }
+    .cal-table td.cal-status { white-space: normal; overflow: visible; text-overflow: clip; }
+    .cal-table .cal-dot-col { text-align: center; }
+    .cal-table .cal-dots {
+      white-space: nowrap;
+      display: flex;
+      gap: .55rem;
+      justify-content: center;
+      align-items: center;
+    }
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.1rem;
+      align-items: center;
+      margin: .9rem 0 .2rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .cal-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+    .cal-legend .cal-dot { cursor: default; }
+    .cal-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* ── modal dettaglio round calendario ── */
+    .cal-row-click { cursor: pointer; transition: background .15s; }
+    .cal-row-click:hover td { background: rgba(224,26,43,.07); }
+    .rm-img {
+      margin-bottom: 1.2rem; height: 240px; overflow: hidden;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.04); font-size: 2.5rem;
+    }
+    .rm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rm-cats { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    .rm-cat {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .35rem .75rem; border-radius: 999px; cursor: help;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      font-size: .85rem; font-weight: 600;
+    }
+    .rm-cats-title {
+      font-family: var(--font-condensed); font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; font-size: .78rem; color: var(--muted); margin: 1.2rem 0 .5rem;
+    }
+    .rm-tech-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .rm-tech-table td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .rm-tech-table td:first-child {
+      color: var(--muted); width: 30%; font-family: var(--font-condensed);
+      text-transform: uppercase; letter-spacing: .05em; font-size: .78rem;
+    }
+    .rm-tech-table tr:last-child td { border-bottom: none; }
+    .rm-note-text { font-size: .92rem; line-height: 1.7; color: var(--white); margin: 0; }
+    .news-modal-body, .news-modal .nm-body { max-width: 640px; margin: 0 auto; }
 
 /* =========================================================
    VISTA RISULTATI
@@ -2039,6 +2115,49 @@ nav.section-nav { display: flex !important; }
 .ncf-meta { color: var(--muted); font-size: .74rem; margin-top: auto; }
 
 .no-results { color: var(--muted); text-align: center; padding: 2rem 0; font-size: .95rem; }
+    .res-empty {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--mid);
+      padding: 2.4rem 1.4rem;
+      text-align: center;
+    }
+    .res-empty-icon { font-size: 2.2rem; margin-bottom: .5rem; }
+    .res-empty h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: .05em;
+      color: var(--white);
+      margin-bottom: .6rem;
+    }
+    .res-empty p {
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.65;
+      max-width: 560px;
+      margin: 0 auto 1rem;
+    }
+    .res-empty p strong { color: var(--white); }
+    .res-empty code {
+      font-family: monospace;
+      font-size: .8rem;
+      color: var(--red);
+      background: rgba(232,0,29,.08);
+      padding: .1rem .35rem;
+      border-radius: 3px;
+    }
+    .res-empty-link {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: .92rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      padding: .2rem 0;
+    }
+    .res-empty-link:hover { text-decoration: underline; }
 
 /* =========================================================
    COLONNA DESTRA: ULTIME NOTIZIE (stile Test Valencia)
@@ -2656,7 +2775,7 @@ nav.section-nav { display: flex !important; }
 
 <!-- HERO PAGINA -->
 <section class="page-hero">
-  <h1>WorldSBK <span>2026</span></h1>
+  <h1>WorldSBK <span>2027</span></h1>
   <p>Il Mondiale Superbike in un'unica sezione: classifiche, calendari, risultati e notizie di WorldSBK, WorldSSP, World Sportbike e WorldWCR.</p>
 </section>
 
@@ -2779,14 +2898,8 @@ nav.section-nav { display: flex !important; }
       <!-- ══ VISTA: CALENDARIO — due calendari SEPARATI ══ -->
       <div class="view-panel" id="view-calendar">
         <div class="subpage-intro">
-          <h2>Calendari <span>2026</span></h2>
-          <p>Ogni categoria ha il proprio calendario: solo i round previsti per la singola competizione.</p>
-        </div>
-        <div class="res-ctrl" id="cal-tabs">
-          <button class="res-tab active" data-res="sbk" onclick="switchCalCat('sbk')" type="button">WorldSBK</button>
-          <button class="res-tab" data-res="ssp" onclick="switchCalCat('ssp')" type="button">WorldSSP</button>
-          <button class="res-tab" data-res="spb" onclick="switchCalCat('spb')" type="button">World Sportbike</button>
-          <button class="res-tab" data-res="wcr" onclick="switchCalCat('wcr')" type="button">WorldWCR</button>
+          <h2>Calendario <span>2027</span></h2>
+          <p>Un unico calendario per tutte le categorie: il pallino colorato indica che la categoria corre in quel round (passa sopra col mouse per vedere quante gare disputa), il trattino che non è presente. <strong>Clicca su un round</strong> per aprire la scheda con data, circuito, categorie in gara e scheda tecnica.</p>
         </div>
         <div class="cal-block" id="cal-container"></div>
       </div>
@@ -2794,8 +2907,8 @@ nav.section-nav { display: flex !important; }
       <!-- ══ VISTA: RISULTATI — solo gare disputate (no prove/qualifiche/griglie) ══ -->
       <div class="view-panel" id="view-results">
         <div class="subpage-intro">
-          <h2>Risultati <span>2026</span></h2>
-          <p>Solo i risultati ufficiali delle gare disputate: nessuna prova libera, qualifica o griglia di partenza. Clicca su una gara con la classifica completa per vederla in dettaglio.</p>
+          <h2>Risultati <span>2027</span></h2>
+          <p>Solo i risultati ufficiali delle gare disputate: nessuna prova libera, qualifica o griglia di partenza. Durante la stagione 2027 i risultati compaiono qui dopo ogni round; clicca su una gara con la classifica completa per vederla in dettaglio.</p>
         </div>
         <div class="res-ctrl">
           <button class="res-tab active" data-res="sbk" onclick="switchResults('sbk')" type="button">WorldSBK</button>
@@ -2886,6 +2999,23 @@ nav.section-nav { display: flex !important; }
     </div>
   </div>
 
+  <!-- ══ MODAL DETTAGLIO ROUND CALENDARIO (click sulla riga del round) ══ -->
+  <div class="news-modal-overlay" id="roundModal" onclick="if(event.target===this)closeRoundDetail()">
+    <div class="news-modal">
+      <div class="nm-header">
+        <div class="nm-tag"><span class="cal-badge upcoming" id="rm-badge">Da disputare</span></div>
+        <button class="nm-close" onclick="closeRoundDetail()" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="nm-body">
+        <div class="rm-img" id="rm-img"></div>
+        <div class="nm-title" id="rm-title"></div>
+        <div class="nm-meta" id="rm-meta"></div>
+        <div class="rm-cats" id="rm-cats"></div>
+        <div class="rm-tech" id="rm-tech"></div>
+        <div class="rm-note" id="rm-note"></div>
+      </div>
+    </div>
+  </div>
 
 <footer>
 <a class="logo" href="index.html">MOTO<span style="color:var(--red)">2026</span></a>
@@ -3356,913 +3486,208 @@ function switchView(view) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  CALENDARI 2026 — DUE CALENDARI SEPARATI (fonti: fimmotojunior.com,
-//  Wikipedia 2026 FIM Moto3 Junior WCh / 2026 RBR MotoGP Rookies Cup)
-//  Solo date e circuiti: nessun orario, nessuna griglia inventata.
+//  CALENDARI 2027 PROVVISORI — annuncio ufficiale WorldSBK del 1 ottobre 2026
+//  (fonti: worldsbk.com, crash.net, cyclenews.com, amcn.com.au). Esordio in
+//  Cina a Shanghai e ritorno di Valencia; solo date e circuiti reali.
 // ═══════════════════════════════════════════════════════════════
 const WSBK_CALENDARS = {
-  sbk: [
-    { r: 1, date: '20–22 Febbraio 2026', circuit: 'Phillip Island Grand Prix Circuit', city: 'Phillip Island', country: 'Australia', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 2, date: '27–29 Marzo 2026', circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 3, date: '17–19 Aprile 2026', circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 4, date: '1–3 Maggio 2026', circuit: 'Balaton Park Circuit', city: 'Balatonfűzfő', country: 'Ungheria', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 5, date: '15–17 Maggio 2026', circuit: 'Autodrom Most', city: 'Most', country: 'Rep. Ceca', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 6, date: '29–31 Maggio 2026', circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 7, date: '12–14 Giugno 2026', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 8, date: '10–12 Luglio 2026', circuit: 'Donington Park', city: 'Derby', country: 'Regno Unito', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 9, date: '4–6 Settembre 2026', circuit: 'Circuit de Nevers Magny-Cours', city: 'Magny-Cours', country: 'Francia', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 10, date: '25–27 Settembre 2026', circuit: 'Cremona Circuit', city: 'Cremona', country: 'Italia', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 11, date: '9–11 Ottobre 2026', circuit: 'Autódromo do Estoril', city: 'Estoril', country: 'Portogallo', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-    { r: 12, date: '16–18 Ottobre 2026', circuit: 'Circuito de Jerez – Ángel Nieto', city: 'Jerez de la Frontera', country: 'Spagna', cat: '3 gare (Gara 1 · Superpole Race · Gara 2)', done: true },
-  ],
-  ssp: [
-    { r: 1, date: '20–22 Febbraio 2026', circuit: 'Phillip Island Grand Prix Circuit', city: 'Phillip Island', country: 'Australia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 2, date: '27–29 Marzo 2026', circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 3, date: '17–19 Aprile 2026', circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 4, date: '1–3 Maggio 2026', circuit: 'Balaton Park Circuit', city: 'Balatonfűzfő', country: 'Ungheria', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 5, date: '15–17 Maggio 2026', circuit: 'Autodrom Most', city: 'Most', country: 'Rep. Ceca', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 6, date: '29–31 Maggio 2026', circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 7, date: '12–14 Giugno 2026', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 8, date: '10–12 Luglio 2026', circuit: 'Donington Park', city: 'Derby', country: 'Regno Unito', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 9, date: '4–6 Settembre 2026', circuit: 'Circuit de Nevers Magny-Cours', city: 'Magny-Cours', country: 'Francia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 10, date: '25–27 Settembre 2026', circuit: 'Cremona Circuit', city: 'Cremona', country: 'Italia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 11, date: '9–11 Ottobre 2026', circuit: 'Autódromo do Estoril', city: 'Estoril', country: 'Portogallo', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 12, date: '16–18 Ottobre 2026', circuit: 'Circuito de Jerez – Ángel Nieto', city: 'Jerez de la Frontera', country: 'Spagna', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-  ],
-  spb: [
-    { r: 1, date: '28–29 Marzo 2026', circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 2, date: '18–19 Aprile 2026', circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 3, date: '16–17 Maggio 2026', circuit: 'Autodrom Most', city: 'Most', country: 'Rep. Ceca', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 4, date: '30–31 Maggio 2026', circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 5, date: '13–14 Giugno 2026', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 6, date: '5–6 Settembre 2026', circuit: 'Circuit de Nevers Magny-Cours', city: 'Magny-Cours', country: 'Francia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 7, date: '26–27 Settembre 2026', circuit: 'Cremona Circuit', city: 'Cremona', country: 'Italia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 8, date: '17–18 Ottobre 2026', circuit: 'Circuito de Jerez – Ángel Nieto', city: 'Jerez de la Frontera', country: 'Spagna', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-  ],
-  wcr: [
-    { r: 1, date: '27–29 Marzo 2026', circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 2, date: '17–19 Aprile 2026', circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 3, date: '1–3 Maggio 2026', circuit: 'Balaton Park Circuit', city: 'Balatonfűzfő', country: 'Ungheria', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 4, date: '12–14 Giugno 2026', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 5, date: '10–12 Luglio 2026', circuit: 'Donington Park', city: 'Derby', country: 'Regno Unito', cat: '2 gare (Gara 1 · Gara 2)', done: true },
-    { r: 6, date: '16–18 Ottobre 2026', circuit: 'Circuito de Jerez – Ángel Nieto', city: 'Jerez de la Frontera', country: 'Spagna', cat: '2 gare (Gara 1 · Gara 2)', done: true },
+  // ══ CALENDARIO 2027 PROVVISORIO UNIFICATO (annuncio ufficiale WorldSBK,
+  //  1 ottobre 2026 · fonti: worldsbk.com, crash.net, cyclenews.com, amcn.com.au)
+  //  12 round · 9 paesi · 3 continenti · esordio in Cina (Shanghai) e ritorno di
+  //  Valencia (Circuit Ricardo Tormo, assente dal 2009); fuori Jerez (lavori)
+  //  e Balaton Park. Matrice per categoria: SBK e SSP tutti i 12 round ·
+  //  SPB 10 round (anche Most e Cremona) · WCR 6 (2,3,6,7,9,10).
+  //  Ogni round ha i campi sbk/ssp/spb/wcr col tooltip delle gare SOLO se
+  //  la categoria corre lì; se manca, la cella mostra '–'.
+  //  key → dettagli del circuito in CIRCUIT_INFO (per il modal del round).
+  //  done:false → 'Da disputare'; durante la stagione si mette done:true e
+  //  lo stato del round passa a 'Disputato'.
+  all: [
+    { key: 'phillip', r: 1, date: '19–21 Febbraio 2027', circuit: 'Phillip Island Grand Prix Circuit', city: 'Phillip Island', country: 'Australia', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'portimao', r: 2, date: '19–21 Marzo 2027', circuit: 'Autódromo Internacional do Algarve', city: 'Portimão', country: 'Portogallo', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', wcr: 'WorldWCR · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'valencia', r: 3, date: '2–4 Aprile 2027', circuit: 'Circuit Ricardo Tormo', city: 'Valencia', country: 'Spagna', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', wcr: 'WorldWCR · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'assen', r: 4, date: '16–18 Aprile 2027', circuit: 'TT Circuit Assen', city: 'Assen', country: 'Paesi Bassi', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'aragon', r: 5, date: '21–23 Maggio 2027', circuit: 'MotorLand Aragón', city: 'Alcañiz', country: 'Spagna', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'most', r: 6, date: '4–6 Giugno 2027', circuit: 'Autodrom Most', city: 'Most', country: 'Rep. Ceca', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', wcr: 'WorldWCR · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'misano', r: 7, date: '18–20 Giugno 2027', circuit: 'Misano World Circuit Marco Simoncelli', city: 'Misano Adriatico', country: 'Italia', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', wcr: 'WorldWCR · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'donington', r: 8, date: '9–11 Luglio 2027', circuit: 'Donington Park', city: 'Derby', country: 'Regno Unito', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'magny', r: 9, date: '3–5 Settembre 2027', circuit: 'Circuit de Nevers Magny-Cours', city: 'Magny-Cours', country: 'Francia', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', wcr: 'WorldWCR · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'cremona', r: 10, date: '24–26 Settembre 2027', circuit: 'Cremona Circuit', city: 'Cremona', country: 'Italia', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', wcr: 'WorldWCR · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'estoril', r: 11, date: '15–17 Ottobre 2027', circuit: 'Autódromo do Estoril', city: 'Estoril', country: 'Portogallo', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', spb: 'World Sportbike · 2 gare (Gara 1 · Gara 2)', done: false },
+    { key: 'shanghai', r: 12, date: '29–31 Ottobre 2027', circuit: 'Shanghai International Circuit', city: 'Shanghai', country: 'Cina', sbk: 'WorldSBK · 3 gare (Gara 1 · Superpole Race · Gara 2)', ssp: 'WorldSSP · 2 gare (Gara 1 · Gara 2)', done: false },
   ],
 };
 
-function calRowHTML(round, isRRC) {
+// ═══════════════════════════════════════════════════════════════
+// CIRCUIT_INFO — scheda tecnica dei 12 circuiti (dati verificati via
+// Wikipedia/worldsbk.com; immagini aeree image-search, fallback onerror 🏍️).
+// key = chiave del round in WSBK_CALENDARS.all.
+
+
+// ═══════════════════════════════════════════════════════════════
+// CIRCUIT_INFO — scheda tecnica dei 12 circuiti (dati verificati via
+// Wikipedia/worldsbk.com; immagini aeree image-search, fallback onerror 🏍️).
+// key = chiave del round in WSBK_CALENDARS.all.
+const CIRCUIT_INFO = {
+  phillip: { name: 'Phillip Island Grand Prix Circuit', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a1e4af7948a0.jpg', len: '4.448 m', turns: '12 curve (7 sx · 5 dx)', dir: 'senso orario', since: 'inaugurato nel 1956 · layout atteso dal 1988', record: 'MotoGP · M. Oliveira · 1\'27.087 (2022)', note: 'Il "Lukey Heights" verso l\'ultima curva è il salto cieco più celebre del mondiale: la moto si alleggerisce a 250+ km/h.', cats: ['sbk', 'ssp'] },
+  portimao: { name: 'Autódromo Internacional do Algarve', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0ca6efd50b13.jpg', len: '4.653 m', turns: '15 curve', dir: 'senso orario', since: 'inaugurato nel 2008', record: 'WSBK · T. Razgatlıoğlu · 1\'40.519 (2024)', note: 'Dislivelli da rollercoaster: la discesa verso il "Turn 1" nascosto è il punto più spettacolare del tracciato algarvio.', cats: ['sbk', 'ssp', 'spb', 'wcr'] },
+  valencia: { name: 'Circuit Ricardo Tormo', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9020cc976378.jpg', len: '4.005 m', turns: '14 curve (9 dx · 5 sx)', dir: 'senso antiorario', since: 'inaugurato nel 1999', record: 'MotoGP · M. Oliveira · 1\'29.253 (2022)', note: 'Il "bottleneck" della curva 2, dove il campo si compatta dopo il rettilineo, decide spesso le sorti della gara.', cats: ['sbk', 'ssp', 'spb', 'wcr'] },
+  assen: { name: 'TT Circuit Assen', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10f178675b37.jpg', len: '4.542 m', turns: '18 curve', dir: 'senso antiorario', since: 'layout stradale dal 1926 · circuito dal 1955, "Cattedrale della velocità"', record: 'MotoGP · F. Bagnaia · 1\'31.866 (2024)', note: 'Il Geert Timmerbocht e la curva finale Stekkenwheel, ricostruite nel 2006, chiudono il giro con l\'inclinazione massima.', cats: ['sbk', 'ssp', 'spb'] },
+  aragon: { name: 'MotorLand Aragón', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/15577f4b84dd.jpg', len: '5.077 m', turns: '17 curve (10 sx · 7 dx)', dir: 'senso orario', since: 'inaugurato nel 2009', record: 'MotoGP · J. Zarco · 1\'46.195 (2023)', note: 'Le curve 8-9 scendono con una pendenza del 7%: "la collina" di Alcañiz che lascia senza fiato ai piloti.', cats: ['sbk', 'ssp', 'spb'] },
+  most: { name: 'Autodrom Most', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b223bc5c9bb6.jpg', len: '4.212 m', turns: '21 curve', dir: 'senso orario', since: 'inaugurato nel 1983 (come autodromo) · esordio WSBK 2021', record: 'WSBK · M. Laverty · 1\'36.566 (2021)', note: 'Il "cuneo" tra le curve 17-18 è un punto di sorpasso quasi garantito: il tracciato boemo premia la trazione in uscita dalle curve lente.', cats: ['sbk', 'ssp', 'spb', 'wcr'] },
+  misano: { name: 'Misano World Circuit Marco Simoncelli', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f2b807f778af.jpg', len: '4.226 m', turns: '16 curve', dir: 'senso orario', since: 'inaugurato nel 1972 · intitolato a Marco Simoncelli dal 2012', record: 'MotoGP · J. Zarco · 1\'30.437 (2024)', note: 'Il "Quercia" e il curvone finale verso il rettilineo del box sono i punti dove nascono i sorpassi della gara.', cats: ['sbk', 'ssp', 'spb', 'wcr'] },
+  donington: { name: 'Donington Park', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d612c218738b.jpg', len: '4.019 m', turns: '12 curve (5 sx · 7 dx)', dir: 'senso orario', since: 'aperto nel 1931 · Melbourne Loop aggiunto nel 1985', record: 'MotoGP · M. Marquez · 1\'31.629 (2019 · record assoluto)', note: 'L\'ultimo paio di curve del vecchio Melbourne Loop, il "Hairpin" che ribalta le gare al giro finale.', cats: ['sbk', 'ssp', 'spb'] },
+  magny: { name: 'Circuit de Nevers Magny-Cours', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0b55df588eac.jpg', len: '4.411 m', turns: '17 curve', dir: 'senso orario', since: 'inaugurato nel 1960 · ospita il GP di Francia WSBK dal 2003', record: 'WSBK · N. Bulega · 1\'36.742 (2025)', note: 'La lunga Estoril corner finale della Naveira: una never-ending right che porta dritti verso il traguardo.', cats: ['sbk', 'ssp', 'spb', 'wcr'] },
+  cremona: { name: 'Cremona Circuit', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/28e3534ee455.jpg', len: '3.768 m', turns: '13 curve', dir: 'senso antiorario', since: 'inaugurato nel 2011 · esordio in WSBK nel 2025', record: 'WSBK · N. Bulega · 1\'33.797 (2025)', note: 'Il circuito di San Martino del Lago è il "gemello minore" del mondiale: gare combattute e doppiette negli ultimi anni.', cats: ['sbk', 'ssp', 'spb', 'wcr'] },
+  estoril: { name: 'Autódromo do Estoril', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8ea6ee085472.png', len: '4.182 m', turns: '13 curve', dir: 'senso orario', since: 'inaugurato nel 1972', record: 'MotoGP · M. Oliveira · 1\'39.988 (2020)', note: 'Il rettilineo principale di 1.200 m tra i più lunghi d\'Europa: la staccata alla curva 1 arriva oltre i 300 km/h.', cats: ['sbk', 'ssp', 'spb'] },
+  shanghai: { name: 'Shanghai International Circuit', img: 'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c415837e96dd.jpg', len: '5.451 m', turns: '16 curve (10 sx · 6 dx)', dir: 'senso orario', since: 'inaugurato nel 2004 · esordio WSBK 2027', record: 'MotoGP · V. Rossi · 1\'59.273 (2008)', note: 'La forma a "上" richiama lo hanzi shàng ("sopra"): il rettilineo di 1.175 m porta a una staccata oltre i 300 km/h.', cats: ['sbk', 'ssp'] },
+};
+
+
+// ── MODAL DETTAGLIO ROUND (click sulla riga del calendario) ──────────────
+function openRoundDetail(key) {
+  var round = null, all = WSBK_CALENDARS.all || [];
+  for (var i = 0; i < all.length; i++) { if (all[i].key === key) { round = all[i]; break; } }
+  if (!round) return;
+  var info = CIRCUIT_INFO[key] || {};
   var badge = round.done
     ? '<span class="cal-badge done">Disputato</span>'
     : '<span class="cal-badge upcoming">Da disputare</span>';
-  var extra = isRRC ? round.races : round.cat;
-  return `<tr class="${round.done ? 'done' : 'upcoming'}">
+  document.getElementById('rm-badge').outerHTML = badge.replace('<span', '<span id="rm-badge"');
+  // immagine con fallback 🏍️
+  document.getElementById('rm-img').innerHTML = info.img
+    ? '<img src="' + escAttr(info.img) + '" alt="' + escAttr(info.name || round.circuit) + '" onerror="this.parentElement.innerHTML=\'🏍️\'">'
+    : '🏍️';
+  document.getElementById('rm-title').textContent = 'Round ' + round.r + ' · ' + round.circuit;
+  document.getElementById('rm-meta').innerHTML =
+    '📅 ' + escAttr(round.date) + ' · 📍 ' + escAttr(round.city + ', ' + round.country) +
+    (info.len ? ' · ⏱️ ' + info.len + ' · ' + info.turns + ' · ' + info.dir : '');
+  // categorie presenti con pallino e n° gare
+  var cats = info.cats || [];
+  var catHTML = cats.map(function(c) {
+    var t = (c === 'sbk') ? 'WorldSBK · 3 gare: Gara 1 · Superpole Race · Gara 2'
+      : (c === 'ssp') ? 'WorldSSP · 2 gare: Gara 1 · Gara 2'
+      : (c === 'spb') ? 'World Sportbike · 2 gare: Gara 1 · Gara 2'
+      : 'WorldWCR · 2 gare: Gara 1 · Gara 2';
+    return '<span class="rm-cat" title="' + escAttr(t) + '"><i class="cal-dot d-' + c + '"></i>' + CAT_LABELS[c] + '</span>';
+  }).join('');
+  document.getElementById('rm-cats').innerHTML = cats.length ? '<div class="rm-cats-title">Categorie in gara</div>' + catHTML
+    : '';
+  // scheda tecnica
+  var tech = [];
+  tech.push(['Stato round', round.done ? 'Disputato' : 'Da disputare']);
+  if (info.len) tech.push(['Lunghezza', info.len]);
+  if (info.turns) tech.push(['Curve', info.turns]);
+  if (info.dir) tech.push(['Direzione', info.dir]);
+  if (info.since) tech.push(['Storia', info.since]);
+  if (info.record) tech.push(['Record pista', info.record]);
+  document.getElementById('rm-tech').innerHTML = tech.length
+    ? '<div class="rm-cats-title">Scheda tecnica</div><table class="rm-tech-table">' +
+      tech.map(function(row) {
+        return '<tr><td>' + escAttr(row[0]) + '</td><td>' + escAttr(row[1]) + '</td></tr>';
+      }).join('') + '</table>' : '';
+  document.getElementById('rm-note').innerHTML = info.note
+    ? '<div class="rm-cats-title">Il perché del circuito</div><p class="rm-note-text">' + escAttr(info.note) + '</p>' : '';
+  document.getElementById('roundModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeRoundDetail() {
+  document.getElementById('roundModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── CALENDARIO 2027 UNIFICATO: matrice pallini per categoria ────────────
+function calRowHTML(round) {
+  var dash = '<span class="cal-dot-none" title="Questa categoria non corre in questo round">–</span>';
+  var dot = function(cat, title) {
+    return '<span class="cal-dot d-' + cat + '" title="' + escAttr(title) + '" aria-label="' + escAttr(title) + '"></span>';
+  };
+  var badge = round.done
+    ? '<span class="cal-badge done">Disputato</span>'
+    : '<span class="cal-badge upcoming">Da disputare</span>';
+  return `<tr class="${round.done ? 'done' : 'upcoming'} cal-row-click" data-key="${round.key}" onclick="openRoundDetail('${round.key}')" title="Apri la scheda del round">
     <td class="cal-round">${round.r}</td>
     <td class="cal-date">${round.date}</td>
     <td>${round.circuit}<br><small style="color:var(--muted)">${round.city} · ${round.country}</small></td>
-    <td>${extra}</td>
-    <td>${badge}</td>
+    <td class="cal-dot-col">${round.sbk ? dot('sbk', round.sbk) : dash}</td>
+    <td class="cal-dot-col">${round.ssp ? dot('ssp', round.ssp) : dash}</td>
+    <td class="cal-dot-col">${round.spb ? dot('spb', round.spb) : dash}</td>
+    <td class="cal-dot-col">${round.wcr ? dot('wcr', round.wcr) : dash}</td>
+    <td class="cal-status">${badge}</td>
   </tr>`;
 }
 
 function renderCalendar() {
   renderCalendarFor(currentCat);
 }
-function renderCalendarFor(cat) {
-  var cal = WSBK_CALENDARS[cat] || [];
-  var html = '<div class="cal-block-title junior">🏆 ' + CAT_LABELS[cat] + '</div>' +
-    '<table class="cal-table"><thead><tr><th>Round</th><th>Data</th><th>Circuito</th><th>Gare</th><th>Stato</th></tr></thead><tbody>'
-    + cal.map(function(r) { return calRowHTML(r, true); }).join('') + '</tbody></table>';
+function renderCalendarFor() {
+  // calendario 2027 unificato: matrice pallini per categoria (SBK/SSP/SPB/WCR)
+  var cal = WSBK_CALENDARS.all || [];
+  var legend =
+    '<div class="cal-legend">' +
+      '<span><i class="cal-dot d-sbk"></i>WorldSBK · 3 gare [R1,SP,R2]</span>' +
+      '<span><i class="cal-dot d-ssp"></i>WorldSSP · 2 gare [R1,R2]</span>' +
+      '<span><i class="cal-dot d-spb"></i>WorldSPB · 2 gare [R1,R2]</span>' +
+      '<span><i class="cal-dot d-wcr"></i>WorldWCR · 2 gare [R1,R2]</span>' +
+      '<span><i>–</i> categoria non presente</span>' +
+    '</div>';
+  var html = '<div class="cal-block-title junior">Calendario 2027 · tutte le categorie</div>' +
+    legend +
+    '<div class="cal-scroll-wrap"><table class="cal-table cal-matrix">' +
+    '<colgroup><col class="c-round"><col class="c-date"><col class="c-circ"><col class="c-dot"><col class="c-dot"><col class="c-dot"><col class="c-dot"><col class="c-status"></colgroup>' +
+    '<thead><tr>' +
+    '<th>Round</th><th>Data</th><th>Circuito</th>' +
+    '<th class="cal-dot-col">SBK</th><th class="cal-dot-col">SSP</th><th class="cal-dot-col">SPB</th><th class="cal-dot-col">WCR</th>' +
+    '<th>Stato</th></tr></thead><tbody>'
+    + cal.map(function(r) { return calRowHTML(r); }).join('') + '</tbody></table></div>';
   document.getElementById('cal-container').innerHTML = html;
 }
 var calCat = 'sbk';
 function switchCalCat(cat) {
+  // calendario unificato: cat serve solo all'empty-state dei risultati
   calCat = cat;
-  document.querySelectorAll('#cal-tabs .res-tab').forEach(function(t) {
-    t.classList.toggle('active', t.getAttribute('data-res') === cat);
-  });
-  renderCalendarFor(cat);
 }
 
 // ═══════════════════════════════════════════════════════════════
 const WSBK_RESULTS = {
-  sbk: [
-  { gp: 'Australian Round', circuit: 'Phillip Island Grand Prix Circuit', date: '20–22 Febbraio 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'},
-              {flag:'🇮🇹',name:'Lorenzo Baldassarri',num:'#34',team:'Team Goeleven'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Axel Bassani',num:'#47',team:'bimota by Kawasaki Racing Team'},
-              {flag:'🇬🇧',name:'Alex Lowes',num:'#22',team:'bimota by Kawasaki Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Axel Bassani',num:'#47',team:'bimota by Kawasaki Racing Team'},
-              {flag:'🇪🇸',name:'Álvaro Bautista',num:'#19',team:'Barni Spark Racing Team'} ],
- }
-  ] },
-  { gp: 'Pirelli Portuguese Round', circuit: 'Autódromo Internacional do Algarve', date: '27–29 Marzo 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇵🇹',name:'Miguel Oliveira',num:'#88',team:'ROKiT BMW Motorrad WorldSBK Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇵🇹',name:'Miguel Oliveira',num:'#88',team:'ROKiT BMW Motorrad WorldSBK Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇵🇹',name:'Miguel Oliveira',num:'#88',team:'ROKiT BMW Motorrad WorldSBK Team'} ],
- }
-  ] },
-  { gp: 'Pirelli Dutch Round', circuit: 'TT Circuit Assen', date: '17–19 Aprile 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- }
-  ] },
-  { gp: 'Motul Hungarian Round', circuit: 'Balaton Park Circuit', date: '1–3 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇵🇹',name:'Miguel Oliveira',num:'#88',team:'ROKiT BMW Motorrad WorldSBK Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Lorenzo Baldassarri',num:'#34',team:'Team Goeleven'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- }
-  ] },
-  { gp: 'Czech Round', circuit: 'Autodrom Most', date: '15–17 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- }
-  ] },
-  { gp: 'Aragon Round', circuit: 'MotorLand Aragón', date: '29–31 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- }
-  ] },
-  { gp: 'Pirelli Emilia-Romagna Round', circuit: 'Misano World Circuit Marco Simoncelli', date: '12–14 Giugno 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- }
-  ] },
-  { gp: 'Prosecco DOC UK Round', circuit: 'Donington Park', date: '10–12 Luglio 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Iker Lecuona', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- }
-  ] },
-  { gp: 'Acerbis French Round', circuit: 'Circuit de Nevers Magny-Cours', date: '4–6 Settembre 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
-
-      note: 'Gara interrotta con bandiera rossa' },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- }
-  ] },
-  { gp: 'EICMA Italian Round', circuit: 'Cremona Circuit', date: '25–27 Settembre 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Iker Lecuona', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- },
-    { label: 'Superpole Race', flag: '🇪🇸', name: 'Iker Lecuona', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Alberto Surra',num:'#67',team:'Motocorsa Racing'} ],
-
-      note: 'Superpole Race ridotta a 10 giri' },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Iker Lecuona', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'} ],
- }
-  ] },
-  { gp: 'Tissot Estoril Round', circuit: 'Autódromo do Estoril', date: '9–11 Ottobre 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Alberto Surra',num:'#67',team:'Motocorsa Racing'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Alberto Surra',num:'#67',team:'Motocorsa Racing'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇮🇹',name:'Alberto Surra',num:'#67',team:'Motocorsa Racing'} ],
- }
-  ] },
-  { gp: 'Pirelli Spanish Round', circuit: 'Circuito de Jerez – Ángel Nieto', date: '16–18 Ottobre 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'} ],
- },
-    { label: 'Superpole Race', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇮🇹', name: 'Nicolò Bulega', team: 'Aruba.it Racing – Ducati',
-      podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇪🇸',name:'Iker Lecuona',num:'#7',team:'Aruba.it Racing – Ducati'},
-              {flag:'🇬🇧',name:'Sam Lowes',num:'#14',team:'ELF Marc VDS Racing Team'} ],
- }
-  ] }
-  ],
-  ssp: [
-  { gp: 'Australian Round', circuit: 'Phillip Island Grand Prix Circuit', date: '20–22 Febbraio 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Jaume Masià', team: 'Orelac Racing Verdnatura',
-      podium:[ {flag:'🇪🇸',name:'Jaume Masià',num:'#5',team:'Orelac Racing Verdnatura'},
-              {flag:'🇩🇪',name:'Philipp Öttl',num:'#65',team:'Feel Racing WorldSSP Team'},
-              {flag:'🇦🇺',name:'Oli Bayliss',num:'#32',team:'PTR Triumph Factory Racing'} ],
- },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Albert Arenas', team: 'AS bLU cRU Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇮🇩',name:'Aldi Mahendra',num:'#57',team:'AS bLU cRU Racing Team'},
-              {flag:'🇮🇹',name:'Matteo Ferrari',num:'#11',team:'WRP Racing'} ],
- }
-  ] },
-  { gp: 'Pirelli Portuguese Round', circuit: 'Autódromo Internacional do Algarve', date: '27–29 Marzo 2026', races: [
-    { label: 'Gara 1', flag: '🇫🇷', name: 'Valentin Debise', team: 'EASTROC ZXMOTO Evan Bros',
-      podium:[ {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'},
-              {flag:'🇪🇸',name:'Jaume Masià',num:'#5',team:'Orelac Racing Verdnatura'},
-              {flag:'🇫🇷',name:'Lucas Mahias',num:'#94',team:'GMT94 Yamaha'} ],
- },
-    { label: 'Gara 2', flag: '🇫🇷', name: 'Valentin Debise', team: 'EASTROC ZXMOTO Evan Bros',
-      podium:[ {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'},
-              {flag:'🇪🇸',name:'Jaume Masià',num:'#5',team:'Orelac Racing Verdnatura'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'} ],
- }
-  ] },
-  { gp: 'Pirelli Dutch Round', circuit: 'TT Circuit Assen', date: '17–19 Aprile 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Jaume Masià', team: 'Orelac Racing Verdnatura',
-      podium:[ {flag:'🇪🇸',name:'Jaume Masià',num:'#5',team:'Orelac Racing Verdnatura'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇬🇧',name:'Tom Booth-Amos',num:'#69',team:'PTR Triumph Factory Racing'} ],
- },
-    { label: 'Gara 2', flag: '🇩🇪', name: 'Philipp Öttl', team: 'Feel Racing WorldSSP Team',
-      podium:[ {flag:'🇩🇪',name:'Philipp Öttl',num:'#65',team:'Feel Racing WorldSSP Team'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'} ],
- }
-  ] },
-  { gp: 'Motul Hungarian Round', circuit: 'Balaton Park Circuit', date: '1–3 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇫🇷', name: 'Valentin Debise', team: 'EASTROC ZXMOTO Evan Bros',
-      podium:[ {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'} ],
- },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Albert Arenas', team: 'AS bLU cRU Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'},
-              {flag:'🇪🇸',name:'Roberto García',num:'#37',team:'GMT94 Yamaha'} ],
- }
-  ] },
-  { gp: 'Czech Round', circuit: 'Autodrom Most', date: '15–17 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇫🇷', name: 'Valentin Debise', team: 'EASTROC ZXMOTO Evan Bros',
-      podium:[ {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'},
-              {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'} ],
- },
-    { label: 'Gara 2', flag: '🇫🇷', name: 'Valentin Debise', team: 'EASTROC ZXMOTO Evan Bros',
-      podium:[ {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'},
-              {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'},
-              {flag:'🇦🇺',name:'Oli Bayliss',num:'#32',team:'PTR Triumph Factory Racing'} ],
- }
-  ] },
-  { gp: 'Aragon Round', circuit: 'MotorLand Aragón', date: '29–31 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Alessandro Zaccone', team: 'Ecosantagata Althea Racing Team',
-      podium:[ {flag:'🇮🇹',name:'Alessandro Zaccone',num:'#16',team:'Ecosantagata Althea Racing Team'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇬🇧',name:'Tom Booth-Amos',num:'#69',team:'PTR Triumph Factory Racing'} ],
- },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Jaume Masià', team: 'Orelac Racing Verdnatura',
-      podium:[ {flag:'🇪🇸',name:'Jaume Masià',num:'#5',team:'Orelac Racing Verdnatura'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇮🇹',name:'Matteo Ferrari',num:'#11',team:'WRP Racing'} ],
- }
-  ] },
-  { gp: 'Pirelli Emilia-Romagna Round', circuit: 'Misano World Circuit Marco Simoncelli', date: '12–14 Giugno 2026', races: [
-    { label: 'Gara 1', flag: '🇫🇷', name: 'Valentin Debise', team: 'EASTROC ZXMOTO Evan Bros',
-      podium:[ {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'} ],
- },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Albert Arenas', team: 'AS bLU cRU Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇬🇧',name:'Tom Booth-Amos',num:'#69',team:'PTR Triumph Factory Racing'},
-              {flag:'🇮🇩',name:'Aldi Mahendra',num:'#57',team:'AS bLU cRU Racing Team'} ],
- }
-  ] },
-  { gp: 'Prosecco DOC UK Round', circuit: 'Donington Park', date: '10–12 Luglio 2026', races: [
-    { label: 'Gara 1', flag: '🇬🇧', name: 'Tom Booth-Amos', team: 'PTR Triumph Factory Racing',
-      podium:[ {flag:'🇬🇧',name:'Tom Booth-Amos',num:'#69',team:'PTR Triumph Factory Racing'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇪🇸',name:'Jeremy Alcoba',num:'#52',team:'Kawasaki WorldSSP Team'} ],
- },
-    { label: 'Gara 2', flag: '🇬🇧', name: 'Tom Booth-Amos', team: 'PTR Triumph Factory Racing',
-      podium:[ {flag:'🇬🇧',name:'Tom Booth-Amos',num:'#69',team:'PTR Triumph Factory Racing'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇪🇸',name:'Jaume Masià',num:'#5',team:'Orelac Racing Verdnatura'} ],
- }
-  ] },
-  { gp: 'Acerbis French Round', circuit: 'Circuit de Nevers Magny-Cours', date: '4–6 Settembre 2026', races: [
-    { label: 'Gara 1', flag: '🇹🇷', name: 'Can Öncü', team: 'Pata Yamaha Ten Kate Racing',
-      podium:[ {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'},
-              {flag:'🇪🇸',name:'Roberto García',num:'#37',team:'GMT94 Yamaha'},
-              {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'} ],
- },
-    { label: 'Gara 2', flag: '🇹🇷', name: 'Can Öncü', team: 'Pata Yamaha Ten Kate Racing',
-      podium:[ {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'},
-              {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'} ],
-
-      note: 'Gara interrotta con bandiera rossa, ridotta a 11 giri' }
-  ] },
-  { gp: 'EICMA Italian Round', circuit: 'Cremona Circuit', date: '25–27 Settembre 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Jeremy Alcoba', team: 'Kawasaki WorldSSP Team',
-      podium:[ {flag:'🇪🇸',name:'Jeremy Alcoba',num:'#52',team:'Kawasaki WorldSSP Team'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇮🇹',name:'Filippo Farioli',num:'#7',team:'VFT Racing Yamaha'} ],
-
-      note: 'Gara interrotta con bandiera rossa dopo 2 giri' },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Jeremy Alcoba', team: 'Kawasaki WorldSSP Team',
-      podium:[ {flag:'🇪🇸',name:'Jeremy Alcoba',num:'#52',team:'Kawasaki WorldSSP Team'},
-              {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇬🇧',name:'Tom Booth-Amos',num:'#69',team:'PTR Triumph Factory Racing'} ],
- }
-  ] },
-  { gp: 'Tissot Estoril Round', circuit: 'Autódromo do Estoril', date: '9–11 Ottobre 2026', races: [
-    { label: 'Gara 1', flag: '🇬🇧', name: 'Tom Booth-Amos', team: 'PTR Triumph Factory Racing',
-      podium:[ {flag:'🇬🇧',name:'Tom Booth-Amos',num:'#69',team:'PTR Triumph Factory Racing'},
-              {flag:'🇦🇺',name:'Oli Bayliss',num:'#32',team:'PTR Triumph Factory Racing'},
-              {flag:'🇪🇸',name:'Jeremy Alcoba',num:'#52',team:'Kawasaki WorldSSP Team'} ],
- },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Jeremy Alcoba', team: 'Kawasaki WorldSSP Team',
-      podium:[ {flag:'🇪🇸',name:'Jeremy Alcoba',num:'#52',team:'Kawasaki WorldSSP Team'},
-              {flag:'🇮🇹',name:'Filippo Farioli',num:'#7',team:'VFT Racing Yamaha'},
-              {flag:'🇫🇷',name:'Valentin Debise',num:'#53',team:'EASTROC ZXMOTO Evan Bros'} ],
-
-      note: 'Gara interrotta con bandiera rossa, ridotta a 9 giri' }
-  ] },
-  { gp: 'Pirelli Spanish Round', circuit: 'Circuito de Jerez – Ángel Nieto', date: '16–18 Ottobre 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Albert Arenas', team: 'AS bLU cRU Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Albert Arenas',num:'#75',team:'AS bLU cRU Racing Team'},
-              {flag:'🇪🇸',name:'Jeremy Alcoba',num:'#52',team:'Kawasaki WorldSSP Team'},
-              {flag:'🇹🇷',name:'Can Öncü',num:'#61',team:'Pata Yamaha Ten Kate Racing'} ],
- },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Jeremy Alcoba', team: 'Kawasaki WorldSSP Team',
-      podium:[ {flag:'🇪🇸',name:'Jeremy Alcoba',num:'#52',team:'Kawasaki WorldSSP Team'},
-              {flag:'🇨🇭',name:'Dominique Aegerter',num:'#77',team:'Kawasaki WorldSSP Team'},
-              {flag:'🇮🇹',name:'Matteo Ferrari',num:'#11',team:'WRP Racing'} ],
- }
-  ] }
-  ],
-  spb: [
-  { gp: 'Portuguese Round', circuit: 'Autódromo Internacional do Algarve', date: '28–29 Marzo 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Bruno Ieraci', team: 'CM Triumph Factory Racing',
-      podium:[ {flag:'🇮🇹',name:'Bruno Ieraci',num:'#18',team:'CM Triumph Factory Racing'},
-              {flag:'🇳🇱',name:'Jeffrey Buis',num:'#6',team:'Track & Trades Wixx Racing'},
-              {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team ProDina Kawasaki XCI'} ],
-      full:[
-        {pos:1, flag:'🇮🇹', name:'Bruno Ieraci', num:'#18', team:''},
-        {pos:2, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:3, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:4, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:5, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:6, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:7, flag:'🇳🇱', name:'Loris Veneman', num:'#71', team:''},
-        {pos:8, flag:'🇫🇷', name:'Diego Poncet', num:'#36', team:''},
-        {pos:9, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:10, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''}],
-      note: 'Gara interrotta con bandiera rossa dopo 5 giri' },
-    { label: 'Gara 2', flag: '🇳🇱', name: 'Loris Veneman', team: 'MTM Kawasaki',
-      podium:[ {flag:'🇳🇱',name:'Loris Veneman',num:'#71',team:'MTM Kawasaki'},
-              {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team Prodina Kawasaki XCI'},
-              {flag:'🇪🇸',name:'Antonio Torres',num:'#47',team:'Team Prodina Kawasaki XCI'} ],
-      full:[
-        {pos:1, flag:'🇳🇱', name:'Loris Veneman', num:'#71', team:''},
-        {pos:2, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:3, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:4, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:5, flag:'🇮🇹', name:'Elia Bartolini', num:'#23', team:''},
-        {pos:6, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:7, flag:'🇫🇷', name:'Diego Poncet', num:'#36', team:''},
-        {pos:8, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:9, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:10, flag:'🇮🇹', name:'Bruno Ieraci', num:'#18', team:''}] }
-  ] },
-  { gp: 'Dutch Round', circuit: 'TT Circuit Assen', date: '18–19 Aprile 2026', races: [
-    { label: 'Gara 1', flag: '🇳🇱', name: 'Jeffrey Buis', team: 'Track & Trades Wixx Racing',
-      podium:[ {flag:'🇳🇱',name:'Jeffrey Buis',num:'#6',team:'Track & Trades Wixx Racing'},
-              {flag:'🇪🇸',name:'Xavier Artigas',num:'#34',team:'MTM Kawasaki'},
-              {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team Prodina Kawasaki XCI'} ],
-      full:[
-        {pos:1, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:2, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:3, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:4, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:5, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:6, flag:'🇮🇹', name:'Bruno Ieraci', num:'#18', team:''},
-        {pos:7, flag:'🇮🇹', name:'Elia Bartolini', num:'#23', team:''},
-        {pos:8, flag:'🇳🇱', name:'Kas Beekmans', num:'#68', team:''},
-        {pos:9, flag:'🇪🇸', name:'Beñat Fernández', num:'#7', team:''},
-        {pos:10, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''}] },
-    { label: 'Gara 2', flag: '🇧🇪', name: 'Ferre Fleerackers', team: 'Track & Trades Wixx Racing',
-      podium:[ {flag:'🇧🇪',name:'Ferre Fleerackers',num:'#65',team:'Track & Trades Wixx Racing'},
-              {flag:'🇮🇹',name:'Matteo Vannucci',num:'#91',team:'Revo-M2'},
-              {flag:'🇳🇱',name:'Jeffrey Buis',num:'#6',team:'Track & Trades Wixx Racing'} ],
-      full:[
-        {pos:1, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:2, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:3, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:4, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:5, flag:'🇳🇱', name:'Kas Beekmans', num:'#68', team:''},
-        {pos:6, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:7, flag:'🇮🇹', name:'Bruno Ieraci', num:'#18', team:''},
-        {pos:8, flag:'🇳🇱', name:'Loris Veneman', num:'#71', team:''},
-        {pos:9, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:10, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''}] }
-  ] },
-  { gp: 'Czech Round', circuit: 'Autodrom Most', date: '16–17 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Matteo Vannucci', team: 'Revo-M2',
-      podium:[ {flag:'🇮🇹',name:'Matteo Vannucci',num:'#91',team:'Revo-M2'},
-              {flag:'🇳🇱',name:'Jeffrey Buis',num:'#6',team:'Track & Trades Wixx Racing'},
-              {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team Prodina Kawasaki XCI'} ],
-      full:[
-        {pos:1, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:2, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:3, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:4, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:5, flag:'🇳🇱', name:'Loris Veneman', num:'#71', team:''},
-        {pos:6, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:7, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:8, flag:'🇮🇹', name:'Bruno Ieraci', num:'#18', team:''},
-        {pos:9, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:10, flag:'🇪🇸', name:'Beñat Fernández', num:'#7', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Antonio Torres', team: 'Team Prodina Kawasaki XCI',
-      podium:[ {flag:'🇪🇸',name:'Antonio Torres',num:'#47',team:'Team Prodina Kawasaki XCI'},
-              {flag:'🇮🇹',name:'Bruno Ieraci',num:'#18',team:'CM Triumph Factory Racing'},
-              {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team Prodina Kawasaki XCI'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:2, flag:'🇮🇹', name:'Bruno Ieraci', num:'#18', team:''},
-        {pos:3, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:4, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:5, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:6, flag:'🇬🇧', name:'Harrison Dessoy', num:'#55', team:''},
-        {pos:7, flag:'🇮🇩', name:'Felix Mulya', num:'#27', team:''},
-        {pos:8, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''},
-        {pos:9, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:10, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''}] }
-  ] },
-  { gp: 'Aragon Round', circuit: 'MotorLand Aragón', date: '30–31 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'David Salvador', team: 'Team ProDina Kawasaki XCI',
-      podium:[ {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team ProDina Kawasaki XCI'},
-              {flag:'🇮🇹',name:'Matteo Vannucci',num:'#91',team:'Revo-M2'},
-              {flag:'🇬🇧',name:'Fenton Seabright',num:'#73',team:'PHR Performance Triumph'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:2, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:3, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:4, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:5, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:6, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:7, flag:'🇳🇱', name:'Loris Veneman', num:'#71', team:''},
-        {pos:8, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:9, flag:'🇬🇧', name:'Harrison Dessoy', num:'#55', team:''},
-        {pos:10, flag:'🇮🇹', name:'Mirko Gennai', num:'#26', team:''}],
-      note: 'Gara interrotta con bandiera rossa dopo 4 giri' },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Xavier Artigas', team: 'MTM Kawasaki',
-      podium:[ {flag:'🇪🇸',name:'Xavier Artigas',num:'#34',team:'MTM Kawasaki'},
-              {flag:'🇦🇺',name:'Carter Thompson',num:'#50',team:'Team BrCorse'},
-              {flag:'🇬🇧',name:'Harrison Dessoy',num:'#55',team:'PHR Performance Triumph'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:2, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:3, flag:'🇬🇧', name:'Harrison Dessoy', num:'#55', team:''},
-        {pos:4, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:5, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''},
-        {pos:6, flag:'🇮🇹', name:'Elia Bartolini', num:'#23', team:''},
-        {pos:7, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:8, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:9, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:10, flag:'🇺🇸', name:'Julian Correa', num:'#40', team:''}] }
-  ] },
-  { gp: 'Emilia-Romagna Round', circuit: 'Misano World Circuit Marco Simoncelli', date: '13–14 Giugno 2026', races: [
-    { label: 'Gara 1', flag: '🇮🇹', name: 'Bruno Ieraci', team: 'CM Triumph Factory Racing',
-      podium:[ {flag:'🇮🇹',name:'Bruno Ieraci',num:'#18',team:'CM Triumph Factory Racing'},
-              {flag:'🇮🇹',name:'Filippo Bianchi',num:'#25',team:'Team MMP Velocita'},
-              {flag:'🇦🇺',name:'Carter Thompson',num:'#50',team:'Team BrCorse'} ],
-      full:[
-        {pos:1, flag:'🇮🇹', name:'Bruno Ieraci', num:'#18', team:''},
-        {pos:2, flag:'🇮🇹', name:'Filippo Bianchi', num:'#25', team:''},
-        {pos:3, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:4, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:5, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:6, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:7, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:8, flag:'🇮🇹', name:'Elia Bartolini', num:'#23', team:''},
-        {pos:9, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:10, flag:'🇮🇹', name:'Tom Benetti', num:'#98', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'David Salvador', team: 'Team Prodina Kawasaki XCI',
-      podium:[ {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team Prodina Kawasaki XCI'},
-              {flag:'🇦🇺',name:'Carter Thompson',num:'#50',team:'Team BrCorse'},
-              {flag:'🇬🇧',name:'Fenton Seabright',num:'#73',team:'PHR Performance Triumph'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:2, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:3, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:4, flag:'🇮🇹', name:'Filippo Bianchi', num:'#25', team:''},
-        {pos:5, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:6, flag:'🇳🇱', name:'Jeffrey Buis', num:'#6', team:''},
-        {pos:7, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:8, flag:'🇮🇹', name:'Marco Gaggi', num:'#43', team:''},
-        {pos:9, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:10, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''}] }
-  ] },
-  { gp: 'French Round', circuit: 'Circuit de Nevers Magny-Cours', date: '5–6 Settembre 2026', races: [
-    { label: 'Gara 1', flag: '🇬🇧', name: 'Fenton Seabright', team: 'PHR Performance Triumph',
-      podium:[ {flag:'🇬🇧',name:'Fenton Seabright',num:'#73',team:'PHR Performance Triumph'},
-              {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team Prodina Kawasaki XCI'},
-              {flag:'🇪🇸',name:'Antonio Torres',num:'#47',team:'Team Prodina Kawasaki XCI'} ],
-      full:[
-        {pos:1, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:2, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:3, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:4, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:5, flag:'🇳🇱', name:'Loris Veneman', num:'#71', team:''},
-        {pos:6, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:7, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:8, flag:'🇬🇧', name:'Harrison Dessoy', num:'#55', team:''},
-        {pos:9, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''},
-        {pos:10, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''}],
-      note: 'Salvador primo al traguardo, penalizzato di una posizione per track limits' },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Xavier Artigas', team: 'MTM Kawasaki',
-      podium:[ {flag:'🇪🇸',name:'Xavier Artigas',num:'#34',team:'MTM Kawasaki'},
-              {flag:'🇦🇺',name:'Carter Thompson',num:'#50',team:'Team BrCorse'},
-              {flag:'🇬🇧',name:'Fenton Seabright',num:'#73',team:'PHR Performance Triumph'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:2, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:3, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:4, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:5, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:6, flag:'🇳🇱', name:'Loris Veneman', num:'#71', team:''},
-        {pos:7, flag:'🇮🇹', name:'Matteo Vannucci', num:'#91', team:''},
-        {pos:8, flag:'🇬🇧', name:'Harrison Dessoy', num:'#55', team:''},
-        {pos:9, flag:'🇳🇱', name:'Jurrien van Crugten', num:'#20', team:''},
-        {pos:10, flag:'🇮🇹', name:'Elia Bartolini', num:'#23', team:''}] }
-  ] },
-  { gp: 'Italian Round', circuit: 'Cremona Circuit', date: '26–27 Settembre 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Xavier Artigas', team: 'MTM Kawasaki',
-      podium:[ {flag:'🇪🇸',name:'Xavier Artigas',num:'#34',team:'MTM Kawasaki'},
-              {flag:'🇬🇧',name:'Harrison Dessoy',num:'#55',team:'PHR Performance Triumph'},
-              {flag:'🇪🇸',name:'David Salvador',num:'#38',team:'Team Prodina Kawasaki XCI'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:2, flag:'🇬🇧', name:'Harrison Dessoy', num:'#55', team:''},
-        {pos:3, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:4, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:5, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:6, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''},
-        {pos:7, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:8, flag:'🇮🇹', name:'Marco Gaggi', num:'#43', team:''},
-        {pos:9, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:10, flag:'🇺🇸', name:'Julian Correa', num:'#40', team:''}] },
-    { label: 'Gara 2', flag: '🇦🇺', name: 'Carter Thompson', team: 'Team BrCorse',
-      podium:[ {flag:'🇦🇺',name:'Carter Thompson',num:'#50',team:'Team BrCorse'},
-              {flag:'🇪🇸',name:'Xavier Artigas',num:'#34',team:'MTM Kawasaki'},
-              {flag:'🇧🇪',name:'Ferre Fleerackers',num:'#65',team:'Track & Trades Wixx Racing'} ],
-      full:[
-        {pos:1, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:2, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:3, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:4, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''},
-        {pos:5, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:6, flag:'🇪🇸', name:'Juan Risueño', num:'#39', team:''},
-        {pos:7, flag:'🇬🇧', name:'Fenton Seabright', num:'#73', team:''},
-        {pos:8, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:9, flag:'🇮🇹', name:'Marco Gaggi', num:'#43', team:''},
-        {pos:10, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''}] }
-  ] },
-  { gp: 'Spanish Round', circuit: 'Circuito de Jerez – Ángel Nieto', date: '17–18 Ottobre 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Xavier Artigas', team: 'MTM Kawasaki',
-      podium:[ {flag:'🇪🇸',name:'Xavier Artigas',num:'#34',team:'MTM Kawasaki'},
-              {flag:'🇧🇪',name:'Ferre Fleerackers',num:'#65',team:'Track & Trades Wixx Racing'},
-              {flag:'🇪🇸',name:'Álvaro Fuertes',num:'#16',team:'Deza-Box 77 Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:2, flag:'🇧🇪', name:'Ferre Fleerackers', num:'#65', team:''},
-        {pos:3, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''},
-        {pos:4, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:5, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:6, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:7, flag:'🇬🇧', name:'Harrison Dessoy', num:'#55', team:''},
-        {pos:8, flag:'🇪🇸', name:'Gonzalo Sánchez', num:'#33', team:''},
-        {pos:9, flag:'🇦🇺', name:'Taiyo Aksu', num:'#89', team:''},
-        {pos:10, flag:'🇮🇹', name:'Elia Bartolini', num:'#23', team:''}],
-      note: 'Collisione Salvador–Thompson al turno 13: Salvador 22°, Thompson 6°' },
-    { label: 'Gara 2', flag: '🇦🇺', name: 'Carter Thompson', team: 'Team BrCorse',
-      podium:[ {flag:'🇦🇺',name:'Carter Thompson',num:'#50',team:'Team BrCorse'},
-              {flag:'🇪🇸',name:'Antonio Torres',num:'#47',team:'Team Prodina Kawasaki XCI'},
-              {flag:'🇪🇸',name:'José Osuna',num:'#77',team:'Deza-Box 77 Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇦🇺', name:'Carter Thompson', num:'#50', team:''},
-        {pos:2, flag:'🇪🇸', name:'Antonio Torres', num:'#47', team:''},
-        {pos:3, flag:'🇪🇸', name:'José Osuna', num:'#77', team:''},
-        {pos:4, flag:'🇪🇸', name:'David Salvador', num:'#38', team:''},
-        {pos:5, flag:'🇪🇸', name:'Álvaro Fuertes', num:'#16', team:''},
-        {pos:6, flag:'🇮🇹', name:'Marco Gaggi', num:'#43', team:''},
-        {pos:7, flag:'🇪🇸', name:'Juan Risueño', num:'#39', team:''},
-        {pos:8, flag:'🇪🇸', name:'Xavier Artigas', num:'#34', team:''},
-        {pos:9, flag:'🇮🇹', name:'Elia Bartolini', num:'#23', team:''},
-        {pos:10, flag:'🇦🇺', name:'Taiyo Aksu', num:'#89', team:''}],
-      note: 'Con questo risultato Artigas è campione matematico' }
-  ] }
-  ],
-  wcr: [
-  { gp: 'Portuguese Round', circuit: 'Autódromo Internacional do Algarve', date: '27–29 Marzo 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'María Herrera', team: 'Terra & Vita GRT Yamaha WorldWCR Team',
-      podium:[ {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇪🇸',name:'Paola Ramos',num:'#58',team:'Klint Racing Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:2, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:3, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:4, flag:'🇫🇷', name:'Lucie Boudesseul', num:'#94', team:''},
-        {pos:5, flag:'🇪🇸', name:'Sara Sánchez', num:'#64', team:''},
-        {pos:6, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:7, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''},
-        {pos:8, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:9, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:10, flag:'🇦🇺', name:'Tayla Relph', num:'#8', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Paola Ramos', team: 'Klint Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Paola Ramos',num:'#58',team:'Klint Racing Team'},
-              {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:2, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:3, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:4, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:5, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''},
-        {pos:6, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:7, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:8, flag:'🇦🇺', name:'Tayla Relph', num:'#8', team:''},
-        {pos:9, flag:'🇪🇸', name:'Sara Sánchez', num:'#64', team:''},
-        {pos:10, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''}] }
-  ] },
-  { gp: 'Dutch Round', circuit: 'TT Circuit Assen', date: '17–19 Aprile 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'María Herrera', team: 'Terra & Vita GRT Yamaha WorldWCR Team',
-      podium:[ {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇮🇹',name:'Roberta Ponziani',num:'#96',team:'Klint Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:2, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:3, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:4, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:5, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:6, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:7, flag:'🇲🇽', name:'Astrid Madrigal', num:'#83', team:''},
-        {pos:8, flag:'🇵🇱', name:'Karolina Danak', num:'#66', team:''},
-        {pos:9, flag:'🇮🇹', name:'Arianna Barale', num:'#88', team:''},
-        {pos:10, flag:'🇨🇱', name:'Isis Carreño', num:'#99', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Beatriz Neila', team: 'Ampito Crescent Yamaha',
-      podium:[ {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇫🇷',name:'Lucie Boudesseul',num:'#94',team:'GMT94-Yamaha'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:2, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:3, flag:'🇫🇷', name:'Lucie Boudesseul', num:'#94', team:''},
-        {pos:4, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:5, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:6, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:7, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:8, flag:'🇦🇺', name:'Tayla Relph', num:'#8', team:''},
-        {pos:9, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''},
-        {pos:10, flag:'🇺🇸', name:'Mallory Dobbs', num:'#14', team:''}] }
-  ] },
-  { gp: 'Hungarian Round', circuit: 'Balaton Park Circuit', date: '1–3 Maggio 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'María Herrera', team: 'Terra & Vita GRT Yamaha WorldWCR Team',
-      podium:[ {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇪🇸',name:'Paola Ramos',num:'#58',team:'Klint Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:2, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:3, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:4, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:5, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:6, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:7, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:8, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''},
-        {pos:9, flag:'🇫🇷', name:'Lucie Boudesseul', num:'#94', team:''},
-        {pos:10, flag:'🇲🇽', name:'Astrid Madrigal', num:'#83', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Paola Ramos', team: 'Klint Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Paola Ramos',num:'#58',team:'Klint Racing Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:2, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:3, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:4, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:5, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:6, flag:'🇲🇽', name:'Astrid Madrigal', num:'#83', team:''},
-        {pos:7, flag:'🇫🇷', name:'Lucie Boudesseul', num:'#94', team:''},
-        {pos:8, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:9, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:10, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''}] }
-  ] },
-  { gp: 'Emilia-Romagna Round', circuit: 'Misano World Circuit Marco Simoncelli', date: '12–14 Giugno 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'María Herrera', team: 'Terra & Vita GRT Yamaha WorldWCR Team',
-      podium:[ {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇬🇧',name:'Chloe Jones',num:'#15',team:'Monster Energy Crescent Yamaha'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:2, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:3, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:4, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:5, flag:'🇵🇱', name:'Karolina Danak', num:'#66', team:''},
-        {pos:6, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''},
-        {pos:7, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:8, flag:'🇪🇸', name:'Sara Sánchez', num:'#64', team:''},
-        {pos:9, flag:'🇦🇺', name:'Tayla Relph', num:'#8', team:''},
-        {pos:10, flag:'🇫🇷', name:'Emily Bondi', num:'#4', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'María Herrera', team: 'Terra & Vita GRT Yamaha WorldWCR Team',
-      podium:[ {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇹🇭',name:'Muklada Sarapuech',num:'#12',team:'EEST NJT Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:2, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:3, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:4, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:5, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:6, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:7, flag:'🇪🇸', name:'Sara Sánchez', num:'#64', team:''},
-        {pos:8, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:9, flag:'🇮🇹', name:'Josephine Bruno', num:'#80', team:''},
-        {pos:10, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''}] }
-  ] },
-  { gp: 'UK Round', circuit: 'Donington Park', date: '10–12 Luglio 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'María Herrera', team: 'Terra & Vita GRT Yamaha WorldWCR Team',
-      podium:[ {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇪🇸',name:'Paola Ramos',num:'#58',team:'Klint Racing Team'},
-              {flag:'🇹🇭',name:'Muklada Sarapuech',num:'#12',team:'EEST NJT Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:2, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:3, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:4, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:5, flag:'🇪🇸', name:'Sara Sánchez', num:'#64', team:''},
-        {pos:6, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:7, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:8, flag:'🇲🇽', name:'Astrid Madrigal', num:'#83', team:''},
-        {pos:9, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''},
-        {pos:10, flag:'🇫🇷', name:'Emily Bondi', num:'#4', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Beatriz Neila', team: 'Ampito Crescent Yamaha',
-      podium:[ {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇪🇸',name:'María Herrera',num:'#6',team:'Terra & Vita GRT Yamaha WorldWCR Team'},
-              {flag:'🇮🇹',name:'Roberta Ponziani',num:'#96',team:'Klint Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:2, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:3, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:4, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:5, flag:'🇪🇸', name:'Sara Sánchez', num:'#64', team:''},
-        {pos:6, flag:'🇪🇸', name:'Pakita Ruiz', num:'#46', team:''},
-        {pos:7, flag:'🇲🇽', name:'Astrid Madrigal', num:'#83', team:''},
-        {pos:8, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:9, flag:'🇦🇺', name:'Tayla Relph', num:'#8', team:''},
-        {pos:10, flag:'🇫🇷', name:'Justine Pedemonte', num:'#25', team:''}],
-      note: 'Herrera prima al traguardo, penalizzata di 6 secondi per irresponsible riding: vittoria a Neila' }
-  ] },
-  { gp: 'Spanish Round', circuit: 'Circuito de Jerez – Ángel Nieto', date: '16–18 Ottobre 2026', races: [
-    { label: 'Gara 1', flag: '🇪🇸', name: 'Paola Ramos', team: 'Klint Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Paola Ramos',num:'#58',team:'Klint Racing Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇮🇹',name:'Roberta Ponziani',num:'#96',team:'Klint Racing Team'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:2, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:3, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:4, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:5, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:6, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:7, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:8, flag:'🇪🇸', name:'Sara Sánchez', num:'#64', team:''},
-        {pos:9, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:10, flag:'🇫🇷', name:'Emily Bondi', num:'#4', team:''}] },
-    { label: 'Gara 2', flag: '🇪🇸', name: 'Paola Ramos', team: 'Klint Racing Team',
-      podium:[ {flag:'🇪🇸',name:'Paola Ramos',num:'#58',team:'Klint Racing Team'},
-              {flag:'🇪🇸',name:'Beatriz Neila',num:'#36',team:'Ampito Crescent Yamaha'},
-              {flag:'🇬🇧',name:'Chloe Jones',num:'#15',team:'Monster Energy Crescent Yamaha'} ],
-      full:[
-        {pos:1, flag:'🇪🇸', name:'Paola Ramos', num:'#58', team:''},
-        {pos:2, flag:'🇪🇸', name:'Beatriz Neila', num:'#36', team:''},
-        {pos:3, flag:'🇬🇧', name:'Chloe Jones', num:'#15', team:''},
-        {pos:4, flag:'🇪🇸', name:'María Herrera', num:'#6', team:''},
-        {pos:5, flag:'🇮🇹', name:'Roberta Ponziani', num:'#96', team:''},
-        {pos:6, flag:'🇪🇸', name:'Yvonne Cerpa', num:'#11', team:''},
-        {pos:7, flag:'🇹🇭', name:'Muklada Sarapuech', num:'#12', team:''},
-        {pos:8, flag:'🇦🇺', name:'Tayla Relph', num:'#8', team:''},
-        {pos:9, flag:'🇪🇸', name:'Natalia Rivera', num:'#20', team:''},
-        {pos:10, flag:'🇲🇽', name:'Astrid Madrigal', num:'#83', team:''}],
-      note: 'Prima doppietta di Ramos in WorldWCR' }
-  ] }
-  ],
+  // ══ RISULTATI 2027 — si aggiungono round dopo round durante la stagione ══
+  // Finché un array è vuoto la vista RISULTATI mostra lo stato
+  // "stagione in attesa del via" con il primo round del calendario.
+  //
+  // ── COME AGGIUNGERE UN ROUND (una riga per gara dentro races[]) ──
+  // Round: { gp:'Australian Round', circuit:'Phillip Island Grand Prix Circuit',
+  //          date:'19–21 Febbraio 2027', races:[ …gare… ] },
+  // Gara:  { label:'Gara 1', flag:'🇮🇹', name:'Nicolò Bulega',
+  //          team:'Aruba.it Racing – Ducati',
+  //          podium:[ …3 piloti… ], full:[ …classifica… ], note:'facoltativa' },
+  //
+  //  - label: 'Gara 1' | 'Superpole Race' | 'Gara 2' in WorldSBK;
+  //           'Gara 1' | 'Gara 2' in SSP / SPB / WCR
+  //  - senza podium: flag+name del vincitore → riga singola con 🥇
+  //  - podium:[3 elementi {flag,name,num,team}] → riga con 🥇🥈🥉
+  //  - full:[{pos,flag,name,num,team}] → la gara diventa cliccabile e apre
+  //    l'overlay con la classifica completa
+  //  - note: testo facoltativo, appare sotto il podio con ℹ️
+  //
+  // ROUND PRONTO DA COPIARE (scommenta, riempi e mettilo nell'array giusto):
+  // { gp:'Australian Round', circuit:'Phillip Island Grand Prix Circuit',
+  //   date:'19–21 Febbraio 2027', races: [
+  //   { label:'Gara 1', flag:'🇮🇹', name:'Nicolò Bulega', team:'Aruba.it Racing – Ducati',
+  //     podium:[ {flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:'Aruba.it Racing – Ducati'},
+  //              {flag:'🇮🇹',name:'Yari Montella',num:'#5',team:'Barni Spark Racing Team'},
+  //              {flag:'🇮🇹',name:'Lorenzo Baldassarri',num:'#34',team:'Team Goeleven'} ],
+  //     full:[ {pos:1,flag:'🇮🇹',name:'Nicolò Bulega',num:'#11',team:''},
+  //            {pos:2,flag:'🇮🇹',name:'Yari Montella',num:'#5',team:''},
+  //            {pos:3,flag:'🇮🇹',name:'Lorenzo Baldassarri',num:'#34',team:''} ] },
+  //   { label:'Superpole Race', flag:'🇮🇹', name:'Nicolò Bulega', team:'Aruba.it Racing – Ducati' },
+  //   { label:'Gara 2', flag:'🇮🇹', name:'Nicolò Bulega', team:'Aruba.it Racing – Ducati' }
+  // ] },
+  sbk: [],
+  ssp: [],
+  spb: [],
+  wcr: [],
 };
-// ── COME AGGIUNGERE PODIO E CLASSIFICA COMPLETA ── stessa guida di classifica-jgprcc.html:
-// podium:[{flag,name,num,team}×3] → riga con 🥇🥈🥉; full:[{pos,flag,name,num,team}] → gara cliccabile con overlay.
+
 
 
 var resultsCat = 'sbk';
@@ -4282,6 +3707,28 @@ function renderResults(cat) {
   var html = '';
   var pool = WSBK_RESULTS[cat] || [];
   var catLabel = CAT_LABELS[cat] || '';
+  if (!pool.length) {
+    // stagione 2027 non ancora iniziata: stato elegante con primo round
+    var first = null;
+    var all = WSBK_CALENDARS.all || [];
+    for (var i = 0; i < all.length; i++) {
+      if (all[i][cat]) { first = all[i]; break; }
+    }
+    el.innerHTML = '<div class="res-empty">' +
+      '<div class="res-empty-icon">🏁</div>' +
+      '<h3>' + catLabel + ' 2027 · stagione in attesa del via</h3>' +
+      (first
+        ? '<p>Il primo round è il <strong>' + first.date + '</strong> al <strong>' +
+          first.circuit + '</strong> (' + first.city + ', ' + first.country +
+          '). Dopo ogni gara disputata i risultati compaiono qui: si aggiungono ' +
+          'in <code>WSBK_RESULTS</code> (la guida è nel sorgente della pagina).</p>'
+        : '<p>I risultati della stagione 2027 compaiono qui dopo ogni round: ' +
+          'si aggiungono in <code>WSBK_RESULTS</code> (la guida è nel sorgente ' +
+          'della pagina).</p>') +
+      '<button type="button" class="res-empty-link" onclick="switchView(\'calendar\')">Vedi il calendario 2027 →</button>' +
+    '</div>';
+    return;
+  }
   pool.forEach(function(ev, evIdx) {
     html += '<div class="res-card" data-ev="' + evIdx + '">' +
       '<div class="res-card-header">' +
@@ -4401,10 +3848,39 @@ const NEWS_INDEX = [
   //  - img: facoltativa (percorso tipo img/news/... o URL); senza immagine
   //    la card mostra il placeholder generato con la categoria
   //
-  // Esempio pronto da copiare (solo da scommentare e riempire):
+  // ══ ESEMPI PRONTI PER LE 4 CATEGORIE (copia, scommenta e riempi) ══
+  //
+  // WorldSBK (viola #a855f7 — tag tag-sbk):
   // {cat:'WorldSBK', tagCls:'tag-sbk', title:'BULEGA CAMPIONE DEL MONDO 2026',
   //  excerpt:'…', date:'27 set 2026', author:'Redazione',
-  //  body:'…', img:'img/news/worldsbk/bulega/titolo.PNG'},
+  //  meta:'📅 27 set 2026 · ✍️ Redazione', body:'…',
+  //  img:'img/news/worldsbk/bulega/titolo.PNG'},
+  //
+  // WorldSSP (azzurro #0aa1dd — tag tag-sbk ssp):
+  // {cat:'WorldSSP', tagCls:'tag-sbk ssp', title:'STEFANO MANZI FIRMA UNA DOPPIETTA',
+  //  excerpt:'…', date:'5 lug 2026', author:'Redazione',
+  //  meta:'📅 5 lug 2026 · ✍️ Redazione', body:'…',
+  //  img:'img/news/worldssp/manzi/titolo.PNG'},
+  //
+  // WorldSPB (verde #22c55e — tag tag-sbk spb):
+  // {cat:'WorldSPB', tagCls:'tag-sbk spb', title:'IL MONDIALE SPORTBIKE PARTE DA ASSOLI',
+  //  excerpt:'…', date:'20 apr 2026', author:'Redazione',
+  //  meta:'📅 20 apr 2026 · ✍️ Redazione', body:'…',
+  //  img:'img/news/worldspb/assoli/titolo.PNG'},
+  //
+  // WorldWCR (rosa #ff5c7a — tag tag-sbk wcr):
+  // {cat:'WorldWCR', tagCls:'tag-sbk wcr', title:'SARA SANCHEZ OK: VISITA DI CONTROLLO SUPERATA',
+  //  excerpt:'…', date:'21 dic 2026', author:'Redazione',
+  //  meta:'📅 21 dic 2026 · ✍️ Redazione', body:'…',
+  //  img:'img/news/worldwcr/sanchez/titolo.PNG'},
+  //
+  // NOTA: tagCls è ignorato dal render (il colore si applica da cat), ma
+  // tienilo coerente con l'esempio per leggibilità. NOTA WCR: la data della
+  // notizia WCR è successiva a quella SBK, quindi in colonna destra
+  // (ultime 4 di tutte le categorie) la WCR comparirà sopra la SBK.
+{cat:'WorldSBK',tagCls:'tag-sbk',title:'ALBERT ARENAS SCOPRE LA SUPERBIKE: “LA DUCATI È PIÙ CATTIVA, PIÙ RIGIDA E PIÙ POTENTE”! IL DEBUTTO CON GOELEVEN CONVINCE',excerpt:'Dal titolo mondiale conquistato in Supersport con la Yamaha R9 ai primi chilometri in sella alla Ducati Panigale V4 R: Albert Arenas ha iniziato la propria avventura nel Mondiale Superbike con sensazioni decisamente positive. Lo spagnolo, nuovo pilota del team GoEleven per il 2027, ha completato 100 giri durante i due giorni di test a Valencia, chiudendo entrambe le giornate all’undicesimo posto e fermando il cronometro in 1’32.629 nella seconda sessione. Un debutto caratterizzato da un rapido adattamento, ma anche da una caduta senza conseguenze alla curva 1. In un’intervista a GPOne, il campione Supersport ha raccontato le differenze tra la Yamaha R9 e la nuova Ducati, definendola più aggressiva, rigida e potente, con caratteristiche che ricordano quelle di una Moto2. Arenas ha parlato anche del lavoro ancora da svolgere sulla frenata e sull’elettronica, soffermandosi sul controllo di trazione e sull’anti-impennata. Nessun giudizio affrettato sulla superiorità Ducati, mentre cresce la curiosità per la nuova sfida e per un campionato che prevede tre gare ogni weekend.',date:'15 dic 2026',author:'Redazione',meta:'📅 15 dic 2026 · ✍️ Redazione',body:'Il passaggio dalla Supersport alla Superbike rappresenta una delle sfide più importanti per un pilota che si affaccia per la prima volta nella categoria maggiore. Albert Arenas ha iniziato a conoscere questo nuovo mondo durante i test di Valencia del 9 e 10 dicembre, salendo per la prima volta sulla Ducati Panigale V4 R del team GoEleven, squadra con cui affronterà il Mondiale 2027. Per lo spagnolo si tratta di un cambiamento significativo dopo una stagione straordinaria, conclusa con la conquista del titolo mondiale Supersport in sella alla Yamaha R9 del team AS BLU CRU Racing. Il primo approccio con la nuova moto è stato decisamente positivo: Arenas ha completato circa 100 giri nelle due giornate, lavorando sulla posizione in sella, sulle gomme e sulle regolazioni della Ducati. Il suo miglior riferimento è arrivato nella seconda giornata, quando ha fermato il cronometro in 1’32.629, conquistando l’undicesima posizione a 642 millesimi dal compagno di squadra Lorenzo Baldassarri, autore del miglior tempo. Un risultato incoraggiante considerando che si trattava del suo primo contatto con una Superbike, con una Ducati e con una moto di questa cilindrata. Ma quali sono le differenze che hanno colpito maggiormente il nuovo pilota GoEleven? E soprattutto, quanto lavoro resta ancora da fare prima dell’inizio del campionato?\<br>\<br>\<strong>DAL TITOLO SUPERSPORT ALLA DUCATI PANIGALE V4 R: UNA NUOVA SFIDA PER ARENAS\</strong>\<br>\<br>Per comprendere il significato di questo debutto bisogna partire dal percorso compiuto da Albert Arenas nel 2026. Lo spagnolo è riuscito a conquistare il titolo mondiale Supersport con la Yamaha R9, confermandosi uno dei protagonisti della stagione e guadagnandosi l’opportunità di salire nella categoria maggiore. Il passaggio alla Superbike lo porterà ad affrontare una realtà completamente differente, sia per le caratteristiche tecniche delle moto sia per il livello di esperienza degli avversari. Per il 2027 Arenas ha scelto il progetto del team GoEleven, dove dividerà il box con Lorenzo Baldassarri, confermato dopo una stagione positiva. La squadra italiana rappresenterà quindi il suo punto di riferimento per il debutto nel Mondiale, con un lavoro che dovrà permettergli di acquisire progressivamente familiarità con la Panigale V4 R. A Valencia il programma è stato organizzato proprio con questa priorità. Nella prima giornata il pilota ha lavorato soprattutto con le gomme di mescola media, concentrandosi sulla posizione di guida e sulla comprensione del comportamento generale della moto. Nella seconda sessione il lavoro è proseguito con le nuove coperture Michelin e con ulteriori regolazioni. Il team ha confermato che Arenas ha mostrato una buona costanza e un adattamento particolarmente interessante, riuscendo anche a migliorare sensibilmente il proprio riferimento cronometrico. Il risultato finale è stato quindi positivo, soprattutto considerando la quantità di novità che il pilota ha dovuto affrontare contemporaneamente.\<br>\<br>\<strong>“LA DUCATI È PIÙ CATTIVA, PIÙ RIGIDA E PIÙ POTENTE”: LE PRIME IMPRESSIONI SULLA PANIGALE\</strong>\<br>\<br>Intervistato da GPOne, Arenas ha raccontato le sensazioni provate durante i primi giri sulla Ducati, sottolineando quanto sia importante la differenza rispetto alla Yamaha R9 utilizzata in Supersport. “La moto è un po’ più cattiva, un po’ più rigida e un po’ più potente”, ha spiegato lo spagnolo. Una descrizione che evidenzia immediatamente il salto affrontato dal nuovo pilota GoEleven. La Panigale V4 R richiede infatti un approccio differente, con una maggiore attenzione alla gestione della potenza, alla frenata e alle reazioni della moto nelle diverse fasi della curva. Arenas ha raccontato di aver affrontato inizialmente il test senza cercare immediatamente la prestazione, preferendo concentrarsi sulla guida naturale e sulla comprensione del mezzo. “Quello che mi ha colpito di più è la guida, perché devi impegnarti di più, e poi anche la velocità. In rettilineo è più veloce, ma ti abitui subito”, ha aggiunto. Il pilota ha inoltre sottolineato di essersi trovato bene fin dal primo approccio, apprezzando sia il comportamento della Ducati sia il rapporto costruito con la nuova squadra. “È stato veramente bello conoscere la moto e il team. Questo era l’obiettivo principale e lo abbiamo raggiunto. Mi sono divertito tanto alla guida”. Un entusiasmo importante per un pilota che dovrà affrontare un percorso di adattamento completamente nuovo, ma che sembra aver trovato fin da subito sensazioni positive.\<br>\<br>\<strong>IL PARAGONE CON LA MOTO2: “È PIÙ RIGIDA E PIÙ DA CORSA, MA MIGLIORE IN TUTTO”\</strong>\<br>\<br>Tra le dichiarazioni più interessanti rilasciate da Arenas c’è sicuramente il paragone tra la Ducati Panigale V4 R e la Moto2, categoria nella quale lo spagnolo ha corso per cinque stagioni prima di passare alla Supersport. Secondo il pilota, la Superbike Ducati presenta caratteristiche che ricordano maggiormente una moto da competizione prototipale rispetto alla Yamaha R9. “È un po’ più simile a una Moto2, perché è più rigida e più da corsa, ma è migliore in tutto”, ha spiegato. Un confronto che permette di comprendere meglio le sensazioni del nuovo pilota GoEleven. La maggiore rigidità e la risposta della moto richiedono infatti uno stile di guida differente, soprattutto nelle curve veloci e nelle fasi di frenata. Arenas conosce già le caratteristiche di una Moto2, avendo affrontato quella categoria tra il 2021 e il 2025, e questo bagaglio di esperienza potrebbe rappresentare un aiuto importante nel processo di adattamento alla Superbike. La Panigale V4 R offre inoltre prestazioni superiori rispetto alla Supersport, soprattutto per quanto riguarda la velocità e la potenza disponibile. Il pilota ha riconosciuto di aver trovato un pacchetto complessivamente molto interessante, ma ha anche sottolineato che il lavoro non è ancora terminato. Il primo test è servito soprattutto a comprendere le caratteristiche principali della moto, senza la necessità di cercare immediatamente il limite. Nei prossimi appuntamenti sarà fondamentale trasformare queste prime sensazioni in una maggiore conoscenza tecnica e in una guida sempre più efficace.\<br>\<br>\<strong>FRENATA ED ELETTRONICA: ARENAS HA ANCORA MARGINE PER MIGLIORARE\</strong>\<br>\<br>Nonostante le sensazioni positive, Arenas è consapevole che il percorso di adattamento alla Superbike è appena iniziato. Tra gli aspetti sui quali ritiene di poter migliorare c’è innanzitutto la frenata. La maggiore potenza della Panigale e le differenti caratteristiche della moto richiedono infatti una gestione diversa rispetto a quella utilizzata in Supersport. Anche l’elettronica rappresenta un elemento fondamentale del lavoro. Il pilota dovrà imparare a sfruttare correttamente sistemi come il controllo di trazione e l’anti-impennata, comprendendo come intervengono e quanto possano influenzare il comportamento della moto durante accelerazione e uscita di curva. “Ho ancora margine in frenata e c’è tanto da capire, come l’anti-impennata e il controllo di trazione. Continuando a girare cercherò di capire come guidare in modo ottimale e più efficiente”, ha dichiarato. Si tratta di un passaggio particolarmente importante perché il rendimento di una Superbike non dipende soltanto dalla potenza del motore, ma anche dalla capacità del pilota di gestire tutte le regolazioni elettroniche e sfruttare al meglio il pacchetto tecnico. Il lavoro con i tecnici GoEleven sarà quindi determinante per individuare una configurazione adatta al suo stile di guida. A Valencia, inoltre, la squadra ha potuto raccogliere informazioni importanti sulle nuove gomme Michelin e sulle configurazioni tecniche in preparazione alla stagione 2027. Per Arenas si apre adesso una fase nella quale ogni sessione in pista sarà fondamentale per ridurre le differenze rispetto ai piloti che conoscono già da tempo la categoria.\<br>\<br>\<strong>DUCATI È DAVVERO LA MIGLIORE? ARENAS PREFERISCE NON SBILANCIARSI\</strong>\<br>\<br>Un altro tema affrontato durante l’intervista riguarda la competitività della Ducati rispetto alle altre case. Negli ultimi anni la Panigale V4 R è stata spesso considerata il riferimento tecnico della Superbike e anche in vista del 2027 le aspettative nei confronti della Casa di Borgo Panigale sono particolarmente elevate. Arenas, tuttavia, ha preferito mantenere un atteggiamento prudente. Lo spagnolo ha spiegato di non avere ancora elementi sufficienti per stabilire se la Ducati sia effettivamente superiore alle moto concorrenti, considerando che a Valencia ha avuto l’opportunità di provare soltanto la Panigale. “Secondo me Ducati ha più dati di tutti, più giri e più lavoro svolto. Per il resto non saprei, perché non ho provato un’altra moto”, ha dichiarato. Una risposta che dimostra la volontà di non formulare giudizi affrettati dopo appena due giornate di test. La conoscenza della moto è ancora limitata e soltanto il confronto diretto con gli altri costruttori permetterà di comprendere realmente i punti di forza e gli eventuali limiti del pacchetto Ducati. La stagione 2027 sarà inoltre caratterizzata da un’importante fase di sviluppo tecnico, con nuovi regolamenti e l’introduzione delle gomme Michelin come fornitore unico. Anche per questo motivo sarà necessario attendere i prossimi test e soprattutto i primi appuntamenti del campionato prima di individuare una gerarchia credibile. Per Arenas, almeno in questa fase, la priorità resta conoscere la propria moto e costruire un rapporto sempre più efficace con la squadra.\<br>\<br>\<strong>UNDICESIMO A VALENCIA E 100 GIRI COMPLETATI: ANCHE UNA CADUTA NEL SECONDO GIORNO\</strong>\<br>\<br>Dal punto di vista dei risultati, il debutto di Arenas ha lasciato indicazioni interessanti. Lo spagnolo ha completato circa 100 giri complessivi durante i due giorni di attività al Ricardo Tormo, riuscendo a migliorare progressivamente il proprio riferimento. Nella prima giornata aveva chiuso in undicesima posizione con un tempo di 1’33.441, a 1.315 secondi dal miglior riferimento di Sam Lowes. Il giovedì è arrivato un ulteriore passo avanti, con il tempo di 1’32.629 che gli ha permesso di confermare l’undicesima posizione, questa volta a 642 millesimi dal compagno Lorenzo Baldassarri. Nel corso della seconda giornata non è mancato anche un episodio da rookie: Arenas è infatti incappato in una caduta alla curva 1, fortunatamente senza conseguenze. L’incidente non ha compromesso il bilancio complessivo della sessione e il pilota è riuscito a tornare in pista, ritrovando anche il proprio miglior riferimento. Un dettaglio sottolineato positivamente dal team, che ha evidenziato come lo spagnolo sia riuscito a ritrovare rapidamente fiducia dopo l’episodio. La squadra ha inoltre confermato il buon lavoro svolto sulla posizione di guida e sull’adattamento alle gomme. Il risultato cronometrico, naturalmente, non deve essere interpretato come una vera indicazione dei valori in campo: i programmi di lavoro e le configurazioni utilizzate dai diversi piloti erano differenti. Per un esordiente, tuttavia, chiudere a poco più di sei decimi dal compagno di box che ha conquistato il miglior tempo della giornata rappresenta un punto di partenza interessante.\<br>\<br>\<strong>LA NUOVA SFIDA DEL 2027: TRE GARE A WEEKEND E UN ALTRO MONDO DA SCOPRIRE\</strong>\<br>\<br>Oltre alle differenze tecniche, Arenas dovrà affrontare anche un cambiamento importante nell’organizzazione dei fine settimana di gara. Il Mondiale Superbike prevede infatti tre gare per ogni appuntamento: la gara del sabato, la Superpole Race e la seconda gara della domenica. Un programma particolarmente impegnativo, che richiede una grande capacità di recupero fisico e mentale, oltre a una preparazione specifica per mantenere competitività durante tutto il weekend. Proprio questo aspetto rappresenta una delle principali curiosità per il pilota spagnolo, che non ha mai affrontato un campionato con una struttura di questo tipo. “Dal punto di vista fisico, mentale e della guida sono ottimista, ma non ho mai corso tre gare in un solo weekend. Sono curioso di vedere come andrà”, ha raccontato. Arenas ha comunque mostrato fiducia nelle proprie possibilità, spiegando che il lavoro svolto a Valencia gli ha permesso di iniziare a conoscere la moto e la squadra. Il pilota ha anche dichiarato che, se fosse stato necessario affrontare una gara già nel fine settimana dei test, avrebbe avuto le condizioni per farlo, pur riconoscendo di non aver ancora raggiunto il massimo del proprio potenziale. Una consapevolezza importante, soprattutto considerando che il debutto nel Mondiale rappresenterà una sfida completamente nuova. La gestione delle gomme, la durata delle gare, il ritmo degli avversari e la capacità di mantenere costanza saranno tutti elementi da imparare progressivamente.\<br>\<br>\<strong>GOELEVEN PUNTA SU ARENAS E BALDASSARRI: PROSSIMO APPUNTAMENTO A PORTIMÃO\</strong>\<br>\<br>Il progetto 2027 del team GoEleven potrà contare quindi su una coppia composta da Lorenzo Baldassarri e Albert Arenas. Due piloti con percorsi differenti, ma accomunati dalla volontà di costruire una stagione competitiva con la Ducati Panigale V4 R. Baldassarri ha già dimostrato di conoscere bene la categoria e di poter essere veloce, come confermato dal miglior tempo assoluto ottenuto nella seconda giornata di Valencia in 1’31.987. Per Arenas, invece, il lavoro sarà principalmente orientato alla crescita e alla conquista di esperienza. La squadra italiana ha espresso grande soddisfazione per il suo debutto, sottolineando la rapidità con cui è riuscito ad adattarsi alla moto nonostante si trattasse della sua prima esperienza con una Superbike e con una Ducati di questa cilindrata. Il prossimo appuntamento in pista è previsto alla fine di gennaio a Portimão, dove i due piloti torneranno a lavorare sulla preparazione della stagione. Sarà un’occasione importante per proseguire il lavoro iniziato a Valencia, approfondire la conoscenza delle gomme e perfezionare le regolazioni della Panigale. Per Arenas sarà soprattutto il momento di compiere un altro passo avanti, cercando di trasformare le prime sensazioni positive in una maggiore competitività.\<br>\<br>\<strong>ARENAS PUÒ ESSERE UNA SORPRESA NEL 2027? IL DEBUTTO LASCIA BEN SPERARE\</strong>\<br>\<br>Il primo contatto tra Albert Arenas e la Superbike ha sicuramente lasciato sensazioni positive. Il campione del mondo Supersport ha dimostrato di poter affrontare il salto di categoria con entusiasmo, capacità di adattamento e una buona velocità già nelle prime uscite. Le sue dichiarazioni raccontano una Ducati che lo ha colpito per potenza, rigidità e comportamento in pista, ma anche una moto che richiede ancora tanto lavoro per essere sfruttata al massimo. Il paragone con la Moto2 è particolarmente interessante, soprattutto considerando il suo passato nella categoria, e potrebbe rappresentare un elemento utile nella costruzione del proprio stile di guida. Restano da approfondire la frenata, l’elettronica e la gestione delle tre gare durante ogni weekend, aspetti che soltanto l’esperienza in pista potrà chiarire completamente. Il team GoEleven ha comunque motivo di essere soddisfatto: 100 giri completati, un undicesimo posto a poco più di sei decimi dal compagno di squadra e un adattamento che ha mostrato segnali incoraggianti anche dopo la caduta. Il vero giudizio arriverà naturalmente con l’inizio del campionato, quando Arenas dovrà confrontarsi con i protagonisti della categoria e dimostrare di poter mantenere lo stesso livello anche in condizioni di gara. La nuova avventura è appena iniziata, ma le prime impressioni sono quelle di un pilota entusiasta e pronto a mettersi alla prova. Dopo aver conquistato il titolo Supersport, Albert Arenas vuole dimostrare di poter lasciare il segno anche in Superbike. La domanda adesso è una sola: riuscirà il campione spagnolo a trasformare questo ottimo debutto in una stagione da protagonista nel 2027?',img:'https://www.gpone.com/sites/default/files/images/2026/article/foto/12/WSBK/generic/arenas-test-valencia.jpg'},
+{cat:'WorldWCR',tagCls:'tag-wcr',title:'MISTERO SULLE CONDIZIONI DI ASTRID MADRIGAL: LA PILOTA MESSICANA È ANCORA IN TERAPIA INTENSIVA DOPO IL GRAVE INCIDENTE IN BRASILE, IL PADDOCK ATTENDE NOTIZIE',excerpt:'Resta alta la preoccupazione per Astrid Madrigal, la pilota messicana di 26 anni rimasta gravemente ferita durante i FIM Intercontinental Games disputati a Goiânia, in Brasile. La motociclista, impegnata nella categoria Supersport con la rappresentativa FIM Latin America, è stata protagonista di una violenta caduta durante le qualifiche, riportando seri traumi alla testa e al torace. Trasportata durgenza in elicottero all’ospedale HUGOL, è stata sottoposta a un intervento chirurgico durgenza. Le prime informazioni parlavano di condizioni critiche, mentre un successivo aggiornamento riportato da SPEEDWEEK ha riferito che la pilota era cosciente e mostrava segnali di miglioramento, pur rimanendo ricoverata in terapia intensiva. Al 20 dicembre, tuttavia, non risultavano comunicazioni mediche ufficiali dettagliate sul suo recupero. Il silenzio sulle sue condizioni continua ad alimentare la preoccupazione nel paddock. Tutto il mondo del motociclismo spera di ricevere presto notizie positive.',date:'21 dic 2026',author:'Redazione',meta:'📅 21 dic 2026 · ✍️ Redazione',body:'Il mondo del motociclismo continua a interrogarsi sulle condizioni di Astrid Madrigal. La pilota messicana, protagonista del Mondiale Femminile WorldWCR, è rimasta gravemente ferita durante i FIM Intercontinental Games 2026, disputati in Brasile, e da quel momento le informazioni sul suo stato di salute sono state estremamente limitate. Una vicenda che ha destato grande preoccupazione tra gli appassionati e all’interno del paddock internazionale, soprattutto per la gravità delle lesioni riportate e per la necessità di un intervento chirurgico durgenza. Le ultime informazioni disponibili descrivono una situazione particolarmente delicata, con la motociclista ricoverata in terapia intensiva dopo il trasferimento all’ospedale HUGOL di Goiânia. Se inizialmente le notizie parlavano di condizioni critiche anche dopo l’operazione, successivamente sono arrivati alcuni segnali incoraggianti, con la pilota che sarebbe risultata cosciente e in miglioramento. Tuttavia, a diversi giorni dall’incidente, manca ancora un aggiornamento medico ufficiale dettagliato che permetta di comprendere quale sia la reale evoluzione del quadro clinico. Il silenzio continua quindi ad alimentare la preoccupazione, mentre tutto il mondo delle due ruote spera di poter ricevere presto buone notizie.<br><br><strong>IL DRAMMA DURANTE I FIM INTERCONTINENTAL GAMES: LA CADUTA NELLE QUALIFICHE SUPERSport</strong><br><br>Il grave incidente che ha coinvolto Astrid Madrigal si è verificato durante le attività della categoria Supersport dei FIM Intercontinental Games, organizzati presso l’Autódromo Internacional Ayrton Senna di Goiânia, in Brasile. La pilota messicana era stata selezionata per rappresentare FIM Latin America, una delle federazioni continentali impegnate nella manifestazione. Madrigal era al via della competizione Supersport e rappresentava una componente importante della formazione latinoamericana. Durante le qualifiche è però arrivata la violenta caduta che ha cambiato completamente il volto del fine settimana. Le conseguenze dell’incidente sono apparse immediatamente serie e il personale medico del circuito è intervenuto per prestare i primi soccorsi alla motociclista. Secondo le informazioni diffuse successivamente da SPEEDWEEK, Madrigal avrebbe riportato importanti traumi alla testa e al torace. I medici hanno provveduto a stabilizzarla presso il centro medico del circuito, prima di valutare la necessità di un trasferimento immediato in una struttura ospedaliera specializzata. La gravità della situazione ha richiesto un intervento rapido e coordinato, con l’attivazione dei soccorsi aeromedici. La manifestazione sportiva è inevitabilmente passata in secondo piano rispetto alla necessità di garantire alla pilota tutte le cure necessarie.<br><br><strong>IL TRASFERIMENTO IN ELICOTTERO E L’OPERAZIONE D’URGENZA: SITUAZIONE SUBITO DELICATA</strong><br><br>Le informazioni diffuse dalle autorità brasiliane hanno confermato la mobilitazione dei vigili del fuoco dello Stato di Goiás per il trasferimento sanitario della motociclista. Dopo aver ricevuto le prime cure direttamente sul circuito, l’atleta è stata trasportata in elicottero all’Hospital Estadual de Urgências Governador Otávio Lage de Siqueira, conosciuto come HUGOL, a Goiânia. Il trasferimento aeromedico si è reso necessario proprio in considerazione della gravità delle ferite. Una volta arrivata in ospedale, Madrigal è stata sottoposta a un intervento chirurgico durgenza. Le prime notizie pubblicate da SPEEDWEEK dopo l’incidente hanno descritto una situazione ancora critica anche dopo l’operazione, sulla base delle informazioni ricevute da persone vicine alla motociclista. Un aggiornamento che ha inevitabilmente aumentato la preoccupazione intorno alle sue condizioni. In casi così delicati, infatti, il superamento dell’intervento chirurgico non significa necessariamente che il pericolo sia terminato. Il percorso di recupero può essere lungo e dipende dall’evoluzione delle lesioni e dalla risposta alle cure. Per questo motivo, fin dalle prime ore successive all’incidente, l’attenzione è rimasta concentrata esclusivamente sulle notizie provenienti dall’ospedale.<br><br><strong>DOPO L’INTERVENTO LE CONDIZIONI RESTANO CRITICHE: LE PRIME NOTIZIE PREOCCUPANO IL PADDOCK</strong><br><br>Il primo aggiornamento particolarmente dettagliato sul quadro clinico di Astrid Madrigal ha descritto una situazione ancora molto delicata. Il portale tedesco SPEEDWEEK ha spiegato che i medici continuavano a considerare critiche le condizioni della pilota anche dopo l’intervento chirurgico. Le informazioni erano state raccolte attraverso persone vicine alla motociclista e non attraverso un bollettino medico pubblico completo. Questo elemento è importante per comprendere il quadro della vicenda: non sono stati resi disponibili tutti i dettagli relativi alle lesioni e alle terapie effettuate, ma le notizie diffuse hanno confermato la serietà della situazione. Il ricovero in terapia intensiva rappresentava un ulteriore elemento della complessità del percorso sanitario affrontato dalla motociclista. Nei giorni successivi la speranza era naturalmente quella di ricevere segnali di miglioramento, soprattutto dopo una prima fase caratterizzata da grande preoccupazione. Il mondo delle corse ha seguito con attenzione l’evolversi della situazione, consapevole che in questo momento qualsiasi risultato sportivo o programma futuro passa inevitabilmente in secondo piano. Per una pilota che ha costruito la propria carriera attraverso anni di sacrifici e competizioni internazionali, la priorità assoluta è adesso poter superare questa difficile fase.<br><br><strong>ARRIVANO SEGNALI INCORAGGIANTI: MADRIGAL SAREBBE COSCIENTE E IN MIGLIORAMENTO</strong><br><br>Nei giorni successivi alle prime notizie particolarmente preoccupanti è arrivato anche un aggiornamento più incoraggiante. Secondo quanto riportato da SPEEDWEEK, Astrid Madrigal sarebbe risultata cosciente e le sue condizioni avrebbero mostrato segnali di miglioramento. La pilota sarebbe comunque rimasta ricoverata nel reparto di terapia intensiva dell’ospedale HUGOL di Goiânia. Si tratta di una notizia importante, perché rappresenta un elemento differente rispetto alle prime informazioni che descrivevano un quadro ancora critico dopo l’intervento chirurgico. È però necessario evitare interpretazioni eccessivamente ottimistiche: essere cosciente e mostrare segnali di miglioramento non significa necessariamente essere fuori pericolo o aver superato tutte le conseguenze dell’incidente. Le lesioni riportate dalla messicana erano state descritte come particolarmente serie e il percorso di recupero richiede inevitabilmente attenzione e prudenza. Al momento non sono disponibili informazioni sufficienti per stabilire quali siano i tempi di degenza, quali trattamenti siano ancora necessari o quando possa iniziare una fase di riabilitazione. Il dato positivo resta quindi quello riferito dalla stampa specializzata, ma per conoscere con maggiore precisione la situazione sarà necessario attendere ulteriori comunicazioni attendibili.<br><br><strong>IL MISTERO SUGLI AGGIORNAMENTI: DAL 20 DICEMBRE SI PARLA ANCORA DI SILENZIO</strong><br><br>A rendere ancora più delicata la vicenda è la scarsità di notizie arrivate negli ultimi giorni. Il 20 dicembre Corsedimoto ha pubblicato un approfondimento dedicato proprio al silenzio sulle condizioni di Astrid Madrigal, sottolineando come dopo le informazioni sull’incidente, sull’operazione durgenza e sulle prime condizioni critiche non fossero emersi ulteriori aggiornamenti medici ufficiali dettagliati. Una situazione che ha inevitabilmente alimentato interrogativi tra gli appassionati, soprattutto considerando la gravità dell’incidente e l’importanza della pilota nel panorama internazionale. È tuttavia fondamentale distinguere tra assenza di comunicazioni pubbliche e peggioramento delle condizioni cliniche. Non avere notizie aggiornate non significa automaticamente che la situazione sia peggiorata. Le informazioni sanitarie appartengono alla sfera personale della paziente e della sua famiglia, che possono legittimamente decidere quali dettagli rendere pubblici e con quali tempistiche. Al momento, dunque, non sarebbe corretto formulare ipotesi sulle condizioni attuali della motociclista. Le ultime informazioni disponibili devono essere considerate per quello che sono: una situazione inizialmente critica, seguita da segnali di miglioramento riportati dalla stampa, ma senza un successivo bollettino ufficiale completo. È proprio questa mancanza di conferme che mantiene alta l’attenzione intorno alla vicenda.<br><br><strong>CHI È ASTRID MADRIGAL: UNA CARRIERA COSTRUITA TRA MESSICO, AMERICA LATINA E MONDIALE</strong><br><br>Astrid Madrigal, 26 anni, è una delle pilote che negli ultimi anni hanno contribuito a dare visibilità al motociclismo femminile latinoamericano. Originaria di Chihuahua, in Messico, ha iniziato a correre in motocross quando era ancora giovanissima, per poi avvicinarsi alle competizioni di velocità. La sua crescita sportiva è stata caratterizzata da una lunga serie di esperienze nelle competizioni nazionali e continentali, dove ha avuto modo di sviluppare le proprie capacità e di confrontarsi con avversarie provenienti da diversi Paesi. Tra i risultati più importanti della sua carriera figurano i successi nella Italika Women’s International Cup e nel Campionato Latinoamericano 500cc. Un percorso che le ha permesso di affacciarsi progressivamente anche al panorama europeo e internazionale. Nel 2023 è arrivata la possibilità di partecipare al Mondiale Supersport 300 come wild card, un passaggio significativo nella sua carriera. Dal 2024 Madrigal è invece una presenza stabile nel FIM Women’s Circuit Racing World Championship, conosciuto come WorldWCR, il campionato mondiale dedicato alle motocicliste. Nel corso delle sue stagioni nella categoria ha avuto modo di confrontarsi con alcune delle migliori interpreti del motociclismo femminile internazionale, portando avanti anche il progetto di crescita della velocità motociclistica in Messico. La sua presenza ai FIM Intercontinental Games rappresentava un ulteriore riconoscimento del percorso costruito negli ultimi anni. Adesso, però, ogni discorso relativo alla carriera passa inevitabilmente in secondo piano rispetto alla sua salute.<br><br><strong>IL FUTURO SPORTIVO RESTA IN SECONDO PIANO: PRIMA VIENE LA SALUTE</strong><br><br>La vicenda di Astrid Madrigal ha inevitabilmente aperto anche interrogativi sul suo futuro agonistico. La pilota messicana aveva costruito negli ultimi anni una presenza importante nel panorama internazionale, diventando una delle rappresentanti del proprio Paese nel Mondiale Femminile. Tuttavia, dopo un incidente di questa gravità, parlare di un eventuale ritorno alle competizioni sarebbe decisamente prematuro. Le prime informazioni diffuse dopo il ricovero avevano evidenziato la necessità di un percorso di recupero complesso e di tempi che al momento non possono essere stabiliti. Anche la possibilità di affrontare nuovamente le competizioni dipenderà esclusivamente dall’evoluzione delle condizioni cliniche e dalle valutazioni dei medici. Non sono disponibili indicazioni ufficiali sui tempi necessari per il recupero completo. Tutto dipenderà dall’evoluzione delle lesioni, dalle cure necessarie e dalle successive fasi di riabilitazione. Per questo motivo, ogni riferimento alle prossime stagioni deve essere considerato secondario. Il campionato, le gare e gli obiettivi sportivi possono aspettare: la priorità è permettere ad Astrid di recuperare nel modo migliore possibile, senza forzare alcuna tempistica.<br><br><strong>ASTRID MADRIGAL, IL MONDO DELLE DUE RUOTE ASPETTA NOTIZIE: SPERANZA PER LA PILOTA MESSICANA</strong><br><br>La situazione di Astrid Madrigal resta quindi una delle vicende più delicate di queste settimane nel panorama del motociclismo internazionale. La violenta caduta durante i FIM Intercontinental Games, i traumi alla testa e al torace, il trasferimento in elicottero e l’intervento chirurgico durgenza hanno rappresentato momenti estremamente difficili per la pilota e per tutte le persone a lei vicine. Le prime notizie parlavano di condizioni critiche anche dopo l’operazione, mentre gli aggiornamenti successivi hanno riferito che la messicana era cosciente e mostrava segnali di miglioramento, pur rimanendo in terapia intensiva. Da allora, però, non sono emersi dettagli medici ufficiali sufficienti per comprendere con precisione come stia procedendo il recupero. È una situazione che impone prudenza, rispetto e attenzione alle informazioni realmente confermate. In questo momento non servono previsioni sul suo ritorno in pista, né ipotesi sulle conseguenze dell’incidente. Serve soltanto sperare che le condizioni della motociclista possano continuare a migliorare e che la sua famiglia possa affrontare questa difficile fase con il massimo supporto possibile. Astrid ha ancora una lunga strada davanti a sé e tutto il mondo delle due ruote si augura di poter ricevere presto notizie positive. Forza Astrid!',img:'https://files.speedweek.com/images/c_crop,x_0,y_0,w_2668,h_1501/c_fill,g_auto,f_auto,q_auto,w_1200,h_675/2026/3/31/rqv7navtmzhuhmhvhamz/astrid-madrigal'},
+
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -4450,14 +3926,14 @@ function newsForCat(cat) {
 function renderLatestNews() {
   var el = document.getElementById('latest-news-list');
   if (!el) return;
-  var NEWS = newsForCat(currentCat);
+  // come la pagina JuniorGP: le notizie più recenti di TUTTE le categorie
+  var NEWS = jgprccNews();
   var box = el.closest('.news-box');
   var oldBtn = document.getElementById('jgprcc-all-news-btn');
   if (oldBtn) oldBtn.remove();
 
   if (!NEWS.length) {
-    el.innerHTML = '<div class="lni-empty">Nessuna notizia ' + CAT_LABELS[currentCat] +
-      ' al momento: le aggiungi tu in NEWS_INDEX (guida nel sorgente) e compaiono qui.</div>';
+    el.innerHTML = '<div class="lni-empty">Nessuna notizia al momento: le aggiungi tu in NEWS_INDEX (guida nel sorgente) e compaiono qui.</div>';
     return;
   }
 
@@ -4613,6 +4089,7 @@ document.addEventListener('keydown', function(e) {
   if (document.getElementById('newsModal') && document.getElementById('newsModal').classList.contains('open')) closeNewsArticle();
   else if (document.getElementById('newsListModal') && document.getElementById('newsListModal').classList.contains('open')) closeNewsList();
   else if (document.getElementById('raceResultsModal') && document.getElementById('raceResultsModal').classList.contains('open')) closeRaceResults();
+  else if (document.getElementById('roundModal') && document.getElementById('roundModal').classList.contains('open')) closeRoundDetail();
 });
 
 // render unico: colonna destra + archivio vista NOTIZIE (se gia' aperto)
