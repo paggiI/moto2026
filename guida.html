@@ -168,6 +168,9 @@
     .tag-jgp { background: rgba(192,219,38,.15); color: #c0db26; border: 1px solid rgba(192,219,38,.3); }
     .tag-rrc { background: rgba(130,128,255,.15); color: #325de9; border: 1px solid rgba(50,93,233,.3); }
     .tag-gen { background: rgba(9,151,40,.15); color: #16C416; border: 1px solid rgba(22,196,22,.3); }
+    .tag-vt { background: rgba(212,63,63,.18); color: #ef5350; border: 1px solid rgba(212,63,63,.35); }
+    .tag-wsbk { background: rgba(168,85,247,.2); color: #a855f7; border: 1px solid rgba(168,85,247,.3); }
+    .tag-bagger { background: rgba(20,200,152,.15); color: #14c898; border: 1px solid rgba(20,200,152,.3); }
     kbd { background: var(--mid); border: 1px solid #444; border-bottom: 2px solid #333; border-radius: 4px; padding: .15rem .45rem; font-family: 'Barlow Condensed', sans-serif; font-size: .82rem; font-weight: 700; color: var(--white); }
     .tip { background: rgba(247,166,0,.08); border-left: 3px solid #f7a600; border-radius: 0 6px 6px 0; padding: .7rem 1rem; font-family: 'Barlow Condensed', sans-serif; font-size: .9rem; color: #ddd; margin: 1rem 0; }
     .tip strong { color: #f7a600; }
@@ -256,21 +259,17 @@
 
 <!-- HEADER -->
 <header>
-  <a class="logo" href="index.html">MOTO<span>2026</span></a>
-  <nav aria-label="Navigazione principale">
-    <a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></nav>
-  </nav>
-  <div class="header-right">
-    <button aria-label="Cambia tema" id="theme-toggle" onclick="toggleTheme()"><span id="theme-icon">☀️</span></button>
-    <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
+<a class="logo" href="index.html">MOTO<span>2026</span></a>
+<nav><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></nav>
+<div class="header-right">
+  <button aria-label="Cambia tema" id="theme-toggle"><span id="theme-icon">☀️</span></button>
+  <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
   </div>
-</header>
-
-<div class="mobile-menu" id="mobile-menu" role="navigation">
-  <a href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a class="active" href="guida.html">Guida</a><a href="relazione.html">Relazione</a>
 </div>
+</header>
+<!-- MOBILE MENU — allineato a index.html (WSBK + Bagger dopo Moto3, + Junior GP, attiva Guida) -->
+<div class="mobile-menu" id="mobile-menu" role="navigation"><a href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a class="active" href="guida.html">Guida</a><a href="relazione.html">Relazione</a></div>
 
 <!-- HERO -->
 <section class="page-hero">
@@ -314,6 +313,8 @@
       <li><a href="#memoria">🕯️ In Memoria</a></li>
       <li><a href="#notizie">📰 Notizie</a></li>
       <li><a href="#categorie">🏍️ MotoGP · Moto2 · Moto3</a></li>
+      <li><a href="#worldsbk">🌍 World SBK</a></li>
+      <li><a href="#bagger">🛣️ Bagger World Cup</a></li>
       <li><a href="#mercato">🔥 Mercato</a></li>
       <li><a href="#piloti">👥 Piloti</a></li>
       <li><a href="#pilota">🧑 Scheda Pilota</a></li>
@@ -321,6 +322,7 @@
       <li><a href="#classifica">📊 Classifica</a></li>
       <li><a href="#junior">🏆 Junior & Rookies</a></li>
       <li><a href="#risultati">🏁 Risultati</a></li>
+      <li><a href="#valencia">⏱️ Test Valencia</a></li>
       <li><a href="#calendario">📅 Calendario</a></li>
       <li><a href="#stagione">📈 Stagione</a></li>
       <li><a href="#albo">🏆 Albo d'Oro</a></li>
@@ -347,13 +349,17 @@
         <p>
           <span class="hl">Motomondiale 2026</span> è un sito di informazione e statistiche
           sul campionato mondiale di motociclismo 2026, aggiornato manualmente dopo ogni
-          round. Copre tutte e tre le categorie —
+          round. Copre le tre categorie del Motomondiale —
           <span class="page-tag tag-gp">MotoGP</span>
           <span class="page-tag tag-m2">Moto2</span>
           <span class="page-tag tag-m3">Moto3</span> —
           con classifiche piloti e costruttori, risultati gara per gara e sessione per
           sessione, schede complete di tutti i piloti in griglia, pronostici GP e
-          statistiche avanzate.
+          statistiche avanzate. Oltre alle classi regine, il sito segue anche il
+          Mondiale Superbike (<span class="page-tag tag-wsbk">World SBK</span>), la
+          stagione inaugurale della <span class="page-tag tag-bagger">Bagger World Cup</span>
+          e i campionati del futuro (<span class="page-tag tag-jgp">JuniorGP</span> e
+          <span class="page-tag tag-rrc">Rookies Cup</span>).
         </p>
         <p>
           Il sito è composto da <span class="hl">48 pagine</span> collegate tra loro.
@@ -368,6 +374,37 @@
           <strong>💡 Suggerimento:</strong> Premi <kbd>/</kbd> da qualsiasi pagina per
           aprire subito la lista piloti con il campo di ricerca attivo.
         </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="navigazione">
+      <div class="guide-section-header">
+        <div class="guide-icon" aria-hidden="true">🧭</div>
+        <div>
+          <h2 class="guide-section-title">Come Navigare</h2>
+          <div class="guide-section-sub">Menu • Menù mobile • Scorciatoie</div>
+        </div>
+      </div>
+      <div class="guide-body">
+        <p>Tutte le pagine del sito sono raggiungibili dalla <span class="hl">barra di navigazione</span> fissa in alto: prima le categorie (MotoGP, Moto2, Moto3, World SBK, Bagger World Cup e Junior GP), poi le sezioni di dati e approfondimento (da Calendario ad Albo d'oro), infine Guida e Relazione. Da smartphone, o con la finestra ridotta, la barra lascia il posto al <span class="hl">menu hamburger</span> ☰ in alto a destra, con l'elenco completo delle pagine.</p>
+        <p>Molte pagine aggiungono collegamenti contestuali: i pulsanti <span class="hl">"Torna a..."</span> si adattano alla pagina da cui provieni, e i link interni nelle card portano direttamente al contenuto correlato (risultati, schede pilota, notizie).</p>
+        <table class="kbd-table">
+          <thead>
+            <tr><th>Scorciatoia</th><th>Azione</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd> / <kbd>Cmd</kbd>+<kbd>K</kbd></td><td>Apri la <span class="hl">Ricerca Globale</span>: pagine, piloti e Gran Premi</td></tr>
+            <tr><td><kbd>/</kbd></td><td>Vai alla Lista Piloti con il campo di ricerca attivo</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Vai a MotoGP</td></tr>
+            <tr><td><kbd>2</kbd></td><td>Vai a Moto2</td></tr>
+            <tr><td><kbd>3</kbd></td><td>Vai a Moto3</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Vai alla Classifica</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Vai ai Risultati</td></tr>
+            <tr><td><kbd>P</kbd></td><td>Vai alla Lista Piloti</td></tr>
+            <tr><td><kbd>H</kbd></td><td>Torna alla Home</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Le scorciatoie non sono attive mentre digiti in un campo di input o di ricerca, e al momento del salto compare un piccolo avviso a schermo che ti conferma la destinazione.</div>
       </div>
     </section>
 
@@ -391,7 +428,7 @@
           <a href="https://www.instagram.com/moto2026mondiale" target="_blank" rel="noopener" style="text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; text-align: center; transition: border-color .2s, transform .2s;">
             <div style="font-size: 2.5rem; margin-bottom: .8rem;">📸</div>
             <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--white); margin-bottom: .4rem;">Instagram</h3>
-            <p style="font-size: .8rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.4;">Aggiornamenti riguardanti il sito, ai video, ai risultati, alle curiosità e ai contenuti sul campionato.</p>
+            <p style="font-size: .8rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.4;">Aggiornamenti riguardanti il sito, i video, i risultati, le curiosità e i contenuti sul campionato.</p>
             <span style="display: inline-block; background: var(--red); color: #fff; padding: .35rem 1rem; border-radius: 4px; font-family: 'Barlow Condensed'; font-weight: 700; text-transform: uppercase; font-size: .8rem;">Visita il profilo</span>
           </a>
           
@@ -454,9 +491,9 @@
             <p>La home è il punto di accesso principale. Mostra tutto quello che è successo di recente e quello che sta per succedere. All'apertura del sito, potresti notare un <span class="hl">Welcome Modal</span> (popup di benvenuto) che ti suggerisce le funzionalità principali, come la ricerca rapida. Ecco cosa trovi scorrendo la pagina:</p>
             <ul class="feature-list">
               <li><span class="fl-icon">📈</span><div><span class="hl">Ticker Mercato 2027</span> — Una striscia dinamica in alto che scorre e mostra le ultime voci di mercato sui trasferimenti dei piloti per la prossima stagione.</div></li>
-              <li><span class="fl-icon">🏁</span><div><span class="hl">Pagina — Test Valencia 2026</span> — Sezione dedicata al test ufficiale MotoGP di Valencia del 1° dicembre 2026. Raccoglie tutte le notizie pubblicate sull'evento, con analisi tecniche delle nuove moto 850cc, dichiarazioni dei piloti, approfondimenti sui costruttori e aggiornamenti sui debuttanti della stagione 2027.Le notizie sono consultabili direttamente nella pagina<a class="internal-link" href="valencia-test-2026.html">Test Valencia 2026</a>.</div></li>
+              <li><span class="fl-icon">🏁</span><div><span class="hl">Test Valencia 2026</span> — Sezione dedicata al test ufficiale MotoGP di Valencia del 1° dicembre 2026: tutte le notizie dell'evento, con analisi tecniche delle nuove moto 850cc, dichiarazioni dei piloti, approfondimenti sui costruttori e aggiornamenti sui debuttanti della stagione 2027. Le notizie sono consultabili direttamente nella pagina <a class="internal-link" href="valencia-test-2026.html">Test Valencia 2026</a>.</div></li>
               <li><span class="fl-icon">📰</span><div><span class="hl">Ultime notizie</span> — articoli e aggiornamenti su MotoGP, Moto2 e Moto3. Usa il link <a class="internal-link" href="notizie.html">"Vedi tutte le notizie"</a> per aprire la pagina dedicata con filtri e ricerca completa.</div></li>
-              <li><span class="fl-icon">🏆</span><div><span class="hl">Banner Junior & Rookies</span> — Un box che ti porta direttamente alle classifiche del futuro del motociclismo: Red Bull Rookies Cup e FIM JuniorGP.</div></li>
+              <li><span class="fl-icon">🏆</span><div><span class="hl">Banner Junior & Rookies</span> — Un box che ti porta direttamente alle classifiche del futuro del motociclismo: Red Bull Rookies Cup e FIM JuniorGP, nella pagina <a class="internal-link" href="classifica-jgprcc.html">Junior GP</a>.</div></li>
               <li><span class="fl-icon">⏱️</span><div><span class="hl">Countdown prossimo GP</span> — conto alla rovescia in tempo reale (giorni, ore, minuti, secondi) fino all'inizio del prossimo weekend di gara.</div></li>
               <li><span class="fl-icon">🗺️</span><div><span class="hl">Focus Circuito</span> — Una scheda dedicata al prossimo tracciato, con mappa, lunghezza, numero di curve e record del giro.</div></li>
               <li><span class="fl-icon">🏁</span><div><span class="hl">Risultati Ultimo GP</span> — I podi (MotoGP, Moto2, Moto3) della gara appena disputata, con link diretto ai risultati completi.</div></li>
@@ -501,7 +538,8 @@
           <p>La pagina Notizie raccoglie <span class="hl">tutti gli articoli e aggiornamenti</span> dal Motomondiale 2026 in un unico luogo. Non è linkata nel menu di navigazione: <span class="hl">si raggiunge esclusivamente dalla Home</span>, cliccando su "Vedi tutte le notizie" nella sezione news della pagina principale.</p>
           <ul class="feature-list">
             <li><span class="fl-icon">🔍</span><div><span class="hl">Ricerca libera</span> — la barra in alto filtra le notizie in tempo reale per titolo e contenuto mentre digiti.</div></li>
-            <li><span class="fl-icon">🏷️</span><div><span class="hl">Filtro per categoria</span> — i tab colorati (Tutte · <span class="page-tag tag-gp">MotoGP</span> · <span class="page-tag tag-m2">Moto2</span> · <span class="page-tag tag-m3">Moto3</span> · <span class="page-tag tag-jgp">JuniorGP</span> · <span class="page-tag tag-rrc">RedBull RookiesCup</span> · <span class="page-tag tag-gen">Motomondiale</span>) filtrano istantaneamente le notizie per classe.</div></li>
+            <li><span class="fl-icon">🏷️</span><div><span class="hl">Filtro per categoria</span> — i tab colorati (Tutte · <span class="page-tag tag-gp">MotoGP</span> · <span class="page-tag tag-m2">Moto2</span> · <span class="page-tag tag-m3">Moto3</span> · <span class="page-tag tag-jgp">JuniorGP</span> · <span class="page-tag tag-rrc">RedBull RookiesCup</span> · <span class="page-tag tag-gen">Motomondiale</span> · <span class="page-tag tag-vt">Test Valencia</span> · <span class="page-tag tag-wsbk">WSBK</span> · <span class="page-tag tag-bagger">Bagger Cup</span>) filtrano istantaneamente le notizie per classe.</div></li>
+            <li><span class="fl-icon">🏍️</span><div><span class="hl">Tutte le serie</span> — Oltre a MotoGP, Moto2 e Moto3, l'archivio comprende le notizie di JuniorGP, Rookies Cup, Test Valencia, WorldSBK e Bagger World Cup, ciascuna con il proprio colore di categoria.</div></li>
             <li><span class="fl-icon">🖼️</span><div><span class="hl">Miniature dinamiche</span> — ogni card mostra un'anteprima grafica generata automaticamente, con icone, colori e gradienti specifici per la categoria di appartenenza.</div></li>
             <li><span class="fl-icon">🔎</span><div><span class="hl">Ingrandimento immagini</span> — cliccando sull'immagine di una notizia è possibile aprirla a schermo intero per osservarla nei dettagli. La visualizzazione ingrandita può essere chiusa tramite l'apposito pulsante, cliccando sullo sfondo oppure premendo ESC su computer. La funzione è compatibile anche con smartphone e tablet.</div></li>
             <li><span class="fl-icon">♾️</span><div><span class="hl">Scroll Infinito</span> — le notizie vengono caricate automaticamente in gruppi di 6 man mano che scorri verso il basso, senza dover cliccare alcun pulsante.</div></li>
@@ -534,6 +572,50 @@
               <li><span class="fl-icon">📂</span><div><span class="hl">Team & Piloti (Accordion)</span> — I team sono raggruppati in blocchi cliccabili. Cliccando su un team si espandono le card dei piloti, con badge speciali per sostituti (SOB.) e wildcard.</div></li>
               <li><span class="fl-icon">⚙️</span><div><span class="hl">Focus Tecnico</span> — In fondo alla pagina, un approfondimento tecnico: la pagina MotoGP spiega le novità regolamentari del 2027 (850cc, abbassatori vietati, Pirelli), la pagina Moto2 descrive le regole attuali e l'aggiornamento Triumph 2027, mentre la pagina Moto3 svela la rivoluzione del 2028 con Yamaha come fornitore unico (moto bicilindrica CP2).</div></li>
             </ul>
+          </div>
+        </section>
+
+        <section class="guide-section" id="worldsbk">
+          <div class="guide-section-header">
+            <div class="guide-icon" aria-hidden="true">🌍</div>
+            <div>
+              <h2 class="guide-section-title">World SBK</h2>
+              <div class="guide-section-sub">worldsbk.html • Il Mondiale Superbike</div>
+            </div>
+          </div>
+          <div class="guide-body">
+            <p>La pagina dedicata al Mondiale Superbike, raggiungibile dal menu subito dopo Moto3. Racchiude in un'unica sezione tutte le categorie del mondiale delle derivate di serie — <span class="hl">WorldSBK</span>, <span class="hl">WorldSSP</span>, la nuova <span class="hl">World Sportbike</span> e la <span class="hl">WorldWCR</span> — con classifiche, calendario, risultati e notizie.</p>
+            <ul class="feature-list">
+              <li><span class="fl-icon">📑</span><div><span class="hl">Quattro viste</span> — La navigazione interna della pagina permette di passare tra Classifiche, Calendario, Risultati e Notizie senza cambiare pagina.</div></li>
+              <li><span class="fl-icon">🏆</span><div><span class="hl">Campioni 2026</span> — La colonna sinistra celebra i campioni della stagione appena conclusa: Nicolò Bulega (WorldSBK), Albert Arenas (WorldSSP), Xavier Artigas (World Sportbike) e María Herrera (WorldWCR).</div></li>
+              <li><span class="fl-icon">📊</span><div><span class="hl">Classifiche per categoria</span> — I tab WorldSBK · WorldSSP · World Sportbike · WorldWCR mostrano la classifica della categoria selezionata; la stagione 2027 è in attesa del via.</div></li>
+              <li><span class="fl-icon">📅</span><div><span class="hl">Calendario 2027</span> — Un unico calendario per tutte le categorie: il pallino colorato indica quali corrono in ogni round. Clicca su un round per aprire la scheda con data, circuito e scheda tecnica.</div></li>
+              <li><span class="fl-icon">🏁</span><div><span class="hl">Risultati</span> — Solo i risultati ufficiali delle gare disputate, con tab per categoria. Clicca su una gara per aprire la classifica completa in un pannello dedicato.</div></li>
+              <li><span class="fl-icon">📰</span><div><span class="hl">Archivio notizie</span> — La vista Notizie raccoglie l'archivio con filtri per categoria, affiancato dalla colonna "Ultime notizie" e dal pulsante "Mostra tutte le notizie".</div></li>
+            </ul>
+            <div class="tip"><strong>💡</strong> Le notizie del Mondiale Superbike sono consultabili anche dalla pagina <a class="internal-link" href="notizie.html">Notizie</a>, filtrando per il tab <span class="page-tag tag-wsbk">WSBK</span>.</div>
+          </div>
+        </section>
+
+        <section class="guide-section" id="bagger">
+          <div class="guide-section-header">
+            <div class="guide-icon" aria-hidden="true">🛣️</div>
+            <div>
+              <h2 class="guide-section-title">Bagger World Cup</h2>
+              <div class="guide-section-sub">bagger.html • La stagione inaugurale</div>
+            </div>
+          </div>
+          <div class="guide-body">
+            <p>La pagina del primo campionato mondiale dedicato alle Bagger Harley-Davidson, nato nel 2026 dentro i weekend MotoGP. La struttura ricalca quella della pagina World SBK — viste Classifiche, Calendario, Risultati e Notizie — con un protagonista assoluto: il Campione in carica.</p>
+            <ul class="feature-list">
+              <li><span class="fl-icon">🏆</span><div><span class="hl">Campione in carica</span> — La card di Archie McDonald, primo Campione della Bagger World Cup (202 punti, 2 vittorie, 9 podi su 12 gare): cliccala per aprire la scheda del Campione, clicca sulla foto per l'ingrandimento a schermo intero.</div></li>
+              <li><span class="fl-icon">🏍️</span><div><span class="hl">La serie</span> — Il box informativo riassume la formula: moto Harley-Davidson Grand American Touring, 6 round MotoGP nel 2026, due gare valide per punti per weekend (12 totali) e titolo assegnato ai piloti.</div></li>
+              <li><span class="fl-icon">📊</span><div><span class="hl">Classifica finale 2026</span> — La classifica della stagione inaugurale, con la stagione 2027 in attesa del via.</div></li>
+              <li><span class="fl-icon">📅</span><div><span class="hl">Calendario 2027</span> — Otto round da Austin a Portimão, sempre dentro i weekend MotoGP e con due gare valide per punti per weekend. Clicca su un round per la scheda con circuito e date.</div></li>
+              <li><span class="fl-icon">🏁</span><div><span class="hl">Risultati</span> — Solo i risultati ufficiali delle gare disputate: clicca su una gara per aprire la classifica completa con punti e distacchi.</div></li>
+              <li><span class="fl-icon">📰</span><div><span class="hl">Archivio notizie</span> — Le nove notizie della stagione 2026: dalla nascita della serie all'entry list, dal formato alle cronache gara per gara, fino al titolo di McDonald a Spielberg. In sidebar, la colonna "Ultime notizie".</div></li>
+            </ul>
+            <div class="tip"><strong>💡</strong> Le stesse notizie sono disponibili nella pagina <a class="internal-link" href="notizie.html">Notizie</a>, filtrando per il tab <span class="page-tag tag-bagger">Bagger Cup</span>.</div>
           </div>
         </section>
 
@@ -650,19 +732,21 @@
             <div class="guide-icon" aria-hidden="true">🏆</div>
             <div>
               <h2 class="guide-section-title">Classifiche Junior & Rookies</h2>
-              <div class="guide-section-sub">classificajrcrcc.html • I campioni del futuro</div>
+              <div class="guide-section-sub">classifica-jgprcc.html • I campioni del futuro</div>
             </div>
           </div>
           <div class="guide-body">
-            <p>Una pagina dedicata interamente ai giovani talenti delle serie propedeutiche. Qui trovi le classifiche aggiornate della <span class="hl">Red Bull MotoGP Rookies Cup</span> e del <span class="hl">FIM MotoJunior World Championship</span> (Moto2, Moto3 e Moto4).</p>
+            <p>Una pagina dedicata interamente ai giovani talenti delle serie propedeutiche: le classifiche della <span class="hl">Red Bull MotoGP Rookies Cup</span> e del <span class="hl">FIM MotoJunior World Championship</span> nelle classi Moto2, Moto3, Moto4 e Stock. La struttura ricalca quella delle pagine World SBK e Bagger (viste Classifiche · Calendario · Risultati · Notizie) ed è raggiungibile dal menu di navigazione come <span class="hl">Junior GP</span>, oltre che dal banner della Home.</p>
             <ul class="feature-list">
-              <li><span class="fl-icon">📑</span><div><span class="hl">Tab per categorie</span> — Passa facilmente tra Rookies Cup, JuniorGP Moto2, Moto3 e Moto4.</div></li>
+              <li><span class="fl-icon">📑</span><div><span class="hl">Tab per categorie</span> — Passa facilmente tra Rookies Cup, JuniorGP Moto2, Moto3, Moto4 e Stock.</div></li>
               <li><span class="fl-icon">🥇</span><div><span class="hl">Podio Dinamico</span> — Un podio grafico in cima alla pagina evidenzia i primi 3 classificati di ogni categoria con un effetto visivo accattivante.</div></li>
               <li><span class="fl-icon">📊</span><div><span class="hl">Barra di Progressione</span> — Mostra a che punto è la stagione per ogni campionato minore.</div></li>
               <li><span class="fl-icon">🔍</span><div><span class="hl">Ricerca Piloti</span> — Un campo di ricerca integrato per filtrare i piloti in tempo reale all'interno della tabella della categoria selezionata.</div></li>
               <li><span class="fl-icon">🏆</span><div><span class="hl">Campioni in Carica</span> — A destra delle classifiche, una sezione che mostra i vincitori del titolo dell'anno precedente.</div></li>
+              <li><span class="fl-icon">📅</span><div><span class="hl">Calendari 2027</span> — Due calendari separati, uno per il MotoJunior World Championship e uno per la Rookies Cup: clicca su un round per aprire la scheda con circuito, categorie in gara e scheda tecnica.</div></li>
+              <li><span class="fl-icon">📰</span><div><span class="hl">Archivio notizie</span> — La vista Notizie raccoglie le notizie dedicate a JuniorGP e Rookies Cup, con filtri per categoria e colonna "Ultime notizie".</div></li>
             </ul>
-            <div class="tip"><strong>💡</strong> Puoi aprire direttamente una categoria specifica aggiungendo l'hash all'URL (es. <kbd>classificajrcrcc.html#jgp_m4</kbd>).</div>
+            <div class="tip"><strong>💡</strong> Puoi aprire direttamente una categoria specifica aggiungendo l'hash all'URL (es. <kbd>classifica-jgprcc.html#jgp_m4</kbd>).</div>
           </div>
         </section>
 
@@ -687,6 +771,28 @@
               <li><span class="fl-icon">📊</span><div><span class="hl">Sistema Punteggio</span> — Un box laterale mostra sempre come vengono assegnati i punti (Gara e Sprint), con eventuali regole speciali (es. punteggi dimezzati per bandiere rosse).</div></li>
             </ul>
             <div class="tip"><strong>💡</strong> Puoi arrivare direttamente a un round specifico cliccando dal calendario o dalle card risultati nelle pagine di categoria. Se arrivi dalla Classifica, troverai un pulsante "Torna alla Classifica" per facilitare la navigazione.</div>
+          </div>
+        </section>
+
+        <section class="guide-section" id="valencia">
+          <div class="guide-section-header">
+            <div class="guide-icon" aria-hidden="true">⏱️</div>
+            <div>
+              <h2 class="guide-section-title">Test Valencia 2026</h2>
+              <div class="guide-section-sub">valencia-test-2026.html • Il primo test dell'era 2027</div>
+            </div>
+          </div>
+          <div class="guide-body">
+            <p>La pagina dedicata al primo test ufficiale della nuova era MotoGP: il 1° dicembre 2026, 22 piloti sul circuito Ricardo Tormo di Valencia con le nuove moto 850cc e le gomme Pirelli come fornitore unico, per iniziare a scrivere la stagione 2027. È raggiungibile dal menu di navigazione, dopo Risultati.</p>
+            <ul class="feature-list">
+              <li><span class="fl-icon">📋</span><div><span class="hl">Riepilogo dei test</span> — Sei card con i dati chiave della giornata: circuito, data, partecipanti, orario della sessione (10:00 – 17:00), moto 850cc a regolamento 2027 e gomme Pirelli.</div></li>
+              <li><span class="fl-icon">⏱️</span><div><span class="hl">Miglior tempo assoluto</span> — Il crono del pilota più veloce della sessione, evidenziato in cima alla pagina.</div></li>
+              <li><span class="fl-icon">📊</span><div><span class="hl">Classifica dei tempi</span> — I 22 piloti ordinati per miglior tempo sul giro, con barra di ricerca per nome o numero e filtro per team.</div></li>
+              <li><span class="fl-icon">👤</span><div><span class="hl">Scheda pilota</span> — Cliccando su un pilota si apre un pannello con i suoi tempi giro per giro e il grafico dell'andamento dei tempi sul giro.</div></li>
+              <li><span class="fl-icon">📰</span><div><span class="hl">Notizie del test</span> — La colonna dedicata raccoglie articoli e approfondimenti sull'evento, con la notizia in evidenza in cima.</div></li>
+              <li><span class="fl-icon">📈</span><div><span class="hl">Statistiche e grafici</span> — Le sezioni Statistiche team e Andamento dei tempi completano il quadro con i confronti tra squadre e i trend dei crono.</div></li>
+            </ul>
+            <div class="tip"><strong>💡</strong> Il tab <span class="page-tag tag-vt">Test Valencia</span> della pagina <a class="internal-link" href="notizie.html">Notizie</a> raccoglie tutti gli articoli pubblicati sull'evento.</div>
           </div>
         </section>
 
@@ -872,6 +978,7 @@
 <a href="https://www.instagram.com/moto2026mondiale?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==">📸 Instagram</a>
 <a href="https://youtube.com/@moto2026mondiale?si=xc7wpzdm3978Hj7m">▶️ YouTube</a>
 </div>
+</footer>
 
 <button aria-label="Torna in cima" id="scroll-top-btn">↑</button>
 
@@ -1022,7 +1129,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'classifica.html': 'Classifica', 'risultati.html': 'Risultati',
         'calendario.html': 'Calendario', 'stagione.html': 'Stagione','stats.html':'Statistiche',
         'prediction.html':'Prediction', 'albo_doro.html': "Albo d'oro", 'circuiti.html': 'Circuiti', 'guida.html': 'Guida', 
-        'relazione.html': 'Relazione', 'mercato.html': 'Mercato', 'in-memoria.html': 'In Memoria'
+        'relazione.html': 'Relazione', 'mercato.html': 'Mercato', 'in-memoria.html': 'In Memoria',
+        'worldsbk.html': 'World SBK', 'bagger.html': 'Bagger World Cup',
+        'classifica-jgprcc.html': 'Junior GP', 'valencia-test-2026.html': 'Test Valencia',
+        'notizie.html': 'Notizie'
       };
       var cur = (location.pathname.split('/').pop() || 'index.html');
       var curName = NAMES[cur] || cur;
