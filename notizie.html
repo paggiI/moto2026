@@ -25,6 +25,7 @@
   --gen:#16C416;
   --testV:#d43f3fd3;
   --wsbk:#a855f7;
+  --bagger:#14c898;
 }
 
 *,
@@ -837,7 +838,7 @@ footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1
   background:var(--gen);
   color:#111;
 }
-.cat-tab.active[data-cat="TestValencia"]{
+.cat-tab.active[data-cat="testV"]{
   background:var(--testV);
   color:#fff;
 }
@@ -845,6 +846,12 @@ footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1
   background:rgba(168,85,247,.2);
   color:var(--wsbk);
   border-color:var(--wsbk);
+}
+
+.cat-tab.active[data-cat="bagger"]{
+  background:rgba(20,200,152,.2);
+  color:var(--bagger);
+  border-color:var(--bagger);
 }
 
 /* ═══════════════════════════════════════════════
@@ -997,6 +1004,9 @@ footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1
 .bg-wsbk{
   background:linear-gradient(135deg,#1a0a2e 0%,#2d1247 30%,#4a1d7a 60%,#1f0a35 100%);
 }
+.bg-bagger{
+  background:linear-gradient(135deg,#06201a 0%,#0d3d2e 30%,#155a44 60%,#08201a 100%);
+}
 
 .news-card-full:hover .ncf-img-gen{
   transform:scale(1.03);
@@ -1082,6 +1092,11 @@ footer .socials { display: flex; justify-content: center; gap: 1.2rem; margin: 1
   background:rgba(168,85,247,.2);
   color:var(--wsbk);
   border:1px solid rgba(168,85,247,.3);
+}
+.tag-bagger{
+  background:rgba(20,200,152,.2);
+  color:var(--bagger);
+  border:1px solid rgba(20,200,152,.3);
 }
 .tag-breaking{
   background:var(--red)!important;color:#fff!important;border:1px solid var(--red)!important;
@@ -1968,6 +1983,9 @@ footer .socials a:hover{color:var(--red);text-shadow:0 0 8px rgba(232,0,29,.4)}
 [data-theme="light"] .tag-wsbk{background:rgba(168,85,247,.18);color:#9333ea}
 [data-theme="light"] .bg-wsbk{background:linear-gradient(135deg,#f3e8ff 0%,#e9d5ff 30%,#d8b4fe 60%,#ede9fe 100%)}
 [data-theme="light"] .cat-tab.active[data-cat="wsbk"]{background:rgba(168,85,247,.18);color:#9333ea}
+[data-theme="light"] .tag-bagger{background:rgba(20,200,152,.18);color:#0d8f6c}
+[data-theme="light"] .bg-bagger{background:linear-gradient(135deg,#e6fff6 0%,#ccf5e8 30%,#a5ecd8 60%,#eafaf4 100%)}
+[data-theme="light"] .cat-tab.active[data-cat="bagger"]{background:rgba(20,200,152,.18);color:#0d8f6c}
 [data-theme="light"] header{box-shadow:0 6px 24px rgba(232,0,29,.06),0 1px 0 rgba(232,0,29,.3) inset!important}
 [data-theme="light"] .page-hero{background:radial-gradient(900px 520px at 75% 20%,rgba(232,0,29,.10),transparent 55%),linear-gradient(135deg,#fff,#ffe8e8 60%,#fff0f0)!important}
 </style>
@@ -1977,8 +1995,8 @@ footer .socials a:hover{color:var(--red);text-shadow:0 0 8px rgba(232,0,29,.4)}
 <body>
 
 <!-- ═══════════════════════════════════════════════════════════
-     HEADER — ORDINE IDENTICO ALLO SCREENSHOT:
-     MOTO2026 | MotoGP Moto2 Moto3 Calendario Piloti Team
+     HEADER — ALLINEATO A index.html (WSBK+Bagger dopo Moto3, + Junior GP):
+     MOTO2026 | MotoGP Moto2 Moto3 World SBK Bagger World Cup Junior GP Calendario
      Classifica Risultati Stagione Prediction | MENU 🌙 PA ☰
 ═══════════════════════════════════════════════════════════ -->
 <header>
@@ -2020,6 +2038,7 @@ footer .socials a:hover{color:var(--red);text-shadow:0 0 8px rgba(232,0,29,.4)}
   <button class="cat-tab" data-cat="motomondiale" onclick="filterCat('motomondiale',this)">Motomondiale</button>
   <button class="cat-tab" data-cat="testV" onclick="filterCat('testvalencia',this)">Test Valencia</button>
   <button class="cat-tab" data-cat="wsbk" onclick="filterCat('wsbk',this)">WSBK</button>
+  <button class="cat-tab" data-cat="bagger" onclick="filterCat('bagger',this)">Bagger Cup</button>
 </div>
 
 <!-- NEWS GRID -->
@@ -2154,9 +2173,14 @@ footer .socials a:hover{color:var(--red);text-shadow:0 0 8px rgba(232,0,29,.4)}
   <img id="imageZoomSrc" src="" alt="Immagine ingrandita" onclick="event.stopPropagation()">
 </div>
 <script>
+
 // ══════════════════════════════════════
 //  DATABASE NOTIZIE
 // ══════════════════════════════════════
+//  ⚠️ QUI DENTRO LE PARENTESI QUADRE: incolla il TUO allNews (le notizie
+//  che avevi già in questo file) nel punto segnalato qui sotto.
+//  Le 9 notizie Bagger World Cup importate dall'archivio di bagger.html
+//  sono già in fondo al blocco: NON duplicarle quando incolli.
 // ══════════════════════════════════════
 const allNews=[
 {cat:'Motomondiale',tagCls:'tag-gen',title:'DIOGO MOREIRA COINVOLTO IN UN INCIDENTE A LLEIDA: MULTA E RITIRO DI 4 PUNTI DALLA PATENTE!',excerpt:'Disavventura per Diogo Moreira, campione del mondo Moto2 2025 e attuale pilota MotoGP, coinvolto in un incidente stradale a Lleida, in Spagna, durante la serata della Vigilia di Natale. Intorno alle 20:53 del 24 dicembre, il brasiliano avrebbe perso il controllo della propria vettura lungo la Rambla d’Aragó, finendo contro almeno sei automobili parcheggiate nei pressi di via Bisbe Messeguer. Sul posto è intervenuta la Guardia Urbana, che ha sottoposto il pilota a un controllo alcolemico risultato positivo, con un valore superiore a 0,25 e inferiore a 0,40 mg/l. Secondo le ricostruzioni della stampa spagnola, Moreira rischia una sanzione amministrativa di 500 euro e la perdita di quattro punti dalla patente. Fortunatamente non si registrano feriti: il pilota sarebbe uscito illeso dall’incidente e le vetture coinvolte erano parcheggiate e senza occupanti. L’episodio ha richiesto l’intervento delle forze dell’ordine, dei vigili del fuoco e dei soccorsi sanitari, oltre a una temporanea interruzione del traffico nella zona. Una vicenda che coinvolge uno dei giovani protagonisti del Motomondiale, reduce dalla conquista del titolo Moto2 e dal debutto nella classe regina.',date:'27 dic 2026',author:'Redazione',meta:'27 dic 2026 · Redazione',body:'Disavventura per Diogo Moreira durante le festività natalizie. Il pilota brasiliano, campione del mondo Moto2 2025 e attualmente impegnato in MotoGP, è stato coinvolto in un incidente stradale a Lleida, in Spagna, nella serata della Vigilia di Natale. La vicenda è stata riportata dai media spagnoli, che hanno ricostruito la dinamica dell’accaduto e il successivo intervento della Guardia Urbana.<br><br><strong>L’INCIDENTE NEL CENTRO DI LLEIDA: COINVOLTE ALMENO SEI AUTOMOBILI</strong><br><br>L’incidente si è verificato giovedì 24 dicembre, intorno alle 20:53, lungo la Rambla d’Aragó, all’altezza di via Bisbe Messeguer. Secondo quanto riportato dal quotidiano locale Segre, Moreira avrebbe perso il controllo della propria vettura, andando a urtare almeno sei automobili parcheggiate lungo la strada.<br><br>L’impatto ha provocato diversi danni materiali e richiesto l’intervento delle autorità. Sul posto sono arrivate alcune pattuglie della Guardia Urbana, due squadre dei vigili del fuoco e i servizi di emergenza sanitaria.<br><br>Fortunatamente, le conseguenze non sono state gravi dal punto di vista fisico. Il pilota brasiliano sarebbe rimasto illeso e anche le altre vetture coinvolte erano vuote al momento dell’impatto. Non risultano quindi feriti, nonostante il numero di automobili interessate dall’incidente.<br><br><strong>CONTROLLO ALCOLEMICO POSITIVO: RISCHIA 500 EURO DI MULTA</strong><br><br>Uno degli aspetti più delicati della vicenda riguarda il successivo controllo effettuato dalla Guardia Urbana. Secondo le informazioni diffuse dalla stampa spagnola, il test alcolemico avrebbe rilevato un valore superiore a 0,25 mg/l e inferiore a 0,40 mg/l di aria espirata.<br><br>Per questo motivo, nei confronti di Moreira sarebbe stata elevata una denuncia amministrativa. La sanzione prevista, secondo quanto riportato da Segre e ripreso da Cadena SER e AS, sarebbe di 500 euro, accompagnata dalla decurtazione di quattro punti dalla patente di guida.<br><br>Non si tratterebbe quindi di un procedimento penale per un reato contro la sicurezza stradale, ma di una contestazione amministrativa legata al superamento del limite previsto.<br><br><strong>TRAFFICO BLOCCATO E INTERVENTO DEI SOCCORSI</strong><br><br>L’incidente ha avuto conseguenze anche sulla circolazione stradale nella zona interessata. La Guardia Urbana ha infatti provveduto a interrompere temporaneamente il traffico a partire da plaça Ricard Viñes, gestendo la viabilità durante le operazioni di soccorso e la rimozione delle conseguenze dell’impatto.<br><br>La presenza di diverse vetture danneggiate ha richiesto un intervento coordinato delle autorità, dei vigili del fuoco e del personale sanitario. Una situazione che ha attirato lattenzione nella serata della Vigilia di Natale, in una zona centrale della città catalana.<br><br><strong>CHI È DIOGO MOREIRA: DAL TITOLO MOTO2 AL DEBUTTO IN MOTOGP</strong><br><br>La vicenda riguarda uno dei giovani talenti più interessanti del motociclismo internazionale. Moreira si è messo in evidenza nelle categorie minori, riuscendo a conquistare il titolo mondiale Moto2 nel 2025 e diventando il primo pilota brasiliano a riuscire nell’impresa.<br><br>Il successo nella categoria intermedia gli ha aperto le porte della MotoGP, dove ha debuttato con il team Pro Honda LCR. Nella sua prima stagione nella classe regina ha raccolto 82 punti, ottenendo come miglior risultato un sesto posto in gara e chiudendo il campionato al quindicesimo posto.<br><br>Un percorso di crescita importante per il brasiliano, che rappresenta uno dei nomi da seguire in vista delle prossime stagioni del Motomondiale.<br><br><strong>UNA VICENDA CHE FA DISCUTERE</strong><br><br>L’incidente di Lleida è destinato a far parlare, soprattutto considerando la notorietà raggiunta da Moreira dopo la conquista del titolo mondiale e il suo ingresso nella classe regina.<br><br>Al momento le informazioni disponibili provengono dalle ricostruzioni dei media spagnoli, in particolare dal quotidiano Segre. La notizia riguarda una contestazione amministrativa e le conseguenze economiche e sulla patente che ne deriverebbero.<br><br>La buona notizia è che non ci sono stati feriti. Resta però una vicenda delicata per il giovane pilota brasiliano, che si ritrova al centro dell’attenzione per un episodio lontano dalle competizioni e dalle piste del Motomondiale.',img:'https://storage.googleapis.com/fp-media/1/2026/12/GettyImages-2307655314.jpg'},
@@ -2507,9 +2531,9 @@ const allNews=[
 // ══════════════════════════════════════
 //  NORMALIZZAZIONE DATI
 // ══════════════════════════════════════
-const catMap={'MotoGP':'motogp','Moto2':'moto2','Moto3':'moto3','RedBullRookiesCup':'redbullrookiescup','JuniorGP':'juniorgp','Motomondiale':'motomondiale','TestValencia':'testvalencia','WSBK':'wsbk',};
-const tagMap={'motogp':'MotoGP','moto2':'Moto2','moto3':'Moto3','redbullrookiescup':'RBR Cup','juniorgp':'JuniorGP','testvalencia':'TestValencia','wsbk':'WSBK'};
-const iconMap={'motogp':'🔴','moto2':'🟡','moto3':'🔵','redbullrookiescup':'🟣','juniorgp':'🟢','motomondiale':'🏍️','testvalencia':'🧪','wsbk':'🟪'};
+const catMap={'MotoGP':'motogp','Moto2':'moto2','Moto3':'moto3','RedBullRookiesCup':'redbullrookiescup','JuniorGP':'juniorgp','Motomondiale':'motomondiale','TestValencia':'testvalencia','WSBK':'wsbk','Bagger':'bagger',};
+const tagMap={'motogp':'MotoGP','moto2':'Moto2','moto3':'Moto3','redbullrookiescup':'RBR Cup','juniorgp':'JuniorGP','testvalencia':'TestValencia','wsbk':'WSBK','bagger':'Bagger'};
+const iconMap={'motogp':'🔴','moto2':'🟡','moto3':'🔵','redbullrookiescup':'🟣','juniorgp':'🟢','motomondiale':'🏍️','testvalencia':'🧪','wsbk':'🟪','bagger':'🦅'};
 
 allNews.forEach(n=>{
   n.cat=catMap[n.cat]||n.cat.toLowerCase();
@@ -2529,8 +2553,8 @@ allNews.forEach(function(news, index) {
 // ══════════════════════════════════════
 //  MAPPE CATEGORIE (chiavi lowercase = n.cat normalizzato — FIX bug lookup)
 // ══════════════════════════════════════
-var catIcons = {'motogp':'🏍️','moto2':'🏁','moto3':'🛵','juniorgp':'🟢','redbullrookiescup':'🔴','motomondiale':'⚡','testvalencia':'🧪','wsbk':'🟣'};
-var catBgClass = {'motogp':'bg-motogp','moto2':'bg-moto2','moto3':'bg-moto3','juniorgp':'bg-juniorgp','redbullrookiescup':'bg-redbullrookiescup','motomondiale':'bg-motomondiale','testvalencia':'bg-testValencia','wsbk':'bg-wsbk'};
+var catIcons = {'motogp':'🏍️','moto2':'🏁','moto3':'🛵','juniorgp':'🟢','redbullrookiescup':'🔴','motomondiale':'⚡','testvalencia':'🧪','wsbk':'🟣','bagger':'🦅'};
+var catBgClass = {'motogp':'bg-motogp','moto2':'bg-moto2','moto3':'bg-moto3','juniorgp':'bg-juniorgp','redbullrookiescup':'bg-redbullrookiescup','motomondiale':'bg-motomondiale','testvalencia':'bg-testValencia','wsbk':'bg-wsbk','bagger':'bg-bagger'};
 
 // ══════════════════════════════════════
 //  GENERA MINIATURA
@@ -2801,6 +2825,7 @@ function closeImageZoom() {
   audio.addEventListener('play', function(){
     playBtn.textContent = '⏸';
   });
+
   audio.addEventListener('pause', function(){
     playBtn.textContent = '▶';
   });
@@ -2828,8 +2853,8 @@ function toggleTheme() {
   if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
 }
 initTheme();
-updateAuthUI();
-renderCards();
+if (typeof updateAuthUI === 'function') updateAuthUI();  // auth.js è caricato a fine pagina: qui non esiste ancora
+if (typeof renderCards === 'function') renderCards();    // in notizie.html non è definita (residuo di index)
 </script>
 <script>
 // Inizializza Supabase autonomamente
