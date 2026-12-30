@@ -1260,72 +1260,73 @@ const s = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // 'correct' parte da 0. (0 = prima opzione, 1 = seconda, ecc.)
 // =======================================================
 
+
 const QUIZ_QUESTIONS = [
   // MOTOGP
   {
-    id: 'valencia_mgp_q1',
-    question: 'In quale circuito si disputa il GP di Valencia 2026?',
-    options: ['Circuit de Barcelona-Catalunya', 'Circuit Ricardo Tormo', 'MotorLand Aragón', 'Circuito di Jerez'],
+    id: 'thailandia_2027_mgp_q1',
+    question: 'In quale circuito si disputa il GP di Thailandia 2027?',
+    options: ['Circuito di Sepang', 'Chang International Circuit', 'Circuito di Motegi', 'Circuito di Jerez'],
     correct: 1
   },
   {
-    id: 'valencia_mgp_q2',
-    question: 'Quale pilota si è laureato Campione del Mondo MotoGP 2026?',
-    options: ['Jorge Martín', 'Marco Bezzecchi', 'Marc Márquez', 'Pedro Acosta'],
+    id: 'thailandia_2027_mgp_q2',
+    question: 'In quale città si trova il circuito che ospita il GP di Thailandia?',
+    options: ['Bangkok', 'Phuket', 'Buriram', 'Pattaya'],
     correct: 2
   },
   {
-    id: 'valencia_mgp_q3',
-    question: 'Con quale costruttore corre Marc Márquez nel 2026?',
-    options: ['Aprilia', 'KTM', 'Honda', 'Ducati'],
-    correct: 3
+    id: 'thailandia_2027_mgp_q3',
+    question: 'Quale casa motociclistica ha vinto il primo GP MotoGP disputato in Thailandia nel 2018?',
+    options: ['Honda', 'Yamaha', 'Ducati', 'Suzuki'],
+    correct: 2
   },
   {
-    id: 'valencia_mgp_q4',
-    question: 'In quale giorno si disputa la Sprint MotoGP a Valencia?',
+    id: 'thailandia_2027_mgp_q4',
+    question: 'In quale giorno si disputa normalmente la Sprint MotoGP?',
     options: ['Venerdì', 'Sabato', 'Domenica', 'Giovedì'],
     correct: 1
   },
   {
-    id: 'valencia_mgp_q5',
-    question: 'Quanti giri sono previsti per la gara MotoGP a Valencia?',
-    options: ['20', '22', '25', '27'],
-    correct: 3
-  },
-  {
-    id: 'valencia_mgp_q6',
-    question: 'Quale pilota ha vinto la Sprint MotoGP di Valencia nel 2025?',
-    options: ['Pedro Acosta', 'Álex Márquez', 'Marco Bezzecchi', 'Marc Márquez'],
-    correct: 1
-  },
-  {
-    id: 'valencia_mgp_q7',
-    question: 'Quale pilota ha conquistato il titolo MotoGP 2026 prima dell\'ultimo GP di Valencia?',
-    options: ['Francesco Bagnaia', 'Marc Márquez', 'Jorge Martín', 'Fabio Quartararo'],
-    correct: 1
-  },
-  {
-    id: 'valencia_mgp_q8',
-    question: 'Quale pilota ha vinto il GP del Portogallo 2026, prima dell\'appuntamento di Valencia?',
-    options: ['Marc Márquez', 'Jorge Martín', 'Marco Bezzecchi', 'Pedro Acosta'],
+    id: 'thailandia_2027_mgp_q5',
+    question: 'Quanti giri sono previsti per la gara MotoGP a Buriram?',
+    options: ['20', '22', '26', '28'],
     correct: 2
   },
   {
-    id: 'valencia_mgp_q9',
-    question: 'Quanto misura il rettilineo più lungo del Circuit Ricardo Tormo?',
-    options: ['650 metri', '750 metri', '876 metri', '1.068 metri'],
-    correct: 2
-  },
-  {
-    id: 'valencia_mgp_q10',
-    question: 'Quale pilota ha vinto la Sprint di Valencia nel 2025 davanti a Pedro Acosta?',
-    options: ['Álex Márquez', 'Francesco Bagnaia', 'Fabio Di Giannantonio', 'Marc Márquez'],
+    id: 'thailandia_2027_mgp_q6',
+    question: 'Quale pilota ha vinto il primo GP MotoGP in Thailandia nel 2018?',
+    options: ['Marc Márquez', 'Andrea Dovizioso', 'Valentino Rossi', 'Jorge Lorenzo'],
     correct: 0
+  },
+  {
+    id: 'thailandia_2027_mgp_q7',
+    question: 'Quale pilota ha conquistato più vittorie nella MotoGP in Thailandia fino al 2025?',
+    options: ['Fabio Quartararo', 'Marc Márquez', 'Francesco Bagnaia', 'Andrea Dovizioso'],
+    correct: 1
+  },
+  {
+    id: 'thailandia_2027_mgp_q8',
+    question: 'Quale caratteristica climatica rende particolarmente impegnativo il GP di Thailandia?',
+    options: ['Freddo intenso', 'Neve', 'Caldo e umidità', 'Vento gelido'],
+    correct: 2
+  },
+  {
+    id: 'thailandia_2027_mgp_q9',
+    question: 'Quanto misura il rettilineo più lungo del Chang International Circuit?',
+    options: ['650 metri', '800 metri', '1.000 metri', '1.200 metri'],
+    correct: 2
+  },
+  {
+    id: 'thailandia_2027_mgp_q10',
+    question: 'In quale anno la MotoGP ha debuttato sul circuito di Buriram?',
+    options: ['2015', '2016', '2017', '2018'],
+    correct: 3
   },
 
   // MOTO2
   {
-    id: 'valencia_moto2_q1',
+    id: 'thailandia_2027_moto2_q1',
     question: 'Quale motore viene utilizzato da tutti i piloti della Moto2?',
     options: [
       'Honda 600 cc',
@@ -1336,72 +1337,45 @@ const QUIZ_QUESTIONS = [
     correct: 1
   },
   {
-    id: 'valencia_moto2_q2',
+    id: 'thailandia_2027_moto2_q2',
     question: 'Quale categoria rappresenta la classe intermedia del Motomondiale?',
     options: ['Moto3', 'Moto2', 'MotoGP', 'Superbike'],
     correct: 1
   },
   {
-    id: 'valencia_moto2_q3',
-    question: 'Quanti giri sono previsti per la gara Moto2 a Valencia?',
-    options: ['18', '20', '22', '27'],
+    id: 'thailandia_2027_moto2_q3',
+    question: 'Quanti giri sono previsti per la gara Moto2 a Buriram?',
+    options: ['18', '20', '22', '26'],
     correct: 2
   },
   {
-    id: 'valencia_moto2_q4',
-    question: 'Quale pilota è al comando della classifica mondiale Moto2 prima del GP di Valencia 2026?',
-    options: [
-      'Izan Guevara',
-      'Manuel González',
-      'Daniel Holgado',
-      'Senna Agius'
-    ],
+    id: 'thailandia_2027_moto2_q4',
+    question: 'Quanti chilometri misura complessivamente una gara Moto2 a Buriram?',
+    options: ['86,53 km', '100,19 km', '118,4 km', '95,50 km'],
     correct: 1
   },
   {
-    id: 'valencia_moto2_q5',
-    question: 'Quale pilota ha conquistato la sua prima vittoria in Moto2 nel GP del Portogallo 2026?',
-    options: [
-      'Alonso López',
-      'Senna Agius',
-      'Daniel Muñoz',
-      'Ivan Ortolá'
-    ],
-    correct: 2
+    id: 'thailandia_2027_moto2_q5',
+    question: 'Quale azienda fornisce i motori della Moto2?',
+    options: ['KTM', 'Triumph', 'Ducati', 'Aprilia'],
+    correct: 1
   },
   {
-    id: 'valencia_moto2_q6',
-    question: 'In quale giorno si disputa la gara Moto2 a Valencia?',
+    id: 'thailandia_2027_moto2_q6',
+    question: 'In quale giorno si disputa normalmente la gara Moto2?',
     options: ['Venerdì', 'Sabato', 'Domenica', 'Giovedì'],
     correct: 2
   },
 
   // MOTO3
   {
-    id: 'valencia_moto3_q1',
+    id: 'thailandia_2027_moto3_q1',
     question: 'Quale cilindrata utilizzano le moto della categoria Moto3?',
     options: ['125 cc', '250 cc', '600 cc', '765 cc'],
     correct: 1
   },
   {
-    id: 'valencia_moto3_q2',
-    question: 'Quale pilota ha conquistato il titolo mondiale Moto3 2026?',
-    options: [
-      'David Almansa',
-      'Álvaro Carpe',
-      'Máximo Quiles',
-      'Brian Uriarte'
-    ],
-    correct: 2
-  },
-  {
-    id: 'valencia_moto3_q3',
-    question: 'Quanti giri sono previsti per la gara Moto3 a Valencia?',
-    options: ['18', '20', '22', '27'],
-    correct: 1
-  },
-  {
-    id: 'valencia_moto3_q4',
+    id: 'thailandia_2027_moto3_q2',
     question: 'Quale caratteristica tecnica hanno i motori della Moto3?',
     options: [
       'Sono bicilindrici',
@@ -1412,54 +1386,62 @@ const QUIZ_QUESTIONS = [
     correct: 1
   },
   {
-    id: 'valencia_moto3_q5',
+    id: 'thailandia_2027_moto3_q3',
+    question: 'Quanti giri sono previsti per la gara Moto3 a Buriram?',
+    options: ['15', '19', '22', '26'],
+    correct: 1
+  },
+  {
+    id: 'thailandia_2027_moto3_q4',
+    question: 'Quanti chilometri misura complessivamente la gara Moto3 a Buriram?',
+    options: ['75,5 km', '80,1 km', '86,53 km', '100,19 km'],
+    correct: 2
+  },
+  {
+    id: 'thailandia_2027_moto3_q5',
     question: 'Quale categoria disputa normalmente la prima gara della domenica?',
     options: ['MotoGP', 'Moto2', 'Moto3', 'Superbike'],
     correct: 2
   },
   {
-    id: 'valencia_moto3_q6',
-    question: 'Quanti chilometri misura complessivamente la gara Moto3 a Valencia?',
-    options: ['75,5 km', '80,1 km', '88,11 km', '108,14 km'],
+    id: 'thailandia_2027_moto3_q6',
+    question: 'Qual è la cilindrata massima prevista per i motori Moto3?',
+    options: ['125 cc', '250 cc', '300 cc', '400 cc'],
     correct: 1
   },
 
   // CURIOSITÀ SUL CIRCUITO
   {
-    id: 'valencia_extra_q1',
-    question: 'Qual è la lunghezza del Circuit Ricardo Tormo?',
-    options: ['3,25 km', '3,75 km', '4,01 km', '4,80 km'],
+    id: 'thailandia_2027_extra_q1',
+    question: 'Qual è la lunghezza del Chang International Circuit?',
+    options: ['3,25 km', '3,75 km', '4,554 km', '4,80 km'],
     correct: 2
   },
   {
-    id: 'valencia_extra_q2',
-    question: 'In quale anno è stato inaugurato il Circuit Ricardo Tormo?',
-    options: ['1996', '1998', '1999', '2001'],
-    correct: 2
-  },
-  {
-    id: 'valencia_extra_q3',
-    question: 'In quale direzione si percorre il Circuit Ricardo Tormo?',
-    options: [
-      'In senso orario',
-      'In senso antiorario',
-      'Alternando i due sensi',
-      'Dipende dalla categoria'
-    ],
+    id: 'thailandia_2027_extra_q2',
+    question: 'In quale anno è stato inaugurato il Chang International Circuit?',
+    options: ['2012', '2014', '2016', '2018'],
     correct: 1
   },
   {
-    id: 'valencia_extra_q4',
-    question: 'Qual è una delle caratteristiche più particolari delle tribune del circuito?',
+    id: 'thailandia_2027_extra_q3',
+    question: 'Quante curve presenta il circuito di Buriram?',
+    options: ['10', '11', '12', '14'],
+    correct: 2
+  },
+  {
+    id: 'thailandia_2027_extra_q4',
+    question: 'Quante curve a destra e a sinistra presenta il circuito?',
     options: [
-      'Permettono di vedere praticamente tutto il tracciato',
-      'Sono presenti solo sul rettilineo principale',
-      'Possono ospitare al massimo 20.000 spettatori',
-      'Sono tutte situate all’esterno del circuito'
+      '6 a destra e 6 a sinistra',
+      '7 a destra e 5 a sinistra',
+      '5 a destra e 7 a sinistra',
+      '8 a destra e 4 a sinistra'
     ],
-    correct: 0
+    correct: 1
   }
 ];
+
 
 
 

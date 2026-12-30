@@ -840,372 +840,407 @@
 <!-- TABS -->
 <div class="class-tabs">
 <button class="class-tab active-gp" onclick="switchTab('motogp',this)">🔴 MotoGP — 11 team</button>
-<button class="class-tab" onclick="switchTab('moto2',this)">🟡 Moto2 — 14 team</button>
+<button class="class-tab" onclick="switchTab('moto2',this)">🟡 Moto2 — 13 team</button>
 <button class="class-tab" onclick="switchTab('moto3',this)">🔵 Moto3 — 13 team</button>
 </div>
 
 <!-- ═══════════ MOTOGP ═══════════ -->
 <div class="class-panel active" id="panel-motogp">
   <div class="team-layout-flex">
-    
+
     <!-- COLONNA SINISTRA -->
     <div class="team-content-col">
       <div class="search-bar">
-      <input id="search-motogp" oninput="filterCards(this.value,'motogp')" placeholder="🔍 Cerca team..." type="text"/>
+        <input id="search-motogp" oninput="filterCards(this.value,'motogp')" placeholder="🔍 Cerca team..." type="text"/>
       </div>
+
       <div class="teams-grid" id="grid-motogp">
-      <!-- DUCATI LENOVO -->
-      <div class="team-card c-ducati" data-search="ducati lenovo bagnaia marc marquez factory">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(232,0,29,.12);">🔴</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Ducati Lenovo Team</div>
-      <div class="team-base">📍 Bologna, Italia  |  🏭 Borgo Panigale</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">La scuderia ufficiale Ducati, nata nel 2003 in partnership con Marlboro e poi con Lenovo dal 2021. Il team factory ha conquistato 4 titoli costruttori negli ultimi 5 anni (2021–2022; 2024–2025) e ha prodotto e confermato campioni come Bagnaia e Marc Márquez. Nella stagione 2026 schiera la coppia più attesa: il campione in carica Marc Márquez e l'eterno Pecco Bagnaia, in cerca di riscatto.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">23</div><div class="team-stat-lbl">Anni in MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">7</div><div class="team-stat-lbl">Titoli costrutt.</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">160+</div><div class="team-stat-lbl">Vittorie GP</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Ducati Desmosedici GP26</div>
-      <div class="team-moto-detail">V4 90° · ~290 CV · ~157 kg · 6 marce · Telaio carbonio</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">63</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=francesco_bagnaia" class="team-rider-name" style="text-decoration:none; color:inherit;">Francesco Bagnaia</a><div class="team-rider-note">🏆 MOTO 2 2018 - MOTO GP 2022-2023</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">93</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=marc_marquez" class="team-rider-name" style="text-decoration:none; color:inherit;">Marc Márquez</a><div class="team-rider-note">🏆 MOTO 3 2010 - MOTO 2 2012 - MOTO GP 2013-2014-2016-2017-2018-2019-2025-2026</div></div>
-      </div>
-      </div>
-      </div>
-      <!-- GRESINI -->
-      <div class="team-card c-ducati" data-search="gresini alex marquez aldeguer ducati">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(232,0,29,.12);">🔵</div>
-      <div class="team-header-info">
-      <div class="team-name-main">BK8 Gresini Racing MotoGP</div>
-      <div class="team-base">📍 Faenza, Italia  |  Team satellite Ducati</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Fondato dal compianto Fausto Gresini nel 2002, il team ha conosciuto una seconda giovinezza dal 2022 come squadra satellite Ducati. Proprio con Gresini, Álex Márquez ha ottenuto le sue prime vittorie in MotoGP (Jerez 2025 e 2026), diventando uno dei piloti più in forma del campionato. Aldeguer, giovane promessa spagnola, completa la formazione.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">22</div><div class="team-stat-lbl">Anni in MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">15+</div><div class="team-stat-lbl">Vittorie GP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">2</div><div class="team-stat-lbl">Titoli Moto2</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Ducati Desmosedici GP25 [Aldeguer] GP26 [A.Marquez]</div>
-      <div class="team-moto-detail">V4 90° · ~288 CV · Specifiche 2025 (concessione satellite)</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">73</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=alex_marquez" class="team-rider-name" style="text-decoration:none; color:inherit;">Álex Márquez</a><div class="team-rider-note">🏆 MOTO 3 2014 - MOTO 2 2019</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">54</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=fermin_aldeguer" class="team-rider-name" style="text-decoration:none; color:inherit;">Fermín Aldeguer</a><div class="team-rider-note"></div></div>
-      </div>
-      </div>
-      </div>
-      <!-- VR46 -->
-      <div class="team-card c-ducati" data-search="vr46 valentino rossi morbidelli di giannantonio pertamina enduro ducati">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(255,215,0,.12);">⭐</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Pertamina Enduro VR46</div>
-      <div class="team-base">📍 Tavullia, Italia  |  Team di Valentino Rossi</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Il team di Valentino Rossi, nato nel 2021, ha rapidamente scalato la classifica fino a diventare una delle squadre satellite più competitive del paddock. Di Giannantonio è uno dei piloti più regolari del 2026, con podi già all'attivo. Morbidelli, veterano della categoria, porta esperienza e lavoro tecnico prezioso alla squadra di Tavullia.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:gold;">5</div><div class="team-stat-lbl">Anni in MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:gold;">10+</div><div class="team-stat-lbl">Podi 2026</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:gold;">46</div><div class="team-stat-lbl">Il numero del Boss</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Ducati Desmosedici GP25 [Morbidelli] GP26 [Di Giannantonio]</div>
-      <div class="team-moto-detail">V4 90° · ~288 CV · Livrea giallo-nera iconica</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">49</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=fabio_di_giannantonio" class="team-rider-name" style="text-decoration:none; color:inherit;">Fabio Di Giannantonio</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">21</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=franco_morbidelli" class="team-rider-name" style="text-decoration:none; color:inherit;">Franco Morbidelli</a></div>
-      </div>
-      </div>
-      </div>
+
       <!-- APRILIA RACING -->
-      <div class="team-card c-aprilia" data-search="aprilia racing martin bezzecchi rs-gp26 noale">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,163,224,.12);">🔷</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Aprilia Racing</div>
-      <div class="team-base">📍 Noale, Italia  |  Costruttore italiano</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Il grande ritorno di Aprilia ai vertici del Motomondiale è uno dei capitoli più belli degli anni 2020. Dal titolo di Aleix Espargaró nel 2022 in poi, la scuderia di Noale è diventata una potenza. Nel 2026, con Martín e Bezzecchi — due ex campioni del mondo — vanta la coppia piloti più stellare del campionato. Bezzecchi guida la classifica del 2026.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">30+</div><div class="team-stat-lbl">Anni in GP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">1</div><div class="team-stat-lbl">Titolo piloti</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">20+</div><div class="team-stat-lbl">Vittorie GP</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Aprilia RS-GP26</div>
-      <div class="team-moto-detail">V4 65° · ~285 CV · Aerodinamica estrema · Telaio alluminio</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">89</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=jorge_martin" class="team-rider-name" style="text-decoration:none; color:inherit;">Jorge Martín</a><div class="team-rider-note">🏆 MOTO 3 2018 - MOTO GP 2024</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">72</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=marco_bezzecchi" class="team-rider-name" style="text-decoration:none; color:inherit;">Marco Bezzecchi</a></div>
-      </div>
-      </div>
-      </div>
-      <!-- TRACKHOUSE -->
-      <div class="team-card c-aprilia" data-search="trackhouse aprilia raul fernandez ai ogura satellite">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,163,224,.12);">🎯</div>
-      <div class="team-header-info">
-      <div class="team-name-main">SuperFile Trackhouse MotoGP Team</div>
-      <div class="team-base">📍 USA/Europa  |  Team satellite Aprilia</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Nata nel 2024 dalle ceneri del team RNF, Trackhouse è la scommessa americana nel Motomondiale. Co-proprietario di una squadra NASCAR, Justin Marks ha portato un'identità nuova al paddock. Ai Ogura, giovane talento giapponese, è già uno dei rivelatori della stagione — primo podio in MotoGP a Le Mans 2026 per lui. Raúl Fernández completa il duo.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">2</div><div class="team-stat-lbl">Anni come Trackhouse</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">1</div><div class="team-stat-lbl">Podio 2026</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">USA</div><div class="team-stat-lbl">Origine</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Aprilia RS-GP26</div>
-      <div class="team-moto-detail">V4 65° · Specifiche 2026 (team satellite)</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">25</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=raul_fernandez" class="team-rider-name" style="text-decoration:none; color:inherit;">Raúl Fernández</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">79</div><div class="team-rider-flag">🇯🇵</div><a href="pilota.html?id=ai_ogura" class="team-rider-name" style="text-decoration:none; color:inherit;">Ai Ogura</a><div class="team-rider-note">🏆 MOTO 2 2024</div></div>
-      </div>
-      </div>
-      </div>
-      <!-- RED BULL KTM FACTORY -->
-      <div class="team-card c-ktm" data-search="ktm factory red bull binder acosta rc16 austria">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,127,0,.12);">🟠</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Red Bull KTM Factory Racing</div>
-      <div class="team-base">📍 Mattighofen, Austria  |  Costruttore austriaco</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">KTM è entrata in MotoGP nel 2017 con la RC16, un progetto ambizioso costruito da zero. Il marchio arancione ha trovato la sua prima vittoria con Miguel Oliveira nel 2020 e da allora è cresciuto costantemente. Brad Binder è il pilota simbolo di questa era, mentre Pedro Acosta — il giovane fenomeno spagnolo — porta entusiasmo e talento puro in abbondanza.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">9</div><div class="team-stat-lbl">Anni in MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">20+</div><div class="team-stat-lbl">Vittorie GP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">1</div><div class="team-stat-lbl">Titolo costrutt.</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">KTM RC16 2026</div>
-      <div class="team-moto-detail">V4 75° · ~285 CV · Sospensioni WP · Telaio tubolare in acciaio</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">33</div><div class="team-rider-flag">🇿🇦</div><a href="pilota.html?id=brad_binder" class="team-rider-name" style="text-decoration:none; color:inherit;">Brad Binder</a><div class="team-rider-note">🏆 MOTO 3 2016</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">37</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=pedro_acosta" class="team-rider-name" style="text-decoration:none; color:inherit;">Pedro Acosta</a><div class="team-rider-note">🏆 MOTO 3 2021 - MOTO 2 2023</div></div>
-      </div>
-      </div>
-      </div>
-      <!-- KTM TECH3 -->
-      <div class="team-card c-ktm" data-search="ktm tech3 bastianini vinales folger satellite">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,127,0,.12);">🔶</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Red Bull KTM Tech3</div>
-      <div class="team-base">📍 Bormes-les-Mimosas, Francia  |  Team satellite KTM</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Uno dei team più storici del paddock (fondato nel 1996), Tech3 è passato a KTM nel 2019 dopo anni di glorie con Yamaha. Enea Bastianini porta il numero 23 con la missione di ritrovare la continuità che lo caratterizzava in Ducati. Vinales, infortunato, viene sostituito provvisoriamente da Jonas Folger, veterano tedesco.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">28</div><div class="team-stat-lbl">Anni in MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">20+</div><div class="team-stat-lbl">Vittorie con Yamaha</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">FRA</div><div class="team-stat-lbl">Nazione</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">KTM RC16 (spec. 2026)</div>
-      <div class="team-moto-detail">V4 75° · Pacchetto satellite 2026</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">23</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=enea_bastianini" class="team-rider-name" style="text-decoration:none; color:inherit;">Enea Bastianini</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">12</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=maverick_vinales" class="team-rider-name" style="text-decoration:none; color:inherit;">Maverick Viñales</a><div class="team-rider-note">🏆 MOTO 3 2013</div></div>
-      </div>
-      </div>
-      </div>
-      <!-- YAMAHA FACTORY -->
-      <div class="team-card c-yamaha" data-search="yamaha monster energy quartararo rins yzr-m1 iwata">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,51,153,.12);">🔵</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Monster Energy Yamaha MotoGP</div>
-      <div class="team-base">📍 Iwata, Giappone  |  Costruttore giapponese</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Yamaha è il costruttore con la storia più lunga nel Motomondiale, attivo ininterrottamente dal 1973. Il periodo d'oro con Valentino Rossi (4 titoli) e Jorge Lorenzo (3) ha fatto epoca. Dopo anni di gloria, sta vivendo periodi di difficoltà, complice anche il passaggio dal motore in lina al V4 nel 2026. Il cambio regolamentare del 2027 li ripoterà alla gloria?. Quartararo cerca il secondo titolo, mentre Rins porta esperienza e velocità nei circuiti favorevoli alla M1.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">50+</div><div class="team-stat-lbl">Anni in GP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">7</div><div class="team-stat-lbl">Titoli piloti MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">200+</div><div class="team-stat-lbl">Vittorie totali</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Yamaha YZR-M1 2026</div>
-      <div class="team-moto-detail">V4 · ~215 CV  Telaio alluminio Deltabox</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">20</div><div class="team-rider-flag">🇫🇷</div><a href="pilota.html?id=fabio_quartararo" class="team-rider-name" style="text-decoration:none; color:inherit;">Fabio Quartararo</a><div class="team-rider-note">🏆 MOTO GP 2021</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">42</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=alex_rins" class="team-rider-name" style="text-decoration:none; color:inherit;">Álex Rins</a></div>
-      </div>
-      </div>
-      </div>
-      <!-- PRAMAC YAMAHA -->
-      <div class="team-card c-yamaha" data-search="pramac yamaha prima miller razgatlioglu satellite">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,51,153,.12);">🟡</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Prima Pramac Yamaha MotoGP</div>
-      <div class="team-base">📍 Mantova, Italia  |  Team satellite Yamaha</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Dopo anni con Ducati, il team Pramac ha effettuato il clamoroso switch a Yamaha dal 2025. L'arrivo di Toprak Razgatlıoğlu, 3 campione WSBK, è la notizia della stagione: il turco fa il suo debutto in MotoGP con le aspettative del mondo addosso. Jack Miller, australiano esperto, porta il contrappeso di decenni di esperienza nel mondiale.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">20+</div><div class="team-stat-lbl">Anni in MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">2025</div><div class="team-stat-lbl">Secondo anno con Yamaha</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">ITA</div><div class="team-stat-lbl">Nazione</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Yamaha YZR-M1 (spec. 2026)</div>
-      <div class="team-moto-detail">V4 · Pacchetto satellite Yamaha 2026</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">43</div><div class="team-rider-flag">🇦🇺</div><a href="pilota.html?id=jack_miller" class="team-rider-name" style="text-decoration:none; color:inherit;">Jack Miller</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">7</div><div class="team-rider-flag">🇹🇷</div><a href="pilota.html?id=toprak_razgatlioglu" class="team-rider-name" style="text-decoration:none; color:inherit;">Toprak Razgatlıoğlu</a><div class="team-rider-note">🏆 WSBK 2021-2024-2025</div></div>
-      </div>
-      </div>
-      </div>
-      <!-- HONDA HRC -->
-      <div class="team-card c-honda" data-search="honda hrc castrol mir marini rc213v repsol">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(204,0,0,.12);">🔴</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Honda HRC Castrol</div>
-      <div class="team-base">📍 Tokyo, Giappone  |  Costruttore giapponese</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Honda è il costruttore con più titoli nella storia del Motomondiale. Dopo l'era dominante di Marc Márquez (2013-2020), i "Red Wings" faticano a ritrovare la competitività di un tempo. La RC213V 2026 mostra segnali di miglioramento, ma il gap con i rivali resta importante. Joan Mir e Luca Marini lavorano alacremente per riportare Honda ai vertici.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">60+</div><div class="team-stat-lbl">Anni in GP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">9</div><div class="team-stat-lbl">Titoli MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">300+</div><div class="team-stat-lbl">Vittorie totali</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Honda RC213V 2026</div>
-      <div class="team-moto-detail">V4 · ~260 CV · In fase di sviluppo · Carburatore elettronico Keihin</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">36</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=joan_mir" class="team-rider-name" style="text-decoration:none; color:inherit;">Joan Mir</a><div class="team-rider-note">🏆 MOTO GP 2020</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">10</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=luca_marini" class="team-rider-name" style="text-decoration:none; color:inherit;">Luca Marini</a></div>
-      </div>
-      </div>
-      </div>
-      <!-- LCR HONDA -->
-      <div class="team-card c-honda" data-search="lcr honda zarco moreira satellite cecchinello">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(204,0,0,.12);">🏍️</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Castrol Honda LCR [Zarco] / Pro Honda LCR [Moreira]</div>
-      <div class="team-base">📍 Monaco  |  Team satellite Honda · Dir. Lucio Cecchinello</div>
-      </div>
-      <span class="team-badge gp-badge">MotoGP</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Lucio Cecchinello ha trasformato il suo team in una delle realtà più longeve del paddock, attiva dal 2002. LCR ha scoperto talenti come Cal Crutchlow e Takaaki Nakagami. Johann Zarco, veterano francese, porta esperienza e motivazione dopo anni di alti e bassi. Diogo Moreira, rookie brasiliano, è la novità della stagione.</div>
-      <div class="team-stats-row">
-      <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">24</div><div class="team-stat-lbl">Anni in MotoGP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">5+</div><div class="team-stat-lbl">Vittorie GP</div></div>
-      <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">MON</div><div class="team-stat-lbl">Sede legale</div></div>
-      </div>
-      <div class="team-moto-box">
-      <div class="team-moto-icon">🏍️</div>
-      <div class="team-moto-info">
-      <div class="team-moto-name">Honda RC213V (spec. 2026)</div>
-      <div class="team-moto-detail">V4 · Pacchetto satellite Honda</div>
-      </div>
-      </div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">5</div><div class="team-rider-flag">🇫🇷</div><a href="pilota.html?id=johann_zarco" class="team-rider-name" style="text-decoration:none; color:inherit;">Johann Zarco</a><div class="team-rider-note">🏆 MOTO 2 2015-2016</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">11</div><div class="team-rider-flag">🇧🇷</div><a href="pilota.html?id=diogo_moreira" class="team-rider-name" style="text-decoration:none; color:inherit;">Diogo Moreira</a><div class="team-rider-note">🏆 MOTO 2 2025</div></div>
-      </div>
-      </div>
-      </div>
+        <div class="team-card c-aprilia" data-search="aprilia racing bezzecchi bagnaia rs-gp noale">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,163,224,.12);">🔷</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Aprilia Racing</div>
+              <div class="team-base">📍 Noale, Italia | Costruttore italiano</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Aprilia affronta il 2027 con una formazione tutta italiana. Marco Bezzecchi prosegue il proprio percorso con la casa di Noale, mentre Francesco Bagnaia entra nel team ufficiale dopo gli anni trascorsi in Ducati. Una coppia di grande esperienza e con numerosi titoli mondiali complessivi, chiamata a sviluppare la nuova RS-GP da 850 cc.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">ITA</div><div class="team-stat-lbl">Costruttore</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">2</div><div class="team-stat-lbl">Piloti italiani</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Aprilia RS-GP 850cc</div>
+                <div class="team-moto-detail">Nuovo progetto tecnico per il regolamento 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">72</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=marco_bezzecchi" class="team-rider-name" style="text-decoration:none;color:inherit;">Marco Bezzecchi</a></div>
+              <div class="team-rider-row"><div class="team-rider-num">63</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=francesco_bagnaia" class="team-rider-name" style="text-decoration:none;color:inherit;">Francesco Bagnaia</a><div class="team-rider-note">🏆 MOTO 2 2018 · MOTO GP 2022-2023</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRACKHOUSE -->
+        <div class="team-card c-aprilia" data-search="trackhouse aprilia bastianini manuel gonzalez satellite">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,163,224,.12);">🎯</div>
+            <div class="team-header-info">
+              <div class="team-name-main">SuperFile Trackhouse MotoGP Team</div>
+              <div class="team-base">📍 USA / Europa | Team satellite Aprilia</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Trackhouse prosegue la propria avventura nel Motomondiale come squadra satellite Aprilia. Nel 2027 Enea Bastianini entra nella formazione americana, portando la propria esperienza nella classe regina. Al suo fianco arriva Manuel González, che affronta il debutto in MotoGP dopo il percorso nelle categorie inferiori.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">2024</div><div class="team-stat-lbl">Debutto MotoGP</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#00a3e0;">USA</div><div class="team-stat-lbl">Origine</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Aprilia RS-GP 850cc</div>
+                <div class="team-moto-detail">Specifiche 2027 · Team satellite Aprilia</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">23</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=enea_bastianini" class="team-rider-name" style="text-decoration:none;color:inherit;">Enea Bastianini</a></div>
+              <div class="team-rider-row"><div class="team-rider-num">18</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=manuel_gonzalez" class="team-rider-name" style="text-decoration:none;color:inherit;">Manuel González</a><div class="team-rider-note">ROOKIE</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DUCATI LENOVO -->
+        <div class="team-card c-ducati" data-search="ducati lenovo acosta raul fernandez factory">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(232,0,29,.12);">🔴</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Ducati Lenovo Team</div>
+              <div class="team-base">📍 Bologna, Italia | 🏭 Borgo Panigale</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              La squadra ufficiale Ducati affronta il nuovo ciclo regolamentare del 2027 con una formazione completamente rinnovata. Pedro Acosta approda nel team factory dopo essersi affermato come uno dei talenti più importanti della nuova generazione, mentre Raúl Fernández completa la coppia. Per Ducati sarà una stagione fondamentale, con il passaggio alle nuove MotoGP da 850 cc.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">2003</div><div class="team-stat-lbl">Debutto MotoGP</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">ITA</div><div class="team-stat-lbl">Costruttore</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Ducati Desmosedici 850cc</div>
+                <div class="team-moto-detail">Nuovo regolamento tecnico MotoGP 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">37</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=pedro_acosta" class="team-rider-name" style="text-decoration:none;color:inherit;">Pedro Acosta</a><div class="team-rider-note">🏆 MOTO 3 2021 · MOTO 2 2023</div></div>
+              <div class="team-rider-row"><div class="team-rider-num">25</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=raul_fernandez" class="team-rider-name" style="text-decoration:none;color:inherit;">Raúl Fernández</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRESINI -->
+        <div class="team-card c-ducati" data-search="gresini joan mir daniel holgado ducati">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(232,0,29,.12);">🔵</div>
+            <div class="team-header-info">
+              <div class="team-name-main">BK8 Gresini Racing MotoGP</div>
+              <div class="team-base">📍 Faenza, Italia | Team satellite Ducati</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Fondato da Fausto Gresini, il team romagnolo continua la propria avventura in MotoGP come squadra satellite Ducati. Nel 2027 cambia profondamente la formazione: Joan Mir arriva nel box Gresini dopo l'esperienza con Honda, mentre Daniel Holgado debutta nella classe regina dopo il percorso nelle categorie inferiori. Una coppia che unisce esperienza e talento emergente.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">1997</div><div class="team-stat-lbl">Fondazione</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#e8001d;">ITA</div><div class="team-stat-lbl">Nazione</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Ducati 850cc</div>
+                <div class="team-moto-detail">Specifiche 2027 · Team satellite Ducati</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">36</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=joan_mir" class="team-rider-name" style="text-decoration:none;color:inherit;">Joan Mir</a><div class="team-rider-note">🏆 MOTO GP 2020</div></div>
+              <div class="team-rider-row"><div class="team-rider-num">96</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=daniel_holgado" class="team-rider-name" style="text-decoration:none;color:inherit;">Daniel Holgado</a><div class="team-rider-note">ROOKIE</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VR46 -->
+        <div class="team-card c-ducati" data-search="vr46 valentino rossi aldeguer bulega pertamina enduro ducati">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(255,215,0,.12);">⭐</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Pertamina Enduro VR46 Racing Team</div>
+              <div class="team-base">📍 Tavullia, Italia | Team di Valentino Rossi</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              La squadra di Valentino Rossi prosegue il proprio percorso in MotoGP con Ducati. Nel 2027 Fermín Aldeguer resta uno dei punti di riferimento del progetto, mentre Nicolò Bulega compie il salto nella classe regina dopo la sua esperienza nel mondiale Superbike. Per il pilota italiano si tratta di una nuova sfida in una stagione caratterizzata dal cambio regolamentare.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:gold;">2021</div><div class="team-stat-lbl">Debutto MotoGP</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:gold;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:gold;">46</div><div class="team-stat-lbl">Il numero del Boss</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Ducati 850cc</div>
+                <div class="team-moto-detail">Nuova generazione MotoGP · Livrea VR46</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">54</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=fermin_aldeguer" class="team-rider-name" style="text-decoration:none;color:inherit;">Fermín Aldeguer</a></div>
+              <div class="team-rider-row"><div class="team-rider-num">16</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=nicolo_bulega" class="team-rider-name" style="text-decoration:none;color:inherit;">Nicolò Bulega</a><div class="team-rider-note">ROOKIE · EX WSBK</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RED BULL KTM FACTORY -->
+        <div class="team-card c-ktm" data-search="ktm factory red bull alex marquez di giannantonio austria">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,127,0,.12);">🟠</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Red Bull KTM Factory Racing</div>
+              <div class="team-base">📍 Mattighofen, Austria | Costruttore austriaco</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              KTM continua il proprio progetto nella classe regina con una formazione rinnovata. Álex Márquez arriva nel team ufficiale dopo le esperienze con Ducati, mentre Fabio Di Giannantonio completa la coppia. Entrambi saranno chiamati a contribuire allo sviluppo della nuova RC16 da 850 cc nel primo anno del nuovo regolamento tecnico.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">2017</div><div class="team-stat-lbl">Debutto MotoGP</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">AUT</div><div class="team-stat-lbl">Costruttore</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">KTM RC16 850cc</div>
+                <div class="team-moto-detail">Nuovo progetto KTM per la stagione 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">73</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=alex_marquez" class="team-rider-name" style="text-decoration:none;color:inherit;">Álex Márquez</a><div class="team-rider-note">🏆 MOTO 3 2014 · MOTO 2 2019</div></div>
+              <div class="team-rider-row"><div class="team-rider-num">49</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=fabio_di_giannantonio" class="team-rider-name" style="text-decoration:none;color:inherit;">Fabio Di Giannantonio</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KTM TECH3 -->
+        <div class="team-card c-ktm" data-search="ktm tech3 luca marini senna agius satellite">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,127,0,.12);">🔶</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Red Bull KTM Tech3</div>
+              <div class="team-base">📍 Bormes-les-Mimosas, Francia | Team satellite KTM</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Tech3 affronta il 2027 con una coppia inedita. Luca Marini porta esperienza e conoscenza tecnica maturata nella classe regina, mentre Senna Agius compie il salto in MotoGP dopo il proprio percorso nelle categorie inferiori. Il team francese sarà impegnato nello sviluppo e nella gestione della nuova KTM da 850 cc.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">1996</div><div class="team-stat-lbl">Fondazione</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#f77f00;">FRA</div><div class="team-stat-lbl">Nazione</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">KTM RC16 850cc</div>
+                <div class="team-moto-detail">Pacchetto satellite KTM · Regolamento 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">10</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=luca_marini" class="team-rider-name" style="text-decoration:none;color:inherit;">Luca Marini</a></div>
+              <div class="team-rider-row"><div class="team-rider-num">81</div><div class="team-rider-flag">🇦🇺</div><a href="pilota.html?id=senna_agius" class="team-rider-name" style="text-decoration:none;color:inherit;">Senna Agius</a><div class="team-rider-note">ROOKIE</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HONDA HRC -->
+        <div class="team-card c-honda" data-search="honda hrc castrol quartararo diogo moreira rc213v">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(204,0,0,.12);">🔴</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Honda HRC Castrol</div>
+              <div class="team-base">📍 Tokyo, Giappone | Costruttore giapponese</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Honda apre una nuova fase del proprio progetto MotoGP con Fabio Quartararo e Diogo Moreira. Il pilota francese porta con sé il bagaglio di esperienza e il titolo mondiale conquistato in passato, mentre il brasiliano prosegue il proprio percorso nella classe regina. La stagione 2027 rappresenta una nuova occasione per il costruttore giapponese di tornare stabilmente ai vertici.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">1960</div><div class="team-stat-lbl">Prima presenza GP</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">JPN</div><div class="team-stat-lbl">Costruttore</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Honda 850cc</div>
+                <div class="team-moto-detail">Nuovo progetto HRC per il regolamento 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">20</div><div class="team-rider-flag">🇫🇷</div><a href="pilota.html?id=fabio_quartararo" class="team-rider-name" style="text-decoration:none;color:inherit;">Fabio Quartararo</a><div class="team-rider-note">🏆 MOTO GP 2021</div></div>
+              <div class="team-rider-row"><div class="team-rider-num">11</div><div class="team-rider-flag">🇧🇷</div><a href="pilota.html?id=diogo_moreira" class="team-rider-name" style="text-decoration:none;color:inherit;">Diogo Moreira</a><div class="team-rider-note">🏆 MOTO 2 2025</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LCR HONDA -->
+        <div class="team-card c-honda" data-search="lcr honda zarco david alonso satellite cecchinello">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(204,0,0,.12);">🏍️</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Castrol Honda LCR</div>
+              <div class="team-base">📍 Monaco | Team satellite Honda · Dir. Lucio Cecchinello</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Il team di Lucio Cecchinello continua a rappresentare Honda nel campionato MotoGP come squadra satellite. Johann Zarco porta la propria esperienza nella classe regina, mentre David Alonso debutta in MotoGP dopo essersi messo in evidenza nelle categorie inferiori. Per il colombiano sarà una stagione importante per adattarsi alle nuove moto da 850 cc.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">1996</div><div class="team-stat-lbl">Fondazione</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#cc0000;">MON</div><div class="team-stat-lbl">Sede legale</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Honda 850cc</div>
+                <div class="team-moto-detail">Pacchetto satellite Honda · Stagione 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">5</div><div class="team-rider-flag">🇫🇷</div><a href="pilota.html?id=johann_zarco" class="team-rider-name" style="text-decoration:none;color:inherit;">Johann Zarco</a><div class="team-rider-note">🏆 MOTO 2 2015-2016</div></div>
+              <div class="team-rider-row"><div class="team-rider-num">80</div><div class="team-rider-flag">🇨🇴</div><a href="pilota.html?id=david_alonso" class="team-rider-name" style="text-decoration:none;color:inherit;">David Alonso</a><div class="team-rider-note">ROOKIE</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- YAMAHA FACTORY -->
+        <div class="team-card c-yamaha" data-search="yamaha monster energy jorge martin ai ogura yzr m1 iwata">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,51,153,.12);">🔵</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Monster Energy Yamaha MotoGP</div>
+              <div class="team-base">📍 Iwata, Giappone | Costruttore giapponese</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Yamaha affronta il nuovo regolamento 2027 con una coppia composta da Jorge Martín e Ai Ogura. Il pilota spagnolo porta al team ufficiale la propria esperienza e il titolo mondiale MotoGP, mentre il giapponese rappresenta un profilo giovane e in crescita. La nuova moto da 850 cc sarà al centro del lavoro tecnico della casa di Iwata.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">1955</div><div class="team-stat-lbl">Fondazione</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">JPN</div><div class="team-stat-lbl">Costruttore</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Yamaha 850cc</div>
+                <div class="team-moto-detail">Nuovo progetto Yamaha per il regolamento 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">89</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=jorge_martin" class="team-rider-name" style="text-decoration:none;color:inherit;">Jorge Martín</a><div class="team-rider-note">🏆 MOTO GP 2024</div></div>
+              <div class="team-rider-row"><div class="team-rider-num">79</div><div class="team-rider-flag">🇯🇵</div><a href="pilota.html?id=ai_ogura" class="team-rider-name" style="text-decoration:none;color:inherit;">Ai Ogura</a><div class="team-rider-note">🏆 MOTO 2 2024</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRAMAC YAMAHA -->
+        <div class="team-card c-yamaha" data-search="pramac yamaha prima miller toprak razgatlioglu iz an guevara satellite">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,51,153,.12);">🟡</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Prima Pramac Yamaha MotoGP</div>
+              <div class="team-base">📍 Mantova, Italia | Team satellite Yamaha</div>
+            </div>
+            <span class="team-badge gp-badge">MotoGP</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">
+              Pramac continua la propria collaborazione con Yamaha anche nel nuovo ciclo regolamentare. Toprak Razgatlıoğlu prosegue il proprio percorso in MotoGP, mentre Izan Guevara entra nella formazione per affrontare una nuova sfida nella classe regina. Il team sarà impegnato nello sviluppo e nella gestione della Yamaha da 850 cc.
+            </div>
+            <div class="team-stats-row">
+              <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">2002</div><div class="team-stat-lbl">Debutto MotoGP</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">850</div><div class="team-stat-lbl">Cilindrata 2027</div></div>
+              <div class="team-stat"><div class="team-stat-val" style="color:#0044cc;">ITA</div><div class="team-stat-lbl">Nazione</div></div>
+            </div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Yamaha 850cc</div>
+                <div class="team-moto-detail">Pacchetto satellite Yamaha · Stagione 2027</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row"><div class="team-rider-num">7</div><div class="team-rider-flag">🇹🇷</div><a href="pilota.html?id=toprak_razgatlioglu" class="team-rider-name" style="text-decoration:none;color:inherit;">Toprak Razgatlıoğlu</a><div class="team-rider-note">🏆 WSBK 2021-2024-2025</div></div>
+              <div class="team-rider-row"><div class="team-rider-num">28</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=izan_guevara" class="team-rider-name" style="text-decoration:none;color:inherit;">Izan Guevara</a><div class="team-rider-note">🏆 MOTO 3 2022 · ROOKIE</div></div>
+            </div>
+          </div>
+        </div>
+
       </div><!-- /grid-motogp -->
     </div>
 
@@ -1213,17 +1248,17 @@
     <aside class="team-sidebar-col">
       <div class="team-standings-card">
         <div class="team-standings-title">🏆 Classifica MotoGP</div>
-        <div class="standings-row top-1"><span class="standings-rank">1</span><span class="standings-name">Aprilia Racing 🏆</span><span class="standings-pts">835</span></div>
-        <div class="standings-row top-2"><span class="standings-rank">2</span><span class="standings-name">Ducati Lenovo Team</span><span class="standings-pts">639</span></div>
-        <div class="standings-row top-3"><span class="standings-rank">3</span><span class="standings-name">SuperFile Trackhouse</span><span class="standings-pts">633</span></div>
-        <div class="standings-row"><span class="standings-rank">4</span><span class="standings-name">Red Bull KTM Factory Racing</span><span class="standings-pts">463</span></div>
-        <div class="standings-row"><span class="standings-rank">5</span><span class="standings-name">Pertamina Enduro VR46</span><span class="standings-pts">381</span></div>        
-        <div class="standings-row"><span class="standings-rank">6</span><span class="standings-name">BK8 Gresini Racing</span><span class="standings-pts">374</span></div>
-        <div class="standings-row"><span class="standings-rank">7</span><span class="standings-name">Red Bull KTM Tech3</span><span class="standings-pts">195</span></div>
-        <div class="standings-row"><span class="standings-rank">8</span><span class="standings-name">Honda HRC Castrol</span><span class="standings-pts">172</span></div>
-        <div class="standings-row"><span class="standings-rank">9</span><span class="standings-name">LCR Honda</span><span class="standings-pts">148</span></div>
-        <div class="standings-row"><span class="standings-rank">10</span><span class="standings-name">Monster Energy Yamaha</span><span class="standings-pts">118</span></div>
-        <div class="standings-row"><span class="standings-rank">11</span><span class="standings-name">Prima Pramac Yamaha</span><span class="standings-pts">52</span></div>
+        <div class="standings-row top-1"><span class="standings-rank">1</span><span class="standings-name">Aprilia Racing</span><span class="standings-pts">0</span></div>
+        <div class="standings-row top-2"><span class="standings-rank">2</span><span class="standings-name">Ducati Lenovo Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row top-3"><span class="standings-rank">3</span><span class="standings-name">SuperFile Trackhouse</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">4</span><span class="standings-name">Red Bull KTM Factory Racing</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">5</span><span class="standings-name">Pertamina Enduro VR46</span><span class="standings-pts">0</span></div>        
+        <div class="standings-row"><span class="standings-rank">6</span><span class="standings-name">BK8 Gresini Racing</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">7</span><span class="standings-name">Red Bull KTM Tech3</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">8</span><span class="standings-name">Honda HRC Castrol</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">9</span><span class="standings-name">LCR Honda</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">10</span><span class="standings-name">Monster Energy Yamaha</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">11</span><span class="standings-name">Prima Pramac Yamaha</span><span class="standings-pts">0</span></div>
       </div>
     </aside>
 
@@ -1240,286 +1275,496 @@
       <input id="search-moto2" oninput="filterCards(this.value,'moto2')" placeholder="🔍 Cerca team..." type="text"/>
       </div>
       <div class="teams-grid" id="grid-moto2">
-      <div class="team-card" data-search="intact gp agius gonzalez liqui moly kalex" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🟡</div>
-      <div class="team-header-info">
-      <div class="team-name-main">LIQUI MOLY Dynavolt Intact GP</div>
-      <div class="team-base">📍 Schorndorf, Germania</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Uno dei team più solidi della classe intermedia, con radici tedesche e sponsor storici come Liqui Moly. Senna Agius, australiano, cerca costanza e rendimento di risultati per approdare nella classe regina il prima possibile. Manuel González, spagnolo, è una garanzia di regolarità e punta al successo irridato mancato nel 2025.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · ~140 CV · Telaio Kalex alluminio</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">81</div><div class="team-rider-flag">🇦🇺</div><a href="pilota.html?id=senna_agius" class="team-rider-name" style="text-decoration:none; color:inherit;">Senna Agius</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">18</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=manuel_gonzalez" class="team-rider-name" style="text-decoration:none; color:inherit;">Manuel González</a><div class="team-rider-note">🏆 WSSP 2019 - 🏆 Moto2 2026</div></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="pramac yamaha moto2 guevara ferrandez blu cru" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🟤</div>
-      <div class="team-header-info">
-      <div class="team-name-main">BLU CRU Pramac Yamaha Moto2</div>
-      <div class="team-base">📍 Mantova, Italia  |  Yamaha Moto2</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Nell'inedita configurazione Moto2 con motore Yamaha, Pramac schiera due spagnoli. Izan Guevara, ex campione del mondo Moto3 2022, cerca di imporsi nella classe intermedia e di sbarcare nella classe regina. Alberto Ferrandez, giovane e agguerrito, è la seconda voce di questo team ambizioso Alla sua prima stagione nel motomondiale proveniente dal paddock del JuniorGp.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Yamaha Moto2</div><div class="team-moto-detail">I3 765cc Yamaha Triumph-based · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">28</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=izan_guevara" class="team-rider-name" style="text-decoration:none; color:inherit;">Izan Guevara</a><div class="team-rider-note">🏆 MOTO 3 2022</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">54</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=alberto_ferrandez" class="team-rider-name" style="text-decoration:none; color:inherit;">Alberto Ferrandez</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="aspar moto2 cfmoto holgado alonso" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🔆</div>
-      <div class="team-header-info">
-      <div class="team-name-main">CFMOTO Aspar Team Moto2</div>
-      <div class="team-base">📍 Valencia, Spagna  |  Fondatore: Jorge Martínez "Aspar"</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Il team di Jorge Martínez "Aspar" è uno dei più storici del paddock, fondato nel 1988. In Moto2 schiera due talenti con percorsi diversi: Daniel Holgado, già sul podio diverse volte, e David Alonso, campione del mondo Moto3 2024, alla sua seconda stagione nella classe di mezzo.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">CFMOTO Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio CFMOTO</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">96</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=daniel_holgado" class="team-rider-name" style="text-decoration:none; color:inherit;">Daniel Holgado</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">80</div><div class="team-rider-flag">🇨🇴</div><a href="pilota.html?id=david_alonso" class="team-rider-name" style="text-decoration:none; color:inherit;">David Alonso</a><div class="team-rider-note">🏆 MOTO 3 2024</div></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="fantic reds baltus arbolino moto2 kalex" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🎯</div>
-      <div class="team-header-info">
-      <div class="team-name-main">REDS Fantic Racing</div>
-      <div class="team-base">📍 Alassio, Italia  |  Sponsor: REDS Racing</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Fantic Motor, storico marchio italiano, ha fatto il suo ingresso nel Motomondiale con entusiasmo. Baltus, il belga noto per la sua velocità in qualifica, e Arbolino, veterano di ottimi risultati, formano un duo di valore. Il team mira ai primi dieci fissi e a podi occasionali.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">7</div><div class="team-rider-flag">🇧🇪</div><a href="pilota.html?id=barry_baltus" class="team-rider-name" style="text-decoration:none; color:inherit;">Barry Baltus</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">14</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=tony_arbolino" class="team-rider-name" style="text-decoration:none; color:inherit;">Tony Arbolino</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="gresini moto2 italjet garcia lopez alonso kalex" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🟠</div>
-      <div class="team-header-info">
-      <div class="team-name-main">ITALJET Gresini Moto2</div>
-      <div class="team-base">📍 Faenza, Italia  |  Team Gresini in Moto2</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">La struttura Gresini è presente anche in Moto2 con il supporto di Italjet. Sergio García e Alonso López sono due giovani spagnoli di talento, in cerca di risultati nella classe intermedia. García in particolare ha dimostrato il suo valore in stagioni precedentil, avendo però un calo nella stagione in cui lottava per il titolo mondiale.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">3</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=sergio_garcia" class="team-rider-name" style="text-decoration:none; color:inherit;">Sergio García</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">21</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=alonso_lopez" class="team-rider-name" style="text-decoration:none; color:inherit;">Alonso López</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="ajo ktm red bull rueda veijer moto2" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,127,0,.12);">🔴</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Red Bull KTM Ajo Moto2</div>
-      <div class="team-base">📍 Finlandia  |  Dir. Aki Ajo — vivaio KTM</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Il team Ajo è la fucina dei talenti KTM: da qui sono usciti Marc Márquez, Brad Binder, Miguel Oliveira e Pedro Acosta. Rueda, campione del mondo Moto3 2025, debutta in Moto2. Veijer, olandese talentuoso, porta velocità e regolarità al team finlandese.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">98</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=jose_antonio_rueda" class="team-rider-name" style="text-decoration:none; color:inherit;">José Antonio Rueda</a><div class="team-rider-note">🏆 MOTO 3 2025</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">95</div><div class="team-rider-flag">🇳🇱</div><a href="pilota.html?id=collin_veijer" class="team-rider-name" style="text-decoration:none; color:inherit;">Collin Veijer</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="marc vds elf canet oncu moto2 kalex belgio" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🔷</div>
-      <div class="team-header-info">
-      <div class="team-name-main">ELF Marc VDS Racing Team</div>
-      <div class="team-base">📍 Belgio  |  Fondatore: Marc Van der Straten</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Marc VDS è un team belga storico nella categoria intermedia, che ha scoperto talenti come Franco Morbidelli e Alex Marquez. Aron Canet, spagnolo esperto, e Deniz Öncü, giovane turco, formano una coppia dalle caratteristiche diverse.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">44</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=aron_canet" class="team-rider-name" style="text-decoration:none; color:inherit;">Aron Canet</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">53</div><div class="team-rider-flag">🇹🇷</div><a href="pilota.html?id=deniz_oncu" class="team-rider-name" style="text-decoration:none; color:inherit;">Deniz Öncü</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="speedrs vietti lunetta foggia moto2 kalex" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">⚡</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Beta Tools SpeedRS Team</div>
-      <div class="team-base">📍 Italia  |  Team emergente Moto2</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Celestino Vietti, piemontese di Mathi vicino a Torino, è uno dei talenti più puri della Moto2. Ha già sfiorato il titolo in passato e cerca il salto definitivo. Luca Lunetta completa il duo, ma ha subito un infortunio nelle prime gare che lo ha portato a saltare dei round, rendendo difficile l'adattamento alla classe di mezzo.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">13</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=celestino_vietti" class="team-rider-name" style="text-decoration:none; color:inherit;">Celestino Vietti</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">32</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=luca_lunetta" class="team-rider-name" style="text-decoration:none; color:inherit;">Luca Lunetta</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="american racing roberts salac moto2 kalex usa" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🇺🇸</div>
-      <div class="team-header-info">
-      <div class="team-name-main">OnlyFans American Racing Team</div>
-      <div class="team-base">📍 USA  |  Team americano</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Il team americano porta la bandiera a stelle e strisce nel Motomondiale. Joe Roberts, californiano, è il pilota di casa e raccoglie consensi in patria. Filip Salač, ceco, porta la sua velocità consistente al team. Lo sponsor OnlyFans è la notizia più chiacchierata del paddock.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">16</div><div class="team-rider-flag">🇺🇸</div><a href="pilota.html?id=joe_roberts" class="team-rider-name" style="text-decoration:none; color:inherit;">Joe Roberts</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">12</div><div class="team-rider-flag">🇨🇿</div><a href="pilota.html?id=filip_salac" class="team-rider-name" style="text-decoration:none; color:inherit;">Filip Salač</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="honda team asia furusato aji moto2 idemitsu kalex" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(204,0,0,.12);">🏯</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Idemitsu Honda Team Asia</div>
-      <div class="team-base">📍 Asia  |  Team satellite Honda</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Il team Honda Asia è la porta d'ingresso dei piloti asiatici nel Motomondiale. Taiyo Furusato (Giappone) e Mario Aji (Indonesia) rappresentano due mercati fondamentali per Honda. L'obiettivo primario è la crescita e il piazzamento stabile nelle zone punti.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Supporto Honda</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">72</div><div class="team-rider-flag">🇯🇵</div><a href="pilota.html?id=taiyo_furusato" class="team-rider-name" style="text-decoration:none; color:inherit;">Taiyo Furusato</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">64</div><div class="team-rider-flag">🇮🇩</div><a href="pilota.html?id=mario_aji" class="team-rider-name" style="text-decoration:none; color:inherit;">Mario Aji</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="italtrans huertas munoz moto2 kalex" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🟢</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Italtrans Racing Team</div>
-      <div class="team-base">📍 Italia  |  Team italiano in Moto2</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Italtrans è una realtà solida della Moto2, con anni di esperienza nella categoria. Adrián Huertas, spagnolo, e Daniel Muñoz completano una formazione che punta alla zona punti come obiettivo stagionale.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">99</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=adrian_huertas" class="team-rider-name" style="text-decoration:none; color:inherit;">Adrián Huertas</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">17</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=daniel_munoz" class="team-rider-name" style="text-decoration:none; color:inherit;">Daniel Muñoz</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="forward factory navarro escrig moto2 kalex" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">➡️</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Forward Factory Team</div>
-      <div class="team-base">📍 Italia  |  Team indipendente</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Forward Racing è una delle storie di resilienza del Motomondiale: fondato come team F1 prima di approdare nel mondo delle moto. Xabi Zurutuza, giovane spagnolo con esperienza in Moto3, subentra per tutto il resto della stagione al posto del veterano Jorge Navarro a seguito di un infortunio al round di Le Mans. Alex Escrig è il giovane talento della squadra.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">85</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=zurutuza_x" class="team-rider-name" style="text-decoration:none; color:inherit;">Xabi Zurutuza</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">11</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=alex_escrig" class="team-rider-name" style="text-decoration:none; color:inherit;">Alex Escrig</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="rw racing idrofoglia momoven sasaki goorbergh moto2" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🌊</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Momoven Idrofoglia RW Racing</div>
-      <div class="team-base">📍 Paesi Bassi  |  Fondatore: Nico Roelants</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Team olandese che punta a costruire un futuro solido nella Moto2. Ayumu Sasaki, giapponese di esperienza, e Zonta van den Goorbergh, figlio d'arte olandese, portano diversità culturale e velocità al team dei Paesi Bassi.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">84</div><div class="team-rider-flag">🇯🇵</div><a href="pilota.html?id=ayumu_sasaki" class="team-rider-name" style="text-decoration:none; color:inherit;">Ayumu Sasaki</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">71</div><div class="team-rider-flag">🇳🇱</div><a href="pilota.html?id=zonta_van_den_goorbergh" class="team-rider-name" style="text-decoration:none; color:inherit;">Zonta van den Goorbergh</a></div>
-      </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="qjmotor frinsa msi ortola piqueras ramirez moto2" style="--tc:#f7a600;">
-      <div class="team-color-bar"></div>
-      <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,166,0,.12);">🔩</div>
-      <div class="team-header-info">
-      <div class="team-name-main">QJMOTOR - Biolec - MSI</div>
-      <div class="team-base">📍 Cina/Spagna  |  Costruttore QJMOTOR</div>
-      </div>
-      <span class="team-badge m2-badge">Moto2</span>
-      </div>
-      <div class="team-body">
-      <div class="team-story">Il team porta in pista la moto cinese QJMOTOR. Iván Ortolá è il pilota di punta, mentre Angel Piqueras, proveniente dalla Moto3 dopo un secondo posto nella classifica generale del 2025, cerca di far capire ai vertici di che pasta è fatto. Una squadra in crescita con ambizioni concrete.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Kalex Moto2</div><div class="team-moto-detail">I3 765cc Triumph · Telaio Kalex</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">4</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=ivan_ortola" class="team-rider-name" style="text-decoration:none; color:inherit;">Iván Ortolá</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">36</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=angel_piqueras" class="team-rider-name" style="text-decoration:none; color:inherit;">Angel Piqueras</a></div>
-      </div>
-      </div>
-      </div>
+      <div class="team-card" data-search="intact gp david almansa liqui moly dynavolt kalex" style="--tc:#f7a600;">
+        <div class="team-color-bar"></div>
+        <div class="team-card-header">
+          <div class="team-emblem" style="background:rgba(247,166,0,.12);">🟡</div>
+          <div class="team-header-info">
+            <div class="team-name-main">LIQUI MOLY Dynavolt Intact GP</div>
+            <div class="team-base">📍 Schorndorf, Germania</div>
+          </div>
+          <span class="team-badge m2-badge">Moto2</span>
+        </div>
+
+        <div class="team-body">
+          <div class="team-story">
+            Il team tedesco continua il proprio impegno nella classe intermedia
+            anche nel 2027. David Almansa entra nella formazione della squadra,
+            portando con sé il talento e l'esperienza maturati nelle categorie
+            inferiori. Il secondo pilota della struttura deve ancora essere
+            confermato ufficialmente.
+          </div>
+
+          <div class="team-moto-box">
+            <div class="team-moto-icon">🏍️</div>
+            <div class="team-moto-info">
+              <div class="team-moto-name">Kalex Moto2</div>
+              <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+            </div>
+          </div>
+
+          <div class="team-riders-label">Piloti 2027</div>
+          <div class="team-riders">
+            <div class="team-rider-row">
+              <div class="team-rider-num">22</div>
+              <div class="team-rider-flag">🇪🇸</div>
+              <a href="pilota.html?id=david_almansa" class="team-rider-name" style="text-decoration:none;color:inherit;">David Almansa</a>
+            </div>
+            <div class="team-rider-row">
+              <div class="team-rider-num">—</div>
+              <div class="team-rider-flag">—</div>
+              <span class="team-rider-name">Da confermare</span>
+              <div class="team-rider-note">2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <!-- BLU CRU PRAMAC YAMAHA -->
+        <div class="team-card" data-search="pramac yamaha blu cru alberto ferrandez alvaro carpe boscoscuro" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,166,0,.12);">🔵</div>
+            <div class="team-header-info">
+              <div class="team-name-main">BLU CRU Pramac Yamaha Moto2</div>
+              <div class="team-base">📍 Mantova, Italia | Progetto Yamaha</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">Pramac prosegue il proprio progetto in Moto2 con una formazione rinnovata. Alberto Ferrández resta per la seconda stagione nella categoria, mentre Álvaro Carpe sale dalla Moto3 dopo essersi messo in evidenza nelle categorie giovanili. Il team continua a rappresentare un importante progetto di sviluppo per Yamaha.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Boscoscuro Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Boscoscuro</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">54</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=alberto_ferrandez" class="team-rider-name" style="text-decoration:none;color:inherit;">Alberto Ferrández</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">83</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=alvaro_carpe" class="team-rider-name" style="text-decoration:none;color:inherit;">Álvaro Carpe</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CFMOTO ASPAR -->
+        <div class="team-card" data-search="aspar cfmoto maximo quiles celestino vietti" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,166,0,.12);">🔆</div>
+            <div class="team-header-info">
+              <div class="team-name-main">CFMOTO Aspar Team Moto2</div>
+              <div class="team-base">📍 Valencia, Spagna | Fondatore: Jorge Martínez "Aspar"</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">Il team di Jorge Martínez "Aspar" riparte con una formazione completamente nuova. Máximo Quiles sale dalla Moto3 dopo essersi affermato come uno dei talenti più promettenti della categoria. Al suo fianco arriva Celestino Vietti, pilota italiano con grande esperienza in Moto2 e ambizioni da protagonista. Una coppia che punta a riportare Aspar ai vertici della classe intermedia.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">28</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=maximo_quiles" class="team-rider-name" style="text-decoration:none;color:inherit;">Máximo Quiles</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">13</div>
+                <div class="team-rider-flag">🇮🇹</div>
+                <a href="pilota.html?id=celestino_vietti" class="team-rider-name" style="text-decoration:none;color:inherit;">Celestino Vietti</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REDS FANTIC -->
+        <div class="team-card" data-search="fantic reds barry baltus aron canet" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,166,0,.12);">🎯</div>
+            <div class="team-header-info">
+              <div class="team-name-main">REDS Fantic Racing</div>
+              <div class="team-base">📍 Italia | Team italiano Moto2</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">Fantic conferma Barry Baltus e riaccoglie Aron Canet, che torna nella squadra italiana dopo l'esperienza con Marc VDS. Il belga continua il proprio percorso di crescita nella categoria, mentre Canet porta esperienza e ambizioni da titolo. Una formazione competitiva che punta stabilmente alle prime posizioni.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">7</div>
+                <div class="team-rider-flag">🇧🇪</div>
+                <a href="pilota.html?id=barry_baltus" class="team-rider-name" style="text-decoration:none;color:inherit;">Barry Baltus</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">44</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=aron_canet" class="team-rider-name" style="text-decoration:none;color:inherit;">Aron Canet</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRESINI -->
+        <div class="team-card" data-search="gresini moto2 alonso lopez david munoz" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,166,0,.12);">🟠</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Gresini Racing Moto2</div>
+              <div class="team-base">📍 Faenza, Italia | Team Gresini</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">Gresini rinnova la propria formazione per il 2027. Alonso López prosegue con la squadra italiana, mentre arriva David Muñoz, promosso dalla Moto3 dopo due stagioni nella categoria. Il giovane spagnolo affronta così una nuova sfida in Moto2, affiancando un pilota già esperto della classe intermedia.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">21</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=alonso_lopez" class="team-rider-name" style="text-decoration:none;color:inherit;">Alonso López</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">64</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=david_munoz" class="team-rider-name" style="text-decoration:none;color:inherit;">David Muñoz</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITALTRANS -->
+        <div class="team-card" data-search="italtrans aleix escrig daniel munoz" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,150,80,.12);">🟢</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Italtrans Racing Team</div>
+              <div class="team-base">📍 Italia | Team italiano in Moto2</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">Italtrans rinnova la propria coppia per il 2027. Daniel Muñoz prosegue con la squadra italiana, mentre Aleix Escrig arriva dopo l'esperienza con Forward Racing. Per il pilota spagnolo si apre una nuova opportunità su una Kalex, con l'obiettivo di consolidarsi nella classe intermedia.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">11</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=aleix_escrig" class="team-rider-name" style="text-decoration:none;color:inherit;">Aleix Escrig</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">17</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=daniel_munoz" class="team-rider-name" style="text-decoration:none;color:inherit;">Daniel Muñoz</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KLINT RACING TEAM -->
+        <div class="team-card" data-search="klint forward racing adrian huertas tony arbolino" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,190,170,.12);">➡️</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Klint Racing Team</div>
+              <div class="team-base">📍 Svizzera | Telaio Forward</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">La struttura Forward Racing affronta il 2027 con una nuova identità e una coppia di piloti rinnovata. Adrian Huertas arriva da Italtrans, mentre Tony Arbolino si unisce al progetto dopo l'esperienza con Fantic. Il team punta a sfruttare i progressi tecnici compiuti nella stagione precedente per avvicinarsi ai protagonisti della categoria.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Forward Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Forward</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">99</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=adrian_huertas" class="team-rider-name" style="text-decoration:none;color:inherit;">Adrián Huertas</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">14</div>
+                <div class="team-rider-flag">🇮🇹</div>
+                <a href="pilota.html?id=tony_arbolino" class="team-rider-name" style="text-decoration:none;color:inherit;">Tony Arbolino</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RED BULL KTM AJO -->
+        <div class="team-card" data-search="ajo ktm red bull jose antonio rueda collin veijer" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,127,0,.12);">🔴</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Red Bull KTM Ajo Moto2</div>
+              <div class="team-base">📍 Finlandia | Direzione: Aki Ajo</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">KTM Ajo conferma la propria coppia per il 2027. José Antonio Rueda affronta la sua seconda stagione in Moto2 dopo il passaggio dalla Moto3, mentre Collin Veijer prosegue il percorso di crescita nella classe intermedia. La struttura finlandese continua a puntare sulla continuità e sullo sviluppo dei giovani talenti.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">98</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=jose_antonio_rueda" class="team-rider-name" style="text-decoration:none;color:inherit;">José Antonio Rueda</a>
+                <div class="team-rider-note">🏆 MOTO3 2025</div>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">95</div>
+                <div class="team-rider-flag">🇳🇱</div>
+                <a href="pilota.html?id=collin_veijer" class="team-rider-name" style="text-decoration:none;color:inherit;">Collin Veijer</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ELF MARC VDS: RIMOSSO NEL 2027 -->
+
+        <!-- ONLYFANS AMERICAN RACING -->
+        <div class="team-card" data-search="american racing onlyfans joe roberts filip salac" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,80,170,.12);">🇺🇸</div>
+            <div class="team-header-info">
+              <div class="team-name-main">OnlyFans American Racing Team</div>
+              <div class="team-base">📍 Stati Uniti | Team americano</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">American Racing conferma la coppia formata da Filip Salač e Joe Roberts. Il pilota ceco continua il proprio percorso con la squadra statunitense, mentre Roberts rimane il riferimento americano del team. L'obiettivo è tornare stabilmente nelle posizioni di vertice e lottare per i podi.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">12</div>
+                <div class="team-rider-flag">🇨🇿</div>
+                <a href="pilota.html?id=filip_salac" class="team-rider-name" style="text-decoration:none;color:inherit;">Filip Salač</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">16</div>
+                <div class="team-rider-flag">🇺🇸</div>
+                <a href="pilota.html?id=joe_roberts" class="team-rider-name" style="text-decoration:none;color:inherit;">Joe Roberts</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IDEMITSU HONDA TEAM ASIA -->
+        <!-- Formazione 2027 non inserita: in attesa di conferma ufficiale -->
+
+        <!-- QJMOTOR MSI -->
+        <div class="team-card" data-search="qjmotor msi ivan ortola angel piqueras" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,166,0,.12);">🔩</div>
+            <div class="team-header-info">
+              <div class="team-name-main">QJMOTOR - MSI</div>
+              <div class="team-base">📍 Spagna | Costruttore QJMOTOR</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">MSI conferma entrambi i piloti per il 2027. Iván Ortolá prosegue dopo aver dimostrato competitività nella classe intermedia, mentre Ángel Piqueras affronta la seconda stagione in Moto2 con l'obiettivo di crescere e migliorare i propri risultati. La squadra punta sulla continuità della formazione.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">4</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=ivan_ortola" class="team-rider-name" style="text-decoration:none;color:inherit;">Iván Ortolá</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">36</div>
+                <div class="team-rider-flag">🇪🇸</div>
+                <a href="pilota.html?id=angel_piqueras" class="team-rider-name" style="text-decoration:none;color:inherit;">Ángel Piqueras</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPEEDRS -->
+        <div class="team-card" data-search="speedrs boscoscuro luca lunetta guido pini" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(247,166,0,.12);">⚡</div>
+            <div class="team-header-info">
+              <div class="team-name-main">SpeedRS Team</div>
+              <div class="team-base">📍 Italia | Struttura di Luca Boscoscuro</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">La squadra di Luca Boscoscuro rinnova la propria formazione puntando su due piloti italiani. Luca Lunetta resta nel team dopo il debutto nella classe intermedia, mentre Guido Pini sale dalla Moto3 e affronta una nuova sfida nel mondiale. La squadra continuerà a sviluppare il proprio progetto tecnico con il telaio Boscoscuro.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Boscoscuro Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Boscoscuro</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">32</div>
+                <div class="team-rider-flag">🇮🇹</div>
+                <a href="pilota.html?id=luca_lunetta" class="team-rider-name" style="text-decoration:none;color:inherit;">Luca Lunetta</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">94</div>
+                <div class="team-rider-flag">🇮🇹</div>
+                <a href="pilota.html?id=guido_pini" class="team-rider-name" style="text-decoration:none;color:inherit;">Guido Pini</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOMOVEN IDROFOGLIA RW RACING -->
+        <div class="team-card" data-search="rw racing momoven idrofoglia deniz oncu milan pawelec" style="--tc:#f7a600;">
+          <div class="team-color-bar"></div>
+          <div class="team-card-header">
+            <div class="team-emblem" style="background:rgba(0,150,210,.12);">🌊</div>
+            <div class="team-header-info">
+              <div class="team-name-main">Momoven Idrofoglia RW Racing Team</div>
+              <div class="team-base">📍 Paesi Bassi | Team olandese</div>
+            </div>
+            <span class="team-badge m2-badge">Moto2</span>
+          </div>
+          <div class="team-body">
+            <div class="team-story">RW Racing si presenta al 2027 con una coppia completamente rinnovata. Deniz Öncü arriva da Marc VDS e ritrova una Kalex, mentre Milan Pawelec debutta a tempo pieno nella classe intermedia dopo essersi messo in evidenza nel campionato europeo Moto2. Una formazione internazionale che punta a crescere durante la stagione.</div>
+            <div class="team-moto-box">
+              <div class="team-moto-icon">🏍️</div>
+              <div class="team-moto-info">
+                <div class="team-moto-name">Kalex Moto2</div>
+                <div class="team-moto-detail">Triumph 765cc · 3 cilindri in linea · Telaio Kalex</div>
+              </div>
+            </div>
+            <div class="team-riders-label">Piloti 2027</div>
+            <div class="team-riders">
+              <div class="team-rider-row">
+                <div class="team-rider-num">53</div>
+                <div class="team-rider-flag">🇹🇷</div>
+                <a href="pilota.html?id=deniz_oncu" class="team-rider-name" style="text-decoration:none;color:inherit;">Deniz Öncü</a>
+              </div>
+              <div class="team-rider-row">
+                <div class="team-rider-num">96</div>
+                <div class="team-rider-flag">🇵🇱</div>
+                <a href="pilota.html?id=milan_pawelec" class="team-rider-name" style="text-decoration:none;color:inherit;">Milan Pawelec</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HONDA HRC ASIA IDEMITSU -->
+        <div class="team-card" data-search="honda hrc asia idemitsu mario aji taiyo furusato" style="--tc:#f7a600;">
+            <div class="team-color-bar"></div>
+            <div class="team-card-header">
+                <div class="team-emblem" style="background:rgba(247,166,0,.12);">🇯🇵</div>
+                <div class="team-header-info">
+                    <div class="team-name-main">Honda HRC Asia IDEMITSU</div>
+                    <div class="team-base">Giappone</div>
+                </div>
+                <span class="team-badge m2-badge">Moto2</span>
+            </div>
+
+            <div class="team-body">
+                <p class="team-story">
+                    Il progetto asiatico di Honda continua anche nel 2027 con una nuova
+                    denominazione: Honda HRC Asia IDEMITSU. La squadra prosegue il
+                    proprio percorso di crescita e sviluppo dei giovani talenti
+                    provenienti dall'Asia.
+                </p>
+
+                <div class="team-moto-box">
+                    <div class="team-riders-label">Telaio</div>
+                    <div>Kalex</div>
+                </div>
+
+                <div class="team-riders-label">Piloti 2027</div>
+                <div class="team-riders">
+                    <div class="team-rider-row">
+                        <span class="team-rider-num">—</span>
+                        <span class="team-rider-flag">🇯🇵</span>
+                        <span class="team-rider-name">Da confermare</span>
+                        <span class="team-rider-note">2027</span>
+                    </div>
+                    <div class="team-rider-row">
+                        <span class="team-rider-num">—</span>
+                        <span class="team-rider-flag">🇮🇩</span>
+                        <span class="team-rider-name">Da confermare</span>
+                        <span class="team-rider-note">2027</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
       </div><!-- /grid-moto2 -->
     </div>
 
@@ -1527,20 +1772,20 @@
     <aside class="team-sidebar-col">
       <div class="team-standings-card">
         <div class="team-standings-title">🏆 Classifica Moto2</div>
-        <div class="standings-row top-1"><span class="standings-rank">1</span><span class="standings-name">LIQUI MOLY Dynavolt Intact GP 🏆</span><span class="standings-pts">518.5</span></div>
-        <div class="standings-row top-2"><span class="standings-rank">2</span><span class="standings-name">CFMOTO Inde Aspar Team</span><span class="standings-pts">442</span></div>
-        <div class="standings-row top-3"><span class="standings-rank">3</span><span class="standings-name">BLU CRU Pramac Yamaha Moto2</span><span class="standings-pts">332.5</span></div>
-        <div class="standings-row"><span class="standings-rank">4</span><span class="standings-name">QJMOTOR MSI</span><span class="standings-pts">257.5</span></div>
-        <div class="standings-row"><span class="standings-rank">5</span><span class="standings-name">OnlyFans American Racing Team</span><span class="standings-pts">217</span></div>
-        <div class="standings-row"><span class="standings-rank">6</span><span class="standings-name">Italtrans Racing</span><span class="standings-pts">206</span></div>
-        <div class="standings-row"><span class="standings-rank">7</span><span class="standings-name">Beta Tools SpeedRS Team</span><span class="standings-pts">196</span></div>
-        <div class="standings-row"><span class="standings-rank">8</span><span class="standings-name">ITALJET Gresini Moto2</span><span class="standings-pts">165.5</span></div>
-        <div class="standings-row"><span class="standings-rank">9</span><span class="standings-name">REDS Fantic Racing</span><span class="standings-pts">156.5</span></div>
-        <div class="standings-row"><span class="standings-rank">10</span><span class="standings-name">Red Bull KTM Ajo</span><span class="standings-pts">154.5</span></div>
-        <div class="standings-row"><span class="standings-rank">11</span><span class="standings-name">KLINT Racing Team</span><span class="standings-pts">96</span></div>
-        <div class="standings-row"><span class="standings-rank">12</span><span class="standings-name">ELF Marc VDS Racing Team</span><span class="standings-pts">72</span></div>
-        <div class="standings-row"><span class="standings-rank">13</span><span class="standings-name">Momoven Idrofoglia RW Racing Team</span><span class="standings-pts">46</span></div>
-        <div class="standings-row"><span class="standings-rank">14</span><span class="standings-name">Honda Team Asia</span><span class="standings-pts">20</span></div>
+        <div class="standings-row top-1"><span class="standings-rank">1</span><span class="standings-name">LIQUI MOLY Dynavolt Intact GP</span><span class="standings-pts">0</span></div>
+        <div class="standings-row top-2"><span class="standings-rank">2</span><span class="standings-name">CFMOTO Inde Aspar Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row top-3"><span class="standings-rank">3</span><span class="standings-name">BLU CRU Pramac Yamaha Moto2</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">4</span><span class="standings-name">QJMOTOR MSI</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">5</span><span class="standings-name">OnlyFans American Racing Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">6</span><span class="standings-name">Italtrans Racing</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">7</span><span class="standings-name">Beta Tools SpeedRS Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">8</span><span class="standings-name">ITALJET Gresini Moto2</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">9</span><span class="standings-name">REDS Fantic Racing</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">10</span><span class="standings-name">Red Bull KTM Ajo</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">11</span><span class="standings-name">KLINT Racing Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">12</span><span class="standings-name">ELF Marc VDS Racing Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">13</span><span class="standings-name">Momoven Idrofoglia RW Racing Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">14</span><span class="standings-name">Honda Team Asia</span><span class="standings-pts">0</span></div>
       </div>
     </aside>
 
@@ -1552,291 +1797,504 @@
   <div class="team-layout-flex">
     
     <!-- COLONNA SINISTRA -->
-    <div class="team-content-col">
-      <div class="search-bar">
-      <input id="search-moto3" oninput="filterCards(this.value,'moto3')" placeholder="🔍 Cerca team..." type="text"/>
-      </div>
-      <div class="teams-grid" id="grid-moto3">
-      <div class="team-card" data-search="aspar cfmoto moto3 quiles morelli gaviota" style="--tc:#00b4d8;">
+<div class="team-content-col">
+  <div class="search-bar">
+    <input id="search-moto3" oninput="filterCards(this.value,'moto3')" placeholder="🔍 Cerca team..." type="text"/>
+  </div>
+
+  <div class="teams-grid" id="grid-moto3">
+
+    <!-- CFMOTO ASPAR -->
+    <div class="team-card" data-search="aspar cfmoto moto3 carlos cano marco morelli" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">⭐</div>
-      <div class="team-header-info">
-      <div class="team-name-main">CFMOTO Gaviota Aspar Team Moto3</div>
-      <div class="team-base">📍 Valencia, Spagna  |  Costruttore CFMOTO</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">⭐</div>
+        <div class="team-header-info">
+          <div class="team-name-main">CFMOTO Gaviota Aspar Team Moto3</div>
+          <div class="team-base">📍 Valencia, Spagna | Costruttore CFMOTO</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">La squadra più forte della Moto3 2026. Máximo Quiles cerca di distruggere il record fatto da David Alonso di 14 vittorie, stabilendo di fatto il record assoluto di punti nelle prime cinque gare della storia della Moto3 (115 punti), superando Maverick Viñales del 2013. Marco Morelli, argentino di grande talento, è il suo gregario-competitore.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">CFMOTO Moto3</div><div class="team-moto-detail">250cc · 4 tempi · ~60 CV · Telaio CFMOTO</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">28</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=maximo_quiles" class="team-rider-name" style="text-decoration:none; color:inherit;">Máximo Quiles</a><div class="team-rider-note">🏆 MOTO 3 2026</div></div>
-      <div class="team-rider-row"><div class="team-rider-num">97</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=marco_morelli" class="team-rider-name" style="text-decoration:none; color:inherit;">Marco Morelli</a></div>
+        <div class="team-story">Dopo aver lanciato Máximo Quiles verso la classe intermedia, Aspar punta su una nuova coppia per il 2027. Marco Morelli prosegue con la squadra spagnola, affiancato da Carlos Cano, promosso dopo essersi messo in evidenza nelle categorie junior. L'obiettivo è restare ai vertici della Moto3.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">CFMOTO Moto3</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Prototipo Moto3</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">97</div>
+            <div class="team-rider-flag">🇦🇷</div>
+            <a href="pilota.html?id=marco_morelli" class="team-rider-name" style="text-decoration:none;color:inherit;">Marco Morelli</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">—</div>
+            <div class="team-rider-flag">🇪🇸</div>
+            <a href="pilota.html?id=carlos_cano" class="team-rider-name" style="text-decoration:none;color:inherit;">Carlos Cano</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="leopard racing pini fernandez honda moto3" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- LEOPARD RACING -->
+    <div class="team-card" data-search="leopard racing leonardo zanni david gonzalez honda moto3" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">🐆</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Leopard Racing</div>
-      <div class="team-base">📍 Lussemburgo  |  Fondatore: Ernst Gielen</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">🐆</div>
+        <div class="team-header-info">
+          <div class="team-name-main">Leopard Racing</div>
+          <div class="team-base">📍 Lussemburgo | Fondatore: Ernst Gielen</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Leopard Racing è una delle realtà più apprezzate della Moto3, con una storia di scoperta di talenti. Guido Pini, primo italiano a vincere in Moto3 dopo Dennis Foggia nel 2022, è la sorpresa della stagione. Adrián Fernández cerca costanza per un approdo nella classe di mezzo.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Honda NSF250RW</div><div class="team-moto-detail">250cc · 4 tempi · ~60 CV · Telaio Honda</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">94</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=guido_pini" class="team-rider-name" style="text-decoration:none; color:inherit;">Guido Pini</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">31</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=adrian_fernandez" class="team-rider-name" style="text-decoration:none; color:inherit;">Adrián Fernández</a></div>
+        <div class="team-story">Leopard Racing riparte nel 2027 con una formazione completamente rinnovata. Leonardo Zanni e David González saranno i due portacolori della squadra, chiamati a raccogliere l'eredità dei piloti che hanno contribuito ai successi del team nella categoria cadetta.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">Honda NSF250RW</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Telaio Honda</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">57</div>
+            <div class="team-rider-flag">🇮🇹</div>
+            <a href="pilota.html?id=leonardo_zanni" class="team-rider-name" style="text-decoration:none;color:inherit;">Leonardo Zanni</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">71</div>
+            <div class="team-rider-flag">🇪🇸</div>
+            <a href="pilota.html?id=david_gonzalez" class="team-rider-name" style="text-decoration:none;color:inherit;">David González</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="ajo red bull ktm moto3 carpe uriarte" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- RED BULL KTM AJO -->
+    <div class="team-card" data-search="ajo red bull ktm moto3 brian uriarte rico salmela" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,127,0,.12);">🔶</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Red Bull KTM Ajo Moto3</div>
-      <div class="team-base">📍 Finlandia  |  Dir. Aki Ajo</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(247,127,0,.12);">🔶</div>
+        <div class="team-header-info">
+          <div class="team-name-main">Red Bull KTM Ajo Moto3</div>
+          <div class="team-base">📍 Finlandia | Dir. Aki Ajo</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">La versione Moto3 del team Ajo porta avanti la tradizione di lanciare futuri campioni. Álvaro Carpe, spagnolo, cerca di lottare per il titolo. Brian Uriarte, vincitore del Red Bull Rookies Cup e del JuniorGP 2025, è al debutto assoluto nel mondiale.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM RC 250 GP</div><div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">83</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=alvaro_carpe" class="team-rider-name" style="text-decoration:none; color:inherit;">Álvaro Carpe</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">51</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=brian_uriarte" class="team-rider-name" style="text-decoration:none; color:inherit;">Brian Uriarte</a></div>
+        <div class="team-story">Il team Ajo conferma la propria attenzione verso i giovani talenti e si presenta al via del 2027 con Brian Uriarte e Rico Salmela. Entrambi arrivano con esperienza nelle categorie propedeutiche e rappresentano una coppia giovane sulla quale la struttura finlandese punta per la nuova stagione.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">KTM RC 250 GP</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">51</div>
+            <div class="team-rider-flag">🇪🇸</div>
+            <a href="pilota.html?id=brian_uriarte" class="team-rider-name" style="text-decoration:none;color:inherit;">Brian Uriarte</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">27</div>
+            <div class="team-rider-flag">🇫🇮</div>
+            <a href="pilota.html?id=rico_salmela" class="team-rider-name" style="text-decoration:none;color:inherit;">Rico Salmela</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="ktm tech3 salmela perrone moto3 red bull" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- RED BULL KTM TECH3 -->
+    <div class="team-card" data-search="ktm tech3 adrian fernandez kristian daniel moto3 red bull" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(247,127,0,.12);">🟠</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Red Bull KTM Tech3 Moto3</div>
-      <div class="team-base">📍 Francia  |  Team satellite KTM</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(247,127,0,.12);">🟠</div>
+        <div class="team-header-info">
+          <div class="team-name-main">Red Bull KTM Tech3 Moto3</div>
+          <div class="team-base">📍 Francia | Team satellite KTM</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">La versione Moto3 di Tech3 porta due nazioni distanti: Rico Salmela dalla Finlandia e Valentín Perrone dall'Argentina. Entrambi sono giovani in rampa di lancio, con Perrone già sul podio a Buriram. Il team punta a crescere nel corso della stagione.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM RC 250 GP</div><div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">27</div><div class="team-rider-flag">🇫🇮</div><a href="pilota.html?id=rico_salmela" class="team-rider-name" style="text-decoration:none; color:inherit;">Rico Salmela</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">73</div><div class="team-rider-flag">🇦🇷</div><a href="pilota.html?id=valentin_perrone" class="team-rider-name" style="text-decoration:none; color:inherit;">Valentín Perrone</a></div>
+        <div class="team-story">Tech3 rinnova la propria formazione per il 2027. Adrián Fernández porta in squadra l'esperienza maturata nel Mondiale, mentre Kristian Daniel Jr affronta una nuova sfida nella categoria. Il team francese punta a consolidare la propria presenza nella parte alta della classifica.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">KTM RC 250 GP</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">31</div>
+            <div class="team-rider-flag">🇪🇸</div>
+            <a href="pilota.html?id=adrian_fernandez" class="team-rider-name" style="text-decoration:none;color:inherit;">Adrián Fernández</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">70</div>
+            <div class="team-rider-flag">🇺🇸</div>
+            <a href="pilota.html?id=kristian_daniel_jr" class="team-rider-name" style="text-decoration:none;color:inherit;">Kristian Daniel Jr</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="intact dynavolt moto3 munoz almansa ktm liqui moly" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- INTACT GP -->
+    <div class="team-card" data-search="intact dynavolt moto3 jesus rios fernando bujosa ktm liqui moly" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">💧</div>
-      <div class="team-header-info">
-      <div class="team-name-main">LIQUI MOLY Dynavolt Intact GP Moto3</div>
-      <div class="team-base">📍 Germania  |  Team tedesco</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">💧</div>
+        <div class="team-header-info">
+          <div class="team-name-main">LIQUI MOLY Dynavolt Intact GP Moto3</div>
+          <div class="team-base">📍 Germania | Team tedesco</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Team tedesco affidabile in Moto3. David Muñoz (assente nei round 2-3 per infortuni) cerca di far risultati per poter salire nella classe di mezzo, e David Almansa (assente al round 3) hanno avuto stagioni difficili. Marcos Uriarte li ha sostituiti in alcune gare. Il potenziale della coppia è dimostrato dai buoni piazzamenti nelle gare disputate.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM RC 250 GP</div><div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">64</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=david_munoz" class="team-rider-name" style="text-decoration:none; color:inherit;">David Muñoz</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">22</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=david_almansa" class="team-rider-name" style="text-decoration:none; color:inherit;">David Almansa</a></div>
+        <div class="team-story">La struttura tedesca riparte nel 2027 con due nuovi piloti: Jesús Ríos e Fernando Bujosa. La squadra punta a valorizzare entrambi i giovani talenti, accompagnandoli nella crescita e nella ricerca di risultati importanti nella classe cadetta.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">KTM RC 250 GP</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">54</div>
+            <div class="team-rider-flag">🇪🇸</div>
+            <a href="pilota.html?id=jesus_rios" class="team-rider-name" style="text-decoration:none;color:inherit;">Jesús Ríos</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">69</div>
+            <div class="team-rider-flag">🇪🇸</div>
+            <a href="pilota.html?id=fernando_bujosa" class="team-rider-name" style="text-decoration:none;color:inherit;">Fernando Bujosa</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="honda team asia moto3 pratama mitani nsf250" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- HONDA TEAM ASIA -->
+    <div class="team-card" data-search="honda team asia hrc moto3 veda pratama zen mitani" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(204,0,0,.12);">🏯</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Honda Team Asia Moto3</div>
-      <div class="team-base">📍 Asia  |  Team ufficiale Honda Asia</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(204,0,0,.12);">🏯</div>
+        <div class="team-header-info">
+          <div class="team-name-main">Honda HRC Asia Moto3</div>
+          <div class="team-base">📍 Asia | Team ufficiale Honda Asia</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Team Honda dedicato ai talenti asiatici. Veda Pratama, indonesiano, ha già dimostrato di essere a suo agio nel bagnato e sulle piste impegnative nelle categoire precedenti alla Moto3. Zen Mitani (Giappone) anche lui al debutto nel mondiale. Entrambi rappresentano il futuro della Moto3 nel mercato asiatico.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Honda NSF250RW</div><div class="team-moto-detail">250cc · 4 tempi · Honda ufficiale</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">9</div><div class="team-rider-flag">🇮🇩</div><a href="pilota.html?id=veda_pratama" class="team-rider-name" style="text-decoration:none; color:inherit;">Veda Pratama</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">32</div><div class="team-rider-flag">🇯🇵</div><a href="pilota.html?id=zen_mitani" class="team-rider-name" style="text-decoration:none; color:inherit;">Zen Mitani</a></div>
+        <div class="team-story">La struttura asiatica di Honda prosegue il proprio progetto nella classe cadetta anche nel 2027. La squadra è impegnata nella valorizzazione dei giovani talenti provenienti dall'Asia. La formazione ufficiale dei piloti per la nuova stagione è ancora da confermare.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">Honda NSF250RW</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Honda</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">—</div>
+            <div class="team-rider-flag">—</div>
+            <span class="team-rider-name">Da confermare</span>
+            <div class="team-rider-note">2027</div>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">—</div>
+            <div class="team-rider-flag">—</div>
+            <span class="team-rider-name">Da confermare</span>
+            <div class="team-rider-note">2027</div>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="levelup mta esteban bertelle moto3 ktm" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- LEVELUP MTA -->
+    <div class="team-card" data-search="levelup mta benat fernandez leo rammerstorfer moto3 ktm" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">⬆️</div>
-      <div class="team-header-info">
-      <div class="team-name-main">LEVELUP – MTA</div>
-      <div class="team-base">📍 Italia  |  Team italiano emergente</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">⬆️</div>
+        <div class="team-header-info">
+          <div class="team-name-main">LEVELUP – MTA</div>
+          <div class="team-base">📍 Italia | Team italiano emergente</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Il team LEVELUP-MTA porta in griglia due piloti con caratteristiche diverse. Joel Esteban, spagnolo, è un habitué della zona punti. Matteo Bertelle, italiano, ha avuto una storia difficilissima: dopo gravi infortuni nel 2025 (incluso un coma), è tornato sul podio a Le Mans 2026 con una prestazione emozionante.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM RC 250 GP</div><div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">78</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=joel_esteban" class="team-rider-name" style="text-decoration:none; color:inherit;">Joel Esteban</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">18</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=matteo_bertelle" class="team-rider-name" style="text-decoration:none; color:inherit;">Matteo Bertelle</a></div>
+        <div class="team-story">LEVELUP-MTA si presenta al 2027 con Beñat Fernández e Leo Rammerstorfer. Due giovani piloti con percorsi differenti, pronti a proseguire la propria crescita nel Mondiale Moto3. La squadra italiana punta a essere competitiva e a portare entrambi regolarmente in zona punti.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">Moto3</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Prototipo Moto3</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">7</div>
+            <div class="team-rider-flag">🇪🇸</div>
+            <a href="pilota.html?id=benat_fernandez" class="team-rider-name" style="text-decoration:none;color:inherit;">Beñat Fernández</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">5</div>
+            <div class="team-rider-flag">🇦🇹</div>
+            <a href="pilota.html?id=leo_rammerstorfer" class="team-rider-name" style="text-decoration:none;color:inherit;">Leo Rammerstorfer</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="rivacold snipers honda moto3 carraro rios" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- RIVACOLD SNIPERS -->
+    <div class="team-card" data-search="rivacold snipers honda moto3 david da costa guillem planques" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">🎯</div>
-      <div class="team-header-info">
-      <div class="team-name-main">Rivacold Snipers Team</div>
-      <div class="team-base">📍 Italia  |  Team italiano in Moto3</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">🎯</div>
+        <div class="team-header-info">
+          <div class="team-name-main">Rivacold Snipers Team</div>
+          <div class="team-base">📍 Italia | Team italiano in Moto3</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Snipers è un team italiano che porta i colori della Honda in Moto3. Nicola Carraro (fino al Round 15, dal Round 16 fino a fine stagione sostituito da Kiattisak Singhapong) e Jesús Ríos (spagnolo) lottano per i punti in ogni gara. Il team punta alla crescita costante dei propri piloti nel corso della stagione.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Honda NSF250RW</div><div class="team-moto-detail">250cc · 4 tempi · Honda</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">10</div><div class="team-rider-flag">🇮🇹</div><a href="pilota.html?id=kiattisak_singhapong" class="team-rider-name" style="text-decoration:none; color:inherit;">Kiattisak Singhapong</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">54</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=jesus_rios" class="team-rider-name" style="text-decoration:none; color:inherit;">Jesús Ríos</a></div>
+        <div class="team-story">Il team italiano rinnova completamente la propria formazione per il 2027 e punta su due giovani piloti francesi: David Da Costa e Guillem Planques. Una coppia inedita che avrà il compito di crescere nel corso della stagione e conquistare risultati importanti.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">Honda NSF250RW</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Telaio Honda</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">72</div>
+            <div class="team-rider-flag">🇫🇷</div>
+            <a href="pilota.html?id=david_da_costa" class="team-rider-name" style="text-decoration:none;color:inherit;">David Da Costa</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">24</div>
+            <div class="team-rider-flag">🇫🇷</div>
+            <a href="pilota.html?id=guillem_planques" class="team-rider-name" style="text-decoration:none;color:inherit;">Guillem Planques</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="cip green power cruces ogden ktm moto3" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- CIP GREEN POWER -->
+    <div class="team-card" data-search="cip green power enzo bellon moto3 ktm" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">🌿</div>
-      <div class="team-header-info">
-      <div class="team-name-main">CIP Green Power</div>
-      <div class="team-base">📍 Francia  |  Team eco-sostenibile</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">🌿</div>
+        <div class="team-header-info">
+          <div class="team-name-main">CIP Green Power</div>
+          <div class="team-base">📍 Francia | Team francese</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Team francese con un'identità ecologica e di promozione dei giovani piloti. Adrián Cruces (Spagna) e Scott Ogden (Gran Bretagna) puntano alla zona punti. Cruces ha già mostrato buone capacità nel bagnato e un ottimo adattamento alla Moto3 dopo aver fatto un anno di Moto2 nel mondiale JuniorGp.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM RC 250 GP</div><div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">11</div><div class="team-rider-flag">🇪🇸</div><a href="pilota.html?id=adrian_cruces" class="team-rider-name" style="text-decoration:none; color:inherit;">Adrián Cruces</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">19</div><div class="team-rider-flag">🇬🇧</div><a href="pilota.html?id=scott_ogden" class="team-rider-name" style="text-decoration:none; color:inherit;">Scott Ogden</a></div>
+        <div class="team-story">La squadra francese ha confermato Enzo Bellon per il 2027. Il giovane pilota prosegue così il proprio percorso verso il Mondiale, mentre il team è ancora al lavoro per definire il nome del secondo componente della propria formazione.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">KTM RC 250 GP</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Prototipo Moto3</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">33</div>
+            <div class="team-rider-flag">🇫🇷</div>
+            <a href="pilota.html?id=enzo_bellon" class="team-rider-name" style="text-decoration:none;color:inherit;">Enzo Bellon</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">—</div>
+            <div class="team-rider-flag">—</div>
+            <span class="team-rider-name">Da confermare</span>
+            <div class="team-rider-note">2027</div>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="boe motorsports cfmoto buchanan moodley moto3" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- CODE MOTORSPORTS -->
+    <div class="team-card" data-search="code motorsports boe cormac buchanan giulio pugliese moto3" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">🌏</div>
-      <div class="team-header-info">
-      <div class="team-name-main">CODE Motorsports</div>
-      <div class="team-base">📍 Spagna </div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">🌏</div>
+        <div class="team-header-info">
+          <div class="team-name-main">CODE Motorsports</div>
+          <div class="team-base">📍 Spagna</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">BOE Motorsports porta in pista piloti del Commonwealth: il neozelandese Cormac Buchanan e il sudafricano Ruche Moodley. Entrambi sono giovani che cercano di farsi strada nel mondo della Moto3. Il team punta alla zona punti come traguardo stagionale.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">BOE Motorsports </div><div class="team-moto-detail">250cc · 4 tempi · Telaio</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">14</div><div class="team-rider-flag">🇳🇿</div><a href="pilota.html?id=cormac_buchanan" class="team-rider-name" style="text-decoration:none; color:inherit;">Cormac Buchanan</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">21</div><div class="team-rider-flag">🇿🇦</div><a href="pilota.html?id=ruche_moodley" class="team-rider-name" style="text-decoration:none; color:inherit;">Ruche Moodley</a></div>
+        <div class="team-story">CODE Motorsports si prepara alla stagione 2027 con una formazione internazionale. Cormac Buchanan prosegue la propria avventura nel Mondiale, mentre Giulio Pugliese si unisce alla squadra per affrontare la sua prima stagione completa nella categoria.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">Moto3</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Prototipo Moto3</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">14</div>
+            <div class="team-rider-flag">🇳🇿</div>
+            <a href="pilota.html?id=cormac_buchanan" class="team-rider-name" style="text-decoration:none;color:inherit;">Cormac Buchanan</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">31</div>
+            <div class="team-rider-flag">🇮🇹</div>
+            <a href="pilota.html?id=giulio_pugliese" class="team-rider-name" style="text-decoration:none;color:inherit;">Giulio Pugliese</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="mlav gryd kelso o'shea ktm moto3 australia irlanda" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- GRYD RACING -->
+    <div class="team-card" data-search="gryd mlav racing joel kelso eddie oshea honda moto3" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">🦅</div>
-      <div class="team-header-info">
-      <div class="team-name-main">GRYD – MLav Racing</div>
-      <div class="team-base">📍 Australia  |  Team australiano KTM</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">🦅</div>
+        <div class="team-header-info">
+          <div class="team-name-main">GRYD Racing</div>
+          <div class="team-base">📍 Australia | Team australiano</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Joel Kelso, australiano, è la principale attrattiva del team. Eddie O'Shea, irlandese, porta le prime soddisfazioni della sua nazione nella Moto3. Il team australiano porta un'identità unica nel paddock.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM RC 250 GP</div><div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">66</div><div class="team-rider-flag">🇦🇺</div><a href="pilota.html?id=joel_kelso" class="team-rider-name" style="text-decoration:none; color:inherit;">Joel Kelso</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">8</div><div class="team-rider-flag">🇮🇪</div><a href="pilota.html?id=eddie_o_shea" class="team-rider-name" style="text-decoration:none; color:inherit;">Eddie O'Shea</a></div>
+        <div class="team-story">GRYD Racing conferma Joel Kelso per il 2027 e affianca all'australiano Eddie O'Shea. La squadra prosegue così il proprio progetto nel Mondiale Moto3, puntando su una coppia internazionale e sulla continuità del lavoro svolto nelle ultime stagioni.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">Honda NSF250RW</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Telaio Honda</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">66</div>
+            <div class="team-rider-flag">🇦🇺</div>
+            <a href="pilota.html?id=joel_kelso" class="team-rider-name" style="text-decoration:none;color:inherit;">Joel Kelso</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">8</div>
+            <div class="team-rider-flag">🇮🇪</div>
+            <a href="pilota.html?id=eddie_o_shea" class="team-rider-name" style="text-decoration:none;color:inherit;">Eddie O'Shea</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="frinsa mt helmets msi yamanaka danish ktm moto3" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- AEON CREDIT MT HELMETS MSI -->
+    <div class="team-card" data-search="aeon credit mt helmets msi yamanaka danish perrone moto3" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">⛑️</div>
-      <div class="team-header-info">
-      <div class="team-name-main">AEON Credit - MT Helmets - MSI</div>
-      <div class="team-base">📍 Spagna  |  Sponsor: MT Helmets</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">⛑️</div>
+        <div class="team-header-info">
+          <div class="team-name-main">AEON Credit - MT Helmets - MSI</div>
+          <div class="team-base">📍 Spagna | Sponsor: MT Helmets</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">Team con sponsorizzazione del produttore di caschi MT Helmets. Ryusei Yamanaka (Giappone) e Hakim Danish (Malesia) portano l'orgoglio asiatico in pista. Danish ha già debuttato nel 2025 come wildcard e ora è a tempo pieno nella categoria.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">KTM RC 250 GP</div><div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">6</div><div class="team-rider-flag">🇯🇵</div><a href="pilota.html?id=ryusei_yamanaka" class="team-rider-name" style="text-decoration:none; color:inherit;">Ryusei Yamanaka</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">13</div><div class="team-rider-flag">🇲🇾</div><a href="pilota.html?id=hakim_danish" class="team-rider-name" style="text-decoration:none; color:inherit;">Hakim Danish</a></div>
+        <div class="team-story">La squadra spagnola conferma Hakim Danish e Valentín Perrone per il 2027. Il malese e l'argentino rappresentano una coppia giovane e internazionale, con l'obiettivo di consolidarsi nella categoria e lottare con continuità per le posizioni di vertice.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">KTM RC 250 GP</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Telaio KTM</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">13</div>
+            <div class="team-rider-flag">🇲🇾</div>
+            <a href="pilota.html?id=hakim_danish" class="team-rider-name" style="text-decoration:none;color:inherit;">Hakim Danish</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">73</div>
+            <div class="team-rider-flag">🇦🇷</div>
+            <a href="pilota.html?id=valentin_perrone" class="team-rider-name" style="text-decoration:none;color:inherit;">Valentín Perrone</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="team-card" data-search="sic58 o'gorman rammerstorfer honda moto3 italia" style="--tc:#00b4d8;">
+    </div>
+
+    <!-- SIC58 SQUADRA CORSE -->
+    <div class="team-card" data-search="sic58 o'gorman ogorman ruche moodley honda moto3 italia" style="--tc:#00b4d8;">
       <div class="team-color-bar"></div>
       <div class="team-card-header">
-      <div class="team-emblem" style="background:rgba(0,180,216,.12);">58</div>
-      <div class="team-header-info">
-      <div class="team-name-main">SIC58 Squadra Corse</div>
-      <div class="team-base">📍 Italia  |  In memoria di Marco Simoncelli</div>
-      </div>
-      <span class="team-badge m3-badge">Moto3</span>
+        <div class="team-emblem" style="background:rgba(0,180,216,.12);">58</div>
+        <div class="team-header-info">
+          <div class="team-name-main">SIC58 Squadra Corse</div>
+          <div class="team-base">📍 Italia | In memoria di Marco Simoncelli</div>
+        </div>
+        <span class="team-badge m3-badge">Moto3</span>
       </div>
       <div class="team-body">
-      <div class="team-story">SIC58 nasce in onore di Marco Simoncelli, il "Super Sic" scomparso nel 2011, e porta avanti la sua eredità nel Motomondiale. Casey O'Gorman (Irlanda) e Leo Rammerstorfer (Austria) sono i portacolori 2026 di questo team dal forte significato emotivo.</div>
-      <div class="team-moto-box"><div class="team-moto-icon">🏍️</div><div class="team-moto-info"><div class="team-moto-name">Honda NSF250RW</div><div class="team-moto-detail">250cc · 4 tempi · Honda</div></div></div>
-      <div class="team-riders-label">Piloti 2026</div>
-      <div class="team-riders">
-      <div class="team-rider-row"><div class="team-rider-num">67</div><div class="team-rider-flag">🇮🇪</div><a href="pilota.html?id=casey_ogorman" class="team-rider-name" style="text-decoration:none; color:inherit;">Casey O'Gorman</a></div>
-      <div class="team-rider-row"><div class="team-rider-num">5</div><div class="team-rider-flag">🇦🇹</div><a href="pilota.html?id=leo_rammerstorfer" class="team-rider-name" style="text-decoration:none; color:inherit;">Leo Rammerstorfer</a></div>
+        <div class="team-story">SIC58 nasce in onore di Marco Simoncelli e continua a portare avanti la sua eredità nel Motomondiale. Per il 2027 Casey O'Gorman resta nella squadra e sarà affiancato da Ruche Moodley, in una formazione che unisce continuità e nuovi stimoli.</div>
+        <div class="team-moto-box">
+          <div class="team-moto-icon">🏍️</div>
+          <div class="team-moto-info">
+            <div class="team-moto-name">Honda NSF250RW</div>
+            <div class="team-moto-detail">250cc · 4 tempi · Honda</div>
+          </div>
+        </div>
+        <div class="team-riders-label">Piloti 2027</div>
+        <div class="team-riders">
+          <div class="team-rider-row">
+            <div class="team-rider-num">67</div>
+            <div class="team-rider-flag">🇮🇪</div>
+            <a href="pilota.html?id=casey_ogorman" class="team-rider-name" style="text-decoration:none;color:inherit;">Casey O'Gorman</a>
+          </div>
+          <div class="team-rider-row">
+            <div class="team-rider-num">21</div>
+            <div class="team-rider-flag">🇿🇦</div>
+            <a href="pilota.html?id=ruche_moodley" class="team-rider-name" style="text-decoration:none;color:inherit;">Ruche Moodley</a>
+          </div>
+        </div>
       </div>
-      </div>
-      </div>
-      </div><!-- /grid-moto3 -->
+    </div>
+
+  </div><!-- /grid-moto3 -->
     </div>
 
     <!-- COLONNA DESTRA: CLASSIFICA SQUADRE MOTO3 -->
     <aside class="team-sidebar-col">
       <div class="team-standings-card">
         <div class="team-standings-title">🏆 Classifica Moto3</div>
-        <div class="standings-row top-1"><span class="standings-rank">1</span><span class="standings-name">CFMOTO Gaviota Aspar Team 🏆</span><span class="standings-pts">584</span></div>
-        <div class="standings-row top-2"><span class="standings-rank">2</span><span class="standings-name">Red Bull KTM Ajo</span><span class="standings-pts">474</span></div>
-        <div class="standings-row top-3"><span class="standings-rank">3</span><span class="standings-name">LIQUI MOLY Intact GP</span><span class="standings-pts">378</span></div>
-        <div class="standings-row"><span class="standings-rank">4</span><span class="standings-name">Leopard Racing</span><span class="standings-pts">297</span></div>
-        <div class="standings-row"><span class="standings-rank">5</span><span class="standings-name">Red Bull KTM Tech3</span><span class="standings-pts">251</span></div>
-        <div class="standings-row"><span class="standings-rank">6</span><span class="standings-name">LEVEL UP - MTA</span><span class="standings-pts">194</span></div>
-        <div class="standings-row"><span class="standings-rank">7</span><span class="standings-name">AEON Credit - MT Helmets - MSI</span><span class="standings-pts">181</span></div>
-        <div class="standings-row"><span class="standings-rank">8</span><span class="standings-name">Honda Team Asia</span><span class="standings-pts">155</span></div>
-        <div class="standings-row"><span class="standings-rank">9</span><span class="standings-name">GRYD Racing</span><span class="standings-pts">151</span></div>
-        <div class="standings-row"><span class="standings-rank">10</span><span class="standings-name">CIP Green Power</span><span class="standings-pts">138</span></div>
-        <div class="standings-row"><span class="standings-rank">11</span><span class="standings-name">SIC58 Squadra Corse</span><span class="standings-pts">75</span></div>
-        <div class="standings-row"><span class="standings-rank">12</span><span class="standings-name">Rivacold Snipers</span><span class="standings-pts">57</span></div>
-        <div class="standings-row"><span class="standings-rank">13</span><span class="standings-name">CODE Motorsports</span><span class="standings-pts">5</span></div>
+        <div class="standings-row top-1"><span class="standings-rank">1</span><span class="standings-name">CFMOTO Gaviota Aspar Team</span><span class="standings-pts">0</span></div>
+        <div class="standings-row top-2"><span class="standings-rank">2</span><span class="standings-name">Red Bull KTM Ajo</span><span class="standings-pts">0</span></div>
+        <div class="standings-row top-3"><span class="standings-rank">3</span><span class="standings-name">LIQUI MOLY Intact GP</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">4</span><span class="standings-name">Leopard Racing</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">5</span><span class="standings-name">Red Bull KTM Tech3</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">6</span><span class="standings-name">LEVEL UP - MTA</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">7</span><span class="standings-name">AEON Credit - MT Helmets - MSI</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">8</span><span class="standings-name">Honda Team Asia</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">9</span><span class="standings-name">GRYD Racing</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">10</span><span class="standings-name">CIP Green Power</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">11</span><span class="standings-name">SIC58 Squadra Corse</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">12</span><span class="standings-name">Rivacold Snipers</span><span class="standings-pts">0</span></div>
+        <div class="standings-row"><span class="standings-rank">13</span><span class="standings-name">CODE Motorsports</span><span class="standings-pts">0</span></div>
       </div>
     </aside>
 

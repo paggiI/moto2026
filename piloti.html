@@ -843,9 +843,9 @@
 <div class="tab-bar-wrapper">
 <div class="tab-bar">
 <button class="tab-btn active-all" onclick="filterClass('all',this)">🏁 Tutte le classi</button>
-<button class="tab-btn" onclick="filterClass('motogp',this)">🟠 MotoGP (22+11)</button>
-<button class="tab-btn" onclick="filterClass('moto2',this)">🟡 Moto2 (28+7)</button>
-<button class="tab-btn" onclick="filterClass('moto3',this)">🔵 Moto3 (26+9)</button>
+<button class="tab-btn" onclick="filterClass('motogp',this)">🟠 MotoGP (22)</button>
+<button class="tab-btn" onclick="filterClass('moto2',this)">🟡 Moto2 (26)</button>
+<button class="tab-btn" onclick="filterClass('moto3',this)">🔵 Moto3 (26)</button>
 </div>
 </div>
 <div style="background:var(--mid);border-bottom:1px solid var(--border);padding:.5rem 1.5rem;display:flex;align-items:center;gap:1rem;">
@@ -856,791 +856,789 @@
 </div>
 <div class="container">
 <main>
+
 <!-- ═══════════════ MOTOGP ═══════════════ -->
 <section class="class-section" id="sec-motogp">
 <div class="class-header">
-<span class="class-badge badge-gp">MotoGP</span>
-<h2>MotoGP 2026</h2>
-<span class="rider-count">22 piloti · 11 team</span>
-</div>
-<!-- Ducati Lenovo -->
-<div class="team-block">
-<div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Ducati Lenovo Team</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Ducati Desmosedici GP26</span>
-</div>
-<div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Francesco Bagnaia</div><div class="rider-meta">Ducati Desmosedici GP26</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 20 [Domenica], Round 21,22 (infortunio)<br/></div>
-</div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Marc Márquez</div><div class="rider-meta">Ducati Desmosedici GP26</div><div style="margin-top:.2rem; font-size:.85rem; color:var(--gp); font-family:'Barlow Condensed',sans-serif;">459 PTS WORLD CHAMPION</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 5 [Domenica], Round 6 (infortunio)<br/></div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Iker Lecuona <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R21-R22</span></div>
-<div class="rider-meta">Ducati Desmosedici GP26 — Sub. F. Bagnaia al Round 21-22</div>
-</div>
-</div>
-</div>
-<!-- Gresini -->
-<div class="team-block">
-<div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">BK8 Gresini Racing MotoGP</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Ducati Desmosedici GP25</span>
-</div>
-<div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Álex Márquez</div><div class="rider-meta">Ducati Desmosedici GP25</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 7-8-20-22 [Domenica] (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da M. Pirro al Round 7 - Sostituito da I.Lecuona ai Round 8 e 20</span></div>       
-</div>
-<div class="rider-card">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Fermín Aldeguer</div>
-<div class="rider-meta">Ducati Desmosedici GP25</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 1-11-12-18-19 (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da M. Pirro al Round 1, assente al Round 11, senza sostituzione, e ai Round 12, 18 e 19 sostituito da I. Lecuona</span>
-</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇮🇹</div>
-<div class="rider-name">Michele Pirro <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R1-R7</span></div>
-<div class="rider-meta">Ducati Desmosedici GP25 — Sub. Aldeguer al Round 1 - Sub. A. Marquez al Round 7</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Iker Lecuona <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R8-12-18-19-20</span></div>
-<div class="rider-meta">Ducati Desmosedici GP25/GP26 — Sub. A. Marquez al Round 8 e 20. Aldeguer ai Round 12, 18 e 19</div>
-</div>
-</div>
-</div>
-<!-- VR46 -->
-<div class="team-block">
-<div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Pertamina Enduro VR46 Racing Team</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Ducati Desmosedici GP25</span>
-</div>
-<div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Franco Morbidelli</div><div class="rider-meta">Ducati Desmosedici GP25</div></div>
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Fabio Di Giannantonio</div><div class="rider-meta">Ducati Desmosedici GP25</div></div>
-</div>
+  <span class="class-badge badge-gp">MotoGP</span>
+  <h2>MotoGP 2027</h2>
+  <span class="rider-count">22 piloti · 11 team</span>
 </div>
 <!-- Aprilia -->
 <div class="team-block">
 <div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Aprilia Racing</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Aprilia RS-GP26</span>
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Aprilia Racing</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Aprilia 850cc</span>
 </div>
 <div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Jorge Martín</div><div class="rider-meta">Aprilia RS-GP26</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 18 [Domenica] - 19 [Sabato dopo fp2 e Domenica]<br/>
-</div></div>
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Marco Bezzecchi</div><div class="rider-meta">Aprilia RS-GP26</div></div>
-<div class="rider-card" style="border-left:3px solid #3ef700;">
-<div class="rider-flag">🇮🇹</div>
-<div class="rider-name">Lorenzo Savadori <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">WILDCARD R4</span></div>
-<div class="rider-meta">Aprilia Racing — WildCard al Round 4</div>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Marco Bezzecchi</div>
+    <div class="rider-meta">Aprilia 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Francesco Bagnaia</div>
+    <div class="rider-meta">Aprilia 850cc</div>
+  </div>
 </div>
 </div>
-</div>
+
 <!-- Trackhouse -->
 <div class="team-block">
 <div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Trackhouse MotoGP Team</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Aprilia RS-GP25</span>
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">SuperFile Trackhouse MotoGP Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Aprilia 850cc</span>
 </div>
 <div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Raúl Fernández</div><div class="rider-meta">Aprilia RS-GP25</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 18 [Domenica] - 19 [Sabato e Domenica] (infortunio)<br/></div></div>
-<div class="rider-card"><div class="rider-flag">🇯🇵</div><div class="rider-name">Ai Ogura</div><div class="rider-meta">Aprilia RS-GP25</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 13 (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da L. Savadori al Round 13</span></div>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Enea Bastianini</div>
+    <div class="rider-meta">Aprilia 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Manuel González
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Aprilia 850cc</div>
+  </div>
 </div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇮🇹</div>
-<div class="rider-name">Lorenzo Savadori <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R13</span></div>
-<div class="rider-meta">Trackhouse MotoGP Team — Sub. Ogura al Round 13</div>
+</div>
+
+<!-- Ducati Lenovo -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Ducati Lenovo Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Ducati 850cc</span>
+</div>
+<div class="riders-row rc-gp">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Pedro Acosta</div>
+    <div class="rider-meta">Ducati 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Raúl Fernández</div>
+    <div class="rider-meta">Ducati 850cc</div>
+  </div>
 </div>
 </div>
+
+<!-- Gresini -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">BK8 Gresini Racing MotoGP</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Ducati 850cc</span>
 </div>
+<div class="riders-row rc-gp">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Joan Mir</div>
+    <div class="rider-meta">Ducati 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Daniel Holgado
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Ducati 850cc</div>
+  </div>
+</div>
+</div>
+
+<!-- VR46 -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Pertamina Enduro VR46 Racing Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Ducati 850cc</span>
+</div>
+<div class="riders-row rc-gp">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Fermín Aldeguer</div>
+    <div class="rider-meta">Ducati 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Nicolò Bulega
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Ducati 850cc</div>
+  </div>
+</div>
+</div>
+
 <!-- KTM Factory -->
 <div class="team-block">
 <div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Red Bull KTM Factory Racing</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">KTM RC16</span>
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Red Bull KTM Factory Racing</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">KTM 850cc</span>
 </div>
 <div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇿🇦</div><div class="rider-name">Brad Binder</div><div class="rider-meta">KTM RC16</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Pedro Acosta</div><div class="rider-meta">KTM RC16</div></div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Álex Márquez</div>
+    <div class="rider-meta">KTM 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Fabio Di Giannantonio</div>
+    <div class="rider-meta">KTM 850cc</div>
+  </div>
 </div>
 </div>
+
 <!-- KTM Tech3 -->
 <div class="team-block">
 <div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Red Bull KTM Tech3</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">KTM RC16</span>
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Red Bull KTM Tech3</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">KTM 850cc</span>
 </div>
 <div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Enea Bastianini</div><div class="rider-meta">Red Bull KTM Tech3</div></div>
-<div class="rider-card">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Maverick Viñales</div>
-<div class="rider-meta">Red Bull KTM Tech3</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 4-5-12-13-14-15-21[Da pre qualifica in poi]-22 (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da J. Folger al Round 5 e da P. Espargaró al Round 12-13-14-15-21-22</span>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Luca Marini</div>
+    <div class="rider-meta">KTM 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇦🇺</div>
+    <div class="rider-name">Senna Agius
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">KTM 850cc</div>
+  </div>
 </div>
 </div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇩🇪</div>
-<div class="rider-name">Jonas Folger <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R5</span></div>
-<div class="rider-meta">Red Bull KTM Tech3 — Sub. Vinales al Round 5 </div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Pol Espargaró <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R12-R13-R14-R15-R21-R22</span></div>
-<div class="rider-meta">Red Bull KTM Tech3 — Sub. Vinales ai Round 12-13-14-15-21[da Pre qualifica in poi]-22</div>
-</div>
-</div>
-</div>
-<!-- Yamaha Factory -->
-<div class="team-block">
-<div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Monster Energy Yamaha MotoGP Team</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Yamaha YZR-M1</span>
-</div>
-<div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇫🇷</div><div class="rider-name">Fabio Quartararo</div><div class="rider-meta">Yamaha YZR-M1</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 20 (Decisione Yamaha)<br/>
-            <span style="color:var(--muted);">Assente</span>
-</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Álex Rins</div><div class="rider-meta">Yamaha YZR-M1</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 20 (Decisione Yamaha)<br/>
-            <span style="color:var(--muted);">Assente</span>
-</div></div>
-<div class="rider-card" style="border-left:3px solid #3ef700;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Augusto Fernández<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">WILDCARD R4-R6-R10-R12</span></div>
-<div class="rider-meta">Yamaha Racing Factory — WildCard al Round 4-6-10-12</div>
-</div>
-</div>
-</div>
-<!-- Prima Pramac Yamaha -->
-<div class="team-block">
-<div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Prima Pramac Yamaha MotoGP</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Yamaha YZR-M1</span>
-</div>
-<div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇦🇺</div><div class="rider-name">Jack Miller</div><div class="rider-meta">Yamaha YZR-M1</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 20 (Decisione Yamaha)<br/>
-            <span style="color:var(--muted);">Assente</span>
-</div></div>
-<div class="rider-card"><div class="rider-flag">🇹🇷</div><div class="rider-name">Toprak Razgatlıoğlu</div><div class="rider-meta">Yamaha YZR-M1</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente dal Round 18 fino a fine stagione (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da Augusto Fernandez dal Round 18 a fine stagione (Round 22)</span></div>       
-</div>
-<div class="rider-card" style="border-left:3px solid #3ef700;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Augusto Fernández<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R18-R19-R20-R21-R22</span></div>
-<div class="rider-meta">Prima Pramac Yamaha — Sostituto dal Round 18 a fine stagione (Round 22) [No Round 20 per decisione Yamaha]</div>
-</div>
-</div>
-</div>
+
 <!-- Honda HRC -->
 <div class="team-block">
 <div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Honda HRC Castrol</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Honda RC213V</span>
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Honda HRC Castrol</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Honda 850cc</span>
 </div>
 <div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Joan Mir</div><div class="rider-meta">Honda RC213V</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 15-16-17-18-20-21 (infortunio)<br/>
-            <span style="color:var(--muted);">Sostituito da T. Nakagami al Round 15, da S. Chantra al Round 16, da A.Espargaró al Round 17 e da J. Dixon ai Round 20-21</span>
+  <div class="rider-card">
+    <div class="rider-flag">🇫🇷</div>
+    <div class="rider-name">Fabio Quartararo</div>
+    <div class="rider-meta">Honda 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇧🇷</div>
+    <div class="rider-name">Diogo Moreira</div>
+    <div class="rider-meta">Honda 850cc</div>
+  </div>
 </div>
 </div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇯🇵</div>
-<div class="rider-name">Takaaki Nakagami<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R15, WILDCARD R16</span></div>
-<div class="rider-meta">Honda RC213V — Sub. Mir al Round 15, WildCard R16</div>
-</div>
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Luca Marini</div><div class="rider-meta">Honda RC213V</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 19 [Gara Domenica] (infortunio)<br/></div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇹🇭</div>
-<div class="rider-name">Somkiat Chantra<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R16</span></div>
-<div class="rider-meta">Honda RC213V — Sub. Mir al Round 16</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Aleix Espargaró<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R17</span></div>
-<div class="rider-meta">Honda RC213V — Sub. Mir al Round 17</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇬🇧</div>
-<div class="rider-name">Jake Dixon<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R20-R21</span></div>
-<div class="rider-meta">Honda RC213V — Sub. Mir al Round 20-21</div>
-</div>
-</div>
-</div>
+
 <!-- LCR Honda -->
 <div class="team-block">
 <div class="team-header">
-<div class="team-dot dot-gp"></div>
-<span class="team-name">Honda LCR / Castrol LCR</span>
-<span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Honda RC213V</span>
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Castrol Honda LCR</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Honda 850cc</span>
 </div>
 <div class="riders-row rc-gp">
-<div class="rider-card"><div class="rider-flag">🇫🇷</div><div class="rider-name">Johann Zarco</div><div class="rider-meta">Honda RC213V</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 7-8-9-10-11-12 (infortunio)<br/>
-            <span style="color:var(--muted);">Sostituito da C. Crutchlow</span>
+  <div class="rider-card">
+    <div class="rider-flag">🇫🇷</div>
+    <div class="rider-name">Johann Zarco</div>
+    <div class="rider-meta">Honda 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇨🇴</div>
+    <div class="rider-name">David Alonso
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Honda 850cc</div>
+  </div>
+</div>
+
+<!-- Yamaha Factory -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Monster Energy Yamaha MotoGP</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Yamaha 850cc</span>
+</div>
+<div class="riders-row rc-gp">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Jorge Martín</div>
+    <div class="rider-meta">Yamaha 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇯🇵</div>
+    <div class="rider-name">Ai Ogura</div>
+    <div class="rider-meta">Yamaha 850cc</div>
+  </div>
 </div>
 </div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇬🇧</div>
-<div class="rider-name">Cal Crutchlow <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R7-R8-R9-R10-R11-R12</span></div>
-<div class="rider-meta">Honda RC213V — Sub. Zarco al Round 7-8-9-10-11-12</div>
+
+<!-- Pramac -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-gp"></div>
+  <span class="team-name">Prima Pramac Yamaha MotoGP</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Yamaha 850cc</span>
 </div>
-<div class="rider-card"><div class="rider-flag">🇧🇷</div><div class="rider-name">Diogo Moreira</div><div class="rider-meta">Honda RC213V</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
+<div class="riders-row rc-gp">
+  <div class="rider-card">
+    <div class="rider-flag">🇹🇷</div>
+    <div class="rider-name">Toprak Razgatlıoğlu</div>
+    <div class="rider-meta">Yamaha 850cc</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Izan Guevara
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Yamaha 850cc</div>
+  </div>
 </div>
-</div></section>
+</div>
+</div>
+</section>
+
 <!-- ═══════════════ MOTO2 ═══════════════ -->
 <section class="class-section" id="sec-moto2">
 <div class="class-header">
-<span class="class-badge badge-m2">Moto2</span>
-<h2>Moto2 2026</h2>
-<span class="rider-count">28 piloti · 14 team</span>
+  <span class="class-badge badge-m2">Moto2</span>
+  <h2>Moto2 2027</h2>
+  <span class="rider-count">26 piloti · 13 team</span>
 </div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">OnlyFans American Racing Team</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇺🇸</div><div class="rider-name">Joe Roberts</div><div class="rider-meta">Kalex</div></div>
-<div class="rider-card"><div class="rider-flag">🇨🇿</div><div class="rider-name">Filip Salač</div><div class="rider-meta">Kalex</div></div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">CFMOTO Aspar Team</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Daniel Holgado</div><div class="rider-meta">Kalex</div></div>
-<div class="rider-card"><div class="rider-flag">🇨🇴</div><div class="rider-name">David Alonso</div><div class="rider-meta">Kalex</div></div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">BLU CRU Pramac Yamaha Moto2</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Izan Guevara</div><div class="rider-meta">Kalex</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Alberto Ferrández</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span><div class="rider-meta">Kalex</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 15[Domenica]-R16 (infortunio)<br/>
-            <span style="color:var(--muted);">Nessun Sostituto</span>
-</div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">REDS Fantic Racing</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇧🇪</div><div class="rider-name">Barry Baltus</div><div class="rider-meta">Kalex</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round R9[sabato e domenica]-10-11 (infortunio)<br/>
-          <span style="color:var(--muted);">Sostituito da Jorge Navarro R10-11</span>
-</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">
-        Jorge Navarro
-        <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-          SOSTITUTO R10-11
-        </span>
-</div>
-<div class="rider-meta">Kalex — Sub. Barry Baltus ai Round 10-11</div>
-</div>
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Tony Arbolino</div><div class="rider-meta">Kalex</div></div>
-</div>
-</div>
+
+<!-- American Racing -->
 <div class="team-block">
 <div class="team-header">
   <div class="team-dot dot-m2"></div>
-  <span class="team-name">ITALJET Team Gresini Moto2</span>
+  <span class="team-name">OnlyFans American Racing Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇨🇿</div>
+    <div class="rider-name">Filip Salač</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇺🇸</div>
+    <div class="rider-name">Joe Roberts</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+</div>
 </div>
 
+<!-- Pramac -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">BLU CRU Pramac Yamaha Moto2</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Boscoscuro</span>
+</div>
 <div class="riders-row rc-m2">
-
   <div class="rider-card">
     <div class="rider-flag">🇪🇸</div>
-    <div class="rider-name">Sergio García</div>
-    <div class="rider-meta">Kalex</div>
-     <div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-      ⚠️ Assente Round 18[sabato e domenica]-19-20,21,22 (infortunio)<br/>
-      <span style="color:var(--muted);">Sostituito da Matteo Ferrari ai Round 19, 20, 21 e 22</span>
-    </div>
+    <div class="rider-name">Alberto Ferrández</div>
+    <div class="rider-meta">Boscoscuro</div>
   </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Álvaro Carpe
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Boscoscuro</div>
+  </div>
+</div>
+</div>
 
+<!-- Aspar -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">CFMOTO Aspar Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Máximo Quiles
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Celestino Vietti</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+</div>
+</div>
+
+<!-- Gresini -->
+<div class="team-block">
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">Gresini Racing Moto2</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
   <div class="rider-card">
     <div class="rider-flag">🇪🇸</div>
     <div class="rider-name">Alonso López</div>
     <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">David Muñoz
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+</div>
+</div>
 
-    <div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-      ⚠️ Assente Round 9 [sabato e domenica] - 10 - 11 (infortunio)<br/>
-      <span style="color:var(--muted);">Sostituito da Milan Pawelec</span>
-    </div>
-  </div>
-    <div class="rider-card" style="border-left:3px solid #f700d6;">
-    <div class="rider-flag">🇵🇱</div>
-    <div class="rider-name">
-      Milan Pawelec
-      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-        SOSTITUTO R9 [sabato e domenica] - 10 - 11
-      </span>
-    </div>
-    <div class="rider-meta">
-      Kalex — Sub. Alonso López ai Round 9 [sabato e domenica], 10 e 11
-    </div>
-  </div>
-  <div class="rider-card" style="border-left:3px solid #f700d6;">
-    <div class="rider-flag">🇮🇹</div>
-    <div class="rider-name">
-      Matteo Ferrari
-      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-        SOSTITUTO R19-20-21-22
-      </span>
-    </div>
-    <div class="rider-meta">
-      Kalex — Sub. Sergio García ai Round 19, 20, 21 e 22
-    </div>
-    </div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">Idemitsu Honda Team Asia</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇮🇩</div><div class="rider-name">Mario Aji</div><div class="rider-meta">Kalex</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 6-7-8 (infortunio)<br/>
-          <span style="color:var(--muted);">Sostituito da Jacob Roulstone</span>
-</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇦🇺</div>
-<div class="rider-name">
-        Jacob Roulstone
-        <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-          SOSTITUTO R8
-        </span>
-</div>
-<div class="rider-meta">Kalex — Sub. Super Mario Aji al Round 8</div>
-</div>
-<div class="rider-card"><div class="rider-flag">🇯🇵</div><div class="rider-name">Taiyo Furusato</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span><div class="rider-meta">Kalex</div></div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">Italtrans Racing Team</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Adrián Huertas</div><div class="rider-meta">Kalex</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Daniel Muñoz</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE [Già wildcard anni scorsi]</span><div class="rider-meta">Kalex</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 11 (infortunio)<br/>
-            <span style="color:var(--muted);">Nessun Sostituto</span>
-</div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">LIQUI MOLY Dynavolt Intact GP</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇦🇺</div><div class="rider-name">Senna Agius</div><div class="rider-meta">Kalex</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Manuel González</div><div class="rider-meta">Kalex</div><div style="margin-top:.2rem; font-size:.85rem; color:var(--m2); font-family:'Barlow Condensed',sans-serif;">302.5 PTS WORLD CHAMPION</div></div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">ELF Marc VDS Racing Team</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Aron Canet</div><div class="rider-meta">Kalex</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-        ⚠️ Assente Round 19-20 (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da J. Roulstone al Round 19</span>
-</div></div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇦🇺</div>
-<div class="rider-name">
-        Jacob Roulstone
-        <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-          SOSTITUTO R19
-        </span>
-</div>
-<div class="rider-meta">Kalex — Sub. Aron Canet al Round 19</div>
-</div>
-<div class="rider-card"><div class="rider-flag">🇹🇷</div><div class="rider-name">Deniz Öncü</div><div class="rider-meta">Kalex</div></div>
-</div>
-</div>
+<!-- TVS REDS -->
 <div class="team-block">
 <div class="team-header">
-<div class="team-dot dot-m2"></div>
-<span class="team-name">QJMOTOR – FRINSA – MSI</span>
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">TVS REDS Racing</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
 </div>
 <div class="riders-row rc-m2">
-<div class="rider-card">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Iván Ortolá</div>
-<div class="rider-meta">Kalex</div>
-</div>
-<div class="rider-card">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Ángel Piqueras</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
-<div class="rider-meta">Kalex</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-        ⚠️ Assente Round 4–5-6-7-16 (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da M. Ramirez (R4,5) e U. Orradre (R6,7,16)</span>
-</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">
-        Marcos Ramírez 
-        <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-          SOSTITUTO R4-R5
-        </span>
-</div>
-<div class="rider-meta">Kalex — Sub. Piqueras ai Round 4-5</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">
-        Orradre U
-        <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-          SOSTITUTO R6-R7-R16
-        </span>
-</div>
-<div class="rider-meta">Kalex — Sub. Piqueras al Round 6-7-16</div>
-</div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">Red Bull KTM Ajo</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">José Antonio Rueda</div><div class="rider-meta">Kalex</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
-<div class="rider-card"><div class="rider-flag">🇳🇱</div><div class="rider-name">Collin Veijer</div><div class="rider-meta">Kalex
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 11 (infortunio)<br/>
-            <span style="color:var(--muted);">Nessun Sostituto</span>
-</div></div></div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-    <div class="rider-flag">🇵🇱</div>
-    <div class="rider-name">
-      Milan Pawelec
-      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-        SOSTITUTO R16
-      </span>
-    </div>
-    <div class="rider-meta">
-      Kalex — Sub. Collin Veijer al Round 16
-    </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇧🇪</div>
+    <div class="rider-name">Barry Baltus</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Arón Canet</div>
+    <div class="rider-meta">Kalex</div>
   </div>
 </div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">Forward Factory Team</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Álex Escrig</div><div class="rider-meta">Forward</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Jorge Navarro</div><div class="rider-meta">Forward</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Da Round 6 (infortunio) [Sub B.Baltus R10-11]<br/>
-<span style="color:var(--muted);">Sostituito da X. Zurutuza [Sub B.Baltus R10-11]</span></div></div>
-<div class="rider-card">
-  <div class="rider-flag">🇪🇸</div>
-  <div class="rider-name" style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; color:#f7a600;">
-    Zurutuza X.
-    <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);white-space:nowrap;">
-      SOSTITUTO R6 a R22
-    </span>
-  </div>
-  <div class="rider-meta">Forward — Sub. Navarro dal Round 6 fino a fine stagione</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">
-        Marcos Ramírez
-        <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">
-          WILDCARD R13-14-15
-        </span>
-</div>
-<div class="rider-meta">Forward — WildCard ai Round 13, 14 e 15</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Sub A.Piqueras R4-R5, WildCard ai Round 13, 14 e 15<br/>
-</div>
-</div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">SpeedRS Team</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Celestino Vietti</div><div class="rider-meta">Kalex</div></div>
-<div class="rider-card">
-<div class="rider-flag">🇮🇹</div>
-<div class="rider-name">Luca Lunetta</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
-<div class="rider-meta">Kalex</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 2–3 (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da D. Foggia</span>
-</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇮🇹</div>
-<div class="rider-name">Dennis Foggia <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R2-R3</span></div>
-<div class="rider-meta">Kalex — Sub. Lunetta ai Round 2-3</div>
-</div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m2"></div><span class="team-name">Momoven Idrofoglia RW Racing Team</span></div>
-<div class="riders-row rc-m2">
-<div class="rider-card"><div class="rider-flag">🇯🇵</div><div class="rider-name">Ayumu Sasaki</div><div class="rider-meta">Kalex</div></div>
-<div class="rider-card"><div class="rider-flag">🇳🇱</div><div class="rider-name">Zonta van den Goorbergh</div><div class="rider-meta">Kalex</div></div>
-</div>
-</div>
-</div>
-</section>
-<!-- ═══════════════ MOTO3 ═══════════════ -->
-<section class="class-section" id="sec-moto3">
-<div class="class-header">
-<span class="class-badge badge-m3">Moto3</span>
-<h2>Moto3 2026</h2>
-<span class="rider-count">26 piloti · 13 team</span>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">BOE Motorsports</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card">
-  <div class="rider-flag">🇳🇿</div>
-  <div class="rider-name">Cormac Buchanan</div>
-  <div class="rider-meta">KTM</div>
-  <div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-        ⚠️ Assente Round 14-15-16-17-18-19-20 (infortunio)<br/>
-        <span style="color:var(--muted);">Sostituito da Marcos Uriarte ai Round 14 e 15, da R. Ogiwara al Round 16 e 17, da M.Nikolis al Round 18 e da K.Mononyane al Round 20</span>
-    </div>
-</div>
-<div class="rider-card">
-    <div class="rider-flag">🇿🇦</div>
-    <div class="rider-name">Ruché Moodley</div>
-    <div class="rider-meta">KTM</div>
-    <div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-        ⚠️ Assente Round 11-12 (infortunio)<br/>
-        <span style="color:var(--muted);">Sostituito da Eduardo Gutiérrez Cobo e Leonardo Abruzzo</span>
-    </div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇲🇽</div>
-<div class="rider-name">Eduardo Gutiérrez Cobo <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R11</span></div>
-<div class="rider-meta">KTM — Sub. Moodley al Round 11</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇮🇹</div>
-<div class="rider-name">Leonardo Abruzzo <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R12</span></div>
-<div class="rider-meta">KTM — Sub. Moodley al Round 12</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Marcos Uriarte <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R14-R15</span></div>
-<div class="rider-meta">KTM — Sub. Buchanan ai Round 14-15</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇯🇵</div>
-<div class="rider-name">Ryota Ogiwara <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R16-R17</span></div>
-<div class="rider-meta">KTM — Sub. Buchanan ai Round 16-17</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇦🇺</div>
-<div class="rider-name">Marianos Nikolis <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R18</span></div>
-<div class="rider-meta">KTM — Sub. Buchanan al Round 18</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇿🇦</div>
-<div class="rider-name">Kgopotso Mononyane <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R20</span></div>
-<div class="rider-meta">KTM — Sub. Buchanan al Round 20</div>
-</div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">FRINSA – MT Helmets – MSI</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇯🇵</div><div class="rider-name">Ryusei Yamanaka</div><div class="rider-meta">KTM</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-        ⚠️ Assente Round 22 [Sabato e Domenica] (infortunio)<br/>
-    </div></div>
-<div class="rider-card"><div class="rider-flag">🇲🇾</div><div class="rider-name">Hakim Danish</div><div class="rider-meta">KTM</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">GRYD – MLav Racing</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇦🇺</div><div class="rider-name">Joel Kelso</div><div class="rider-meta">Honda NSF250RW</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 22 [Domenica] (infortunio)<br/></div></div>
-<div class="rider-card"><div class="rider-flag">🇬🇧</div><div class="rider-name">Eddie O'Shea</div><div class="rider-meta">Honda NSF250RW</div></div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Honda Team Asia</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇮🇩</div><div class="rider-name">Veda Pratama</div><div class="rider-meta">Honda NSF250RW</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
-<div class="rider-card" style="border-left:3px solid #00b4d8;">
-    <div class="rider-flag">🇯🇵</div>
-    <div class="rider-name">
-        Zen Mitani
-        <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">
-            ROOKIE
-        </span>
-    </div>
-    <div class="rider-meta">
-        Honda NSF250RW
-    </div>
-    <div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-        ⚠️ Assente Round 12 (infortunio)<br/>
-        <span style="color:var(--muted);">Sostituito da Kiattisak Singhapong</span>
-    </div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇹🇭</div>
-<div class="rider-name">Kiattisak Singhapong <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R12</span></div>
-<div class="rider-meta">KTM — Sub. Mitani al Round 12</div>
-</div>
-</div>
-</div>
-<div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Rivacold Snipers Team</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Nicola Carraro</div><div class="rider-meta">Honda NSF250RW</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Da Round 16 <br/>
-<span style="color:var(--muted);">Sostituito da K. Singhapong</span></div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Jesús Ríos</div><div class="rider-meta">Honda NSF250RW</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
-<div class="rider-card">
-<div class="rider-flag">🇹🇭</div>
-<div class="rider-name" style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; color:#f7a600;">Kiattisak Singhapong<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);white-space:nowrap;">
-      SOSTITUTO R16 a R22
-    </span>
-    </div>
-  <div class="rider-meta">HONDA NSF250RW — Sub. Nicola Fabio Carraro dal Round 16 fino a fine stagione</div>
 </div>
 
-</div>
-</div>
+<!-- Italtrans -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">CIP Green Power</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Adrián Cruces</div><div class="rider-meta">KTM</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE [Già wildcard anni scorsi]</span></div>
-<div class="rider-card"><div class="rider-flag">🇬🇧</div><div class="rider-name">Scott Ogden</div><div class="rider-meta">KTM</div></div>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">Italtrans Racing Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Álex Escrig</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Daniel Muñoz</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
 </div>
 </div>
+
+<!-- Klint -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Liqui Moly Dynavolt Intact GP</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">David Muñoz</div>
-<div class="rider-meta">KTM</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 2–3-9-10-11-12-13 (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da M. Uriarte al Round 9-10; Sostituito da D. González al Round 12-13</span>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">Klint Racing Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Forward</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Adrián Huertas</div>
+    <div class="rider-meta">Forward</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Tony Arbolino</div>
+    <div class="rider-meta">Forward</div>
+  </div>
 </div>
 </div>
-<div class="rider-card">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">David Almansa</div>
-<div class="rider-meta">KTM</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 3 — Austin (infortunio)<br/>
-<span style="color:var(--muted);">Sostituito da M. Uriarte</span>
-</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Marcos Uriarte <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R2-R3-R9-R10</span></div>
-<div class="rider-meta">KTM — Sub. D. Almansa al Round 3; Sub. D. Muñoz ai Round 9-10-11</div>
-</div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">David González<span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R12-R13</span></div>
-<div class="rider-meta">KTM — Sub. D. Muñoz ai Round 12-13</div>
-</div>
-</div>
-</div>
+
+<!-- Intact GP -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Red Bull KTM Tech3</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇫🇮</div><div class="rider-name">Rico Salmela</div><div class="rider-meta">KTM</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
-<div class="rider-card"><div class="rider-flag">🇦🇷</div><div class="rider-name">Valentín Perrone</div><div class="rider-meta">KTM</div></div>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">LIQUI MOLY Dynavolt Intact GP</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">David Almansa
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🏳️</div>
+    <div class="rider-name">TBA</div>
+    <div class="rider-meta">Kalex — Pilota da confermare</div>
+  </div>
 </div>
 </div>
+
+<!-- QJMOTOR MSI -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">CFMOTO Aspar Team</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Máximo Quiles</div><div class="rider-meta">KTM</div><div style="margin-top:.2rem; font-size:.85rem; color:var(--m3); font-family:'Barlow Condensed',sans-serif;">433 PTS WORLD CHAMPION</div></div>
-<div class="rider-card"><div class="rider-flag">🇦🇷</div><div class="rider-name">Marco Morelli</div><div class="rider-meta">KTM</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE [Già wildcard anni scorsi]</span></div>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">QJMOTOR – MSI</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Ángel Piqueras</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Iván Ortolá</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
 </div>
 </div>
+
+<!-- KTM Ajo -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Leopard Racing</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Guido Pini</div><div class="rider-meta">Honda NSF250RW</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Adrián Fernández</div><div class="rider-meta">Honda NSF250RW</div></div>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">Red Bull KTM Ajo</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">José Antonio Rueda</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇳🇱</div>
+    <div class="rider-name">Collin Veijer</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
 </div>
 </div>
+
+<!-- RW Racing -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Red Bull KTM Ajo</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Álvaro Carpe</div><div class="rider-meta">KTM</div></div>
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Brian Uriarte</div><div class="rider-meta">KTM</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">Momoven Idrofoglia RW Racing Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇹🇷</div>
+    <div class="rider-name">Deniz Öncü</div>
+    <div class="rider-meta">Kalex</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇵🇱</div>
+    <div class="rider-name">Milan Pawelec 
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
+    <div class="rider-meta">Kalex</div>
+  </div>
 </div>
 </div>
+
+<!-- SpeedRS -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">LEVEL UP – MTA</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇪🇸</div><div class="rider-name">Joel Esteban</div><div class="rider-meta">KTM</div></div>
-<div class="rider-card"><div class="rider-flag">🇮🇹</div><div class="rider-name">Matteo Bertelle</div><div class="rider-meta">KTM</div>
-<div style="margin-top:.5rem;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;color:#f7a600;line-height:1.3;">
-            ⚠️ Assente Round 19 [Venerdi Practice-Sabato-Domenica], Round 20 (infortunio)<br/></div>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">SpeedRS Team</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Boscoscuro</span>
 </div>
-<div class="rider-card" style="border-left:3px solid #f700d6;">
-<div class="rider-flag">🇪🇸</div>
-<div class="rider-name">Beñat Fernandez <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.4);vertical-align:middle;">SOSTITUTO R20</span></div>
-<div class="rider-meta">KTM — Sub. M.Bertelle al Round 20</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇹</div>
+    <div class="rider-name">Guido Pini
+      <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+    </div>
+    <div class="rider-meta">Boscoscuro</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇪🇸</div>
+    <div class="rider-name">Zurutuza X.</div>
+    <div class="rider-meta">Boscoscuro</div>
+  </div>
 </div>
 </div>
-</div>
+
+<!-- Honda Team Asia -->
 <div class="team-block">
-<div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">SIC58 Squadra Corse</span></div>
-<div class="riders-row rc-m3">
-<div class="rider-card"><div class="rider-flag">🇦🇹</div><div class="rider-name">Leo Rammerstorfer</div><div class="rider-meta">Honda NSF250RW</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
-<div class="rider-card"><div class="rider-flag">🇮🇪</div><div class="rider-name">Casey O'Gorman</div><div class="rider-meta">Honda NSF250RW</div><span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span></div>
+<div class="team-header">
+  <div class="team-dot dot-m2"></div>
+  <span class="team-name">Honda HRC Asia – IDEMITSU</span>
+  <span style="margin-left:auto;font-size:.8rem;color:var(--muted);">Kalex</span>
+</div>
+<div class="riders-row rc-m2">
+  <div class="rider-card">
+    <div class="rider-flag">🇮🇩</div>
+    <div class="rider-name">TBA</div>
+    <div class="rider-meta">Kalex — Pilota da confermare</div>
+  </div>
+  <div class="rider-card">
+    <div class="rider-flag">🇯🇵</div>
+    <div class="rider-name">TBA</div>
+    <div class="rider-meta">Kalex — Pilota da confermare</div>
+  </div>
 </div>
 </div>
 </section>
+
+
+<!-- ═══════════════ MOTO3 2027 ═══════════════ -->
+<section class="class-section" id="sec-moto3">
+  <div class="class-header">
+    <span class="class-badge badge-m3">Moto3</span>
+    <h2>Moto3 2027</h2>
+    <span class="rider-count">26 posti · 13 team</span>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">CODE Motorsports</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇳🇿</div>
+        <div class="rider-name">Cormac Buchanan</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇮🇹</div>
+        <div class="rider-name">Giulio Pugliese
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">KTM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">AEON Credit – MT Helmets – MSI</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇲🇾</div>
+        <div class="rider-name">Hakim Danish</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇦🇷</div>
+        <div class="rider-name">Valentín Perrone</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">GRYD Racing Team</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇦🇺</div>
+        <div class="rider-name">Joel Kelso</div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇬🇧</div>
+        <div class="rider-name">Eddie O'Shea</div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Honda HRC Asia</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇮🇩</div>
+        <div class="rider-name">TBA</div>
+        <div class="rider-meta">Honda NSF250RW — Pilota da confermare</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇯🇵</div>
+        <div class="rider-name">TBA</div>
+        <div class="rider-meta">Honda NSF250RW — Pilota da confermare</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Rivacold Snipers Team</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇫🇷</div>
+        <div class="rider-name">David Da Costa
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇫🇷</div>
+        <div class="rider-name">Guillem Planques
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">CIP Green Power</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇫🇷</div>
+        <div class="rider-name">Enzo Bellon
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">TBA</div>
+        <div class="rider-meta">KTM — Pilota da confermare</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">LIQUI MOLY Dynavolt Intact GP</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">Jesús Ríos</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">Fernando Bujosa
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">KTM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Red Bull KTM Tech3</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">Adrián Fernández</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇺🇸</div>
+        <div class="rider-name">Kristian Daniel Jr
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">KTM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">CFMOTO Gaviota Aspar Team</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇦🇷</div>
+        <div class="rider-name">Marco Morelli</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">Carlos Cano
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">KTM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Leopard Racing</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇮🇹</div>
+        <div class="rider-name">Leonardo Zanni
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">David González
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">Red Bull KTM Ajo</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">Brian Uriarte</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇫🇮</div>
+        <div class="rider-name">Rico Salmela</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">LEVELUP – MTA</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇪🇸</div>
+        <div class="rider-name">Beñat Fernández
+          <span style="display:inline-block;font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .35rem;border-radius:2px;background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.4);vertical-align:middle;">ROOKIE</span>
+        </div>
+        <div class="rider-meta">KTM</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇦🇹</div>
+        <div class="rider-name">Leo Rammerstorfer</div>
+        <div class="rider-meta">KTM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-block">
+    <div class="team-header"><div class="team-dot dot-m3"></div><span class="team-name">SIC58 Squadra Corse</span></div>
+    <div class="riders-row rc-m3">
+      <div class="rider-card">
+        <div class="rider-flag">🇿🇦</div>
+        <div class="rider-name">Ruché Moodley</div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+      <div class="rider-card">
+        <div class="rider-flag">🇮🇪</div>
+        <div class="rider-name">Casey O'Gorman</div>
+        <div class="rider-meta">Honda NSF250RW</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 </div>
 <!-- FOOTER -->
@@ -1675,12 +1673,12 @@
     'Francesco Bagnaia': '63', 'Marc Márquez': '93', 'Jorge Martín': '89', 'Marco Bezzecchi': '72',
     'Fabio Di Giannantonio': '49', 'Franco Morbidelli': '21', 'Pedro Acosta': '37', 'Brad Binder': '33',
     'Jack Miller': '43', 'Toprak Razgatlıoğlu': '7', 'Álex Márquez': '73', 'Fermín Aldeguer': '54',
-    'Enea Bastianini': '23', 'Maverick Viñales': '12', 'Raúl Fernández': '25', 'Ai Ogura': '79',
+    'Enea Bastianini': '33', 'Maverick Viñales': '12', 'Raúl Fernández': '25', 'Ai Ogura': '79',
     'Fabio Quartararo': '20', 'Álex Rins': '42', 'Joan Mir': '36', 'Luca Marini': '10',
     'Johann Zarco': '5', 'Diogo Moreira': '11', 'Cal Crutchlow': '35', 'Augusto Fernández': '47', 
     'Jonas Folger': '94', 'Lorenzo Savadori': '32', 'Michele Pirro': '51', 
     'Iker Lecuona': '27', 'Pol Espargaró': '44', 'Takaaki Nakagami': '30', 
-    'Somkiat Chantra': '15', 'Aleix Espargaró': '41', 'Jake Dixon': '96', 
+    'Somkiat Chantra': '15', 'Aleix Espargaró': '41', 'Jake Dixon': '96', 'Nicolò Bulega': '16',
     'Manuel González': '18', 'Senna Agius': '81', 'Celestino Vietti': '13',
     'Tony Arbolino': '14', 'Izan Guevara': '28', 'David Alonso': '80',
     'Daniel Holgado': '96', 'Filip Salač': '12', 'Alonso López': '21',
@@ -1688,7 +1686,7 @@
     'Joe Roberts': '16', 'Iván Ortolá': '4', 'Ángel Piqueras': '36', 'Alberto Ferrández': '54',
     'Marcos Ramírez': '24', 'Orradre U': '10', 'Collin Veijer': '95',
     'José Antonio Rueda': '98', 'Barry Baltus': '7', 'Jorge Navarro': '9',
-    'Ayumu Sasaki': '71', 'Zonta van den Goorbergh': '84', 'Aron Canet': '44',
+    'Ayumu Sasaki': '71', 'Zonta van den Goorbergh': '84', 'Arón Canet': '44',
     'Deniz Öncü': '53', 'Luca Lunetta': '32', 'Dennis Foggia': '8',
     'Zurutuza X.': '85', 'Álex Escrig': '11', 'Mario Aji': '64',
     'Jacob Roulstone': '22', 'Taiyo Furusato': '72', 'Sergio García': '3', 'Matteo Ferrari': '23',
@@ -1838,8 +1836,9 @@
   }
 
     function cleanRiderName(text) {
-    // Usa split per tagliare TUTTO ciò che viene dopo SOSTITUTO o WILDCARD, a prescindere dagli spazi
-    return (text || '').split(/\s*(SOSTITUTO|WILDCARD)/i)[0].trim();
+    // Rimuove dal nome i badge testuali, così non finiscono nello slug del profilo.
+    // Include ROOKIE oltre a SOSTITUTO e WILDCARD.
+    return (text || '').split(/\s*(SOSTITUTO|WILDCARD|ROOKIE)\b/i)[0].trim();
   }
 
   document.querySelectorAll('.rider-card').forEach(card => {
