@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-
 <html data-theme="dark" lang="it">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
-<title>Phillip Island Grand Prix Circuit — Motomondiale 2026</title>
+<title>Adelaide Street Circuit — Motomondiale 2027</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -17,9 +16,9 @@
       --border: #2a2a2a;
       --muted:  #888;
       --white:  #f5f5f5;
-      --gp:     #ff6b35;   /* MotoGP rosso */
-      --m2:     #f7a600;   /* Moto2 giallo */
-      --m3:     #00b4d8;   /* Moto3 azzurro */
+      --gp:     #ff6b35;
+      --m2:     #f7a600;
+      --m3:     #00b4d8;
     }
     html { box-sizing: border-box; }
     *, *::before, *::after { box-sizing: inherit; }
@@ -49,7 +48,6 @@
     nav a:hover { color: var(--white) !important; background: rgba(255,255,255,.04) !important; }
     nav a.active { color: var(--white) !important; border-bottom-color: var(--red) !important; }
     .header-right { display:flex; align-items:center; gap:.5rem; flex-shrink:0; }
-    /* order: auth-btn(1) → notif-wrap(2, iniettata da auth.js) → theme-toggle(3) → hamburger(4) */
     .header-right .auth-btn, .header-right .user-menu-wrap { order: 1; }
     .header-right .notif-wrap { order: 2; }
     .header-right #theme-toggle { order: 3; }
@@ -150,10 +148,7 @@
     .auth-error { background: rgba(232,0,29,.1); border: 1px solid rgba(232,0,29,.3); border-radius: 6px; padding: .45rem .7rem; font-family: 'Barlow Condensed', sans-serif; font-size: .82rem; color: #ff6b6b; margin-bottom: .8rem; display: none; }
     .auth-close { position: absolute; top: .8rem; right: .9rem; background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; line-height: 1; }
 
-    /* fade-in — FIX CRITICO: CSS animation pura (indipendente dalla JS observer).
-       Lo style originale aveva .fade-in{opacity:0} + .visible aggiunta da observer,
-       ma se l'observer non osserva l'elemento questo resta invisibile (stesso bug
-       di circuiti.html). Con animation 'both' il contenuto è SEMPRE visibile. */
+    /* fade-in */
     .fade-in { animation: fadeInUp .5s ease both; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -267,7 +262,7 @@
     [data-theme="light"] .user-menu-item, [data-theme="light"] .mobile-menu a, [data-theme="light"] .auth-modal-title { color: #111 !important; }
     [data-theme="light"] .user-avatar-btn { background: #e8001d !important; color: #fff !important; }
 
-    /* ── CAMPANELLINA NOTIFICHE (coerenza col resto del sito: auth.js inietta .notif-wrap su tutte le pagine) ── */
+    /* ── CAMPANELLINA NOTIFICHE ── */
     .notif-wrap { position: relative; }
     .notif-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); cursor: pointer; border-radius: 6px; padding: .3rem .55rem; font-size: .95rem; line-height: 1; display: flex; align-items: center; gap: .25rem; transition: border-color .15s, color .15s, background .15s; }
     .notif-btn:hover, .notif-btn.open { border-color: var(--red); color: var(--white); background: rgba(232,0,29,.07); }
@@ -334,10 +329,10 @@
 <section class="page-hero">
 <div class="hero-bg-text">AU</div>
 <div class="container">
-<div class="hero-eyebrow">Australia · Stagione 2026</div>
+<div class="hero-eyebrow">Australia · Stagione 2027</div>
 <div class="back-btn-wrap"></div>
-<h1>Gran Premio d'Australia <span>2026</span></h1>
-<p class="hero-sub">Phillip Island Grand Prix Circuit · Phillip Island, Victoria</p>
+<h1>Gran Premio d'Australia <span>2027</span></h1>
+<p class="hero-sub">Adelaide Street Circuit · Adelaide, South Australia</p>
 </div>
 </section>
 <main>
@@ -346,24 +341,23 @@
 <div class="circ-section">
 <div class="circ-hero-layout">
 <div class="circ-hero-img">
-<img alt="Layout Phillip Island Grand Prix Circuit" src="../img/tracciati/australia.png"/>
+<img alt="Layout Adelaide Street Circuit 2027" src="../img/tracciati/australia.png"/>
 </div>
 <div class="circ-hero-info">
 <div style="font-family:'Barlow Condensed',sans-serif;font-size:.78rem;color:var(--red);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.25rem;">Gran Premio d'Australia</div>
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--white);margin-bottom:.6rem;letter-spacing:.04em;">Phillip Island Grand Prix Circuit</div>
+<div style="font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--white);margin-bottom:.6rem;letter-spacing:.04em;">Adelaide Street Circuit</div>
 <div class="circ-quick-stats">
-<div class="circ-qs"><div class="circ-qs-val">4.448</div><div class="circ-qs-lbl">km</div></div>
-<div class="circ-qs"><div class="circ-qs-val">12</div><div class="circ-qs-lbl">Curve</div></div>
-<div class="circ-qs"><div class="circ-qs-val">1928</div><div class="circ-qs-lbl">Inaugurato</div></div>
-<div class="circ-qs"><div class="circ-qs-val">50.000</div><div class="circ-qs-lbl">Capienza</div></div>
-<div class="circ-qs" style="min-width:120px;"><div class="circ-qs-val" style="font-size:.85rem;">900 m</div><div class="circ-qs-lbl">Rettilineo</div></div>
+<div class="circ-qs"><div class="circ-qs-val">4.130</div><div class="circ-qs-lbl">km</div></div>
+<div class="circ-qs"><div class="circ-qs-val">15</div><div class="circ-qs-lbl">Curve</div></div>
+<div class="circ-qs"><div class="circ-qs-val">2027</div><div class="circ-qs-lbl">Debutto MotoGP</div></div>
+<div class="circ-qs"><div class="circ-qs-val">343 km/h</div><div class="circ-qs-lbl">Velocità prevista</div></div>
 </div>
 <div class="circ-record-box">
-<div class="circ-record-time">1'26.465</div>
+<div class="circ-record-time">—</div>
 <div class="circ-record-info">
 <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-family:'Barlow Condensed',sans-serif;margin-bottom:.15rem;">Record sul giro</div>
-<strong>Fabio Quartararo</strong><br/>
-<span style="font-size:.82rem;">Yamaha YZR-M1· 2025</span>
+<strong>Da stabilire</strong><br/>
+<span style="font-size:.82rem;">Il primo riferimento cronometrico sarà registrato durante il GP d'Australia 2027.</span>
 </div>
 </div>
 </div>
@@ -371,65 +365,39 @@
 </div>
 <div class="circ-section">
 <div class="circ-section-title">📚 Storia</div>
-<div class="circ-prose">Universalmente considerato uno dei piu belli del Mondiale. Sull'isola a 140 km a sud di Melbourne, il tracciato corre lungo l'oceano con vento e onde come scenografia permanente. Le prime corse risalgono al 1928 su strade pubbliche. Le curve Gardner Doohan e Stoner Corner rendono omaggio ai campioni australiani che hanno fatto la storia del Mondiale.</div>
+<div class="circ-prose">Adelaide ha una lunga tradizione nel motorsport internazionale: il suo circuito cittadino ospitò il Gran Premio d'Australia di Formula 1 dal 1985 al 1995. Dal 2027 la città diventerà la nuova sede del Gran Premio motociclistico d'Australia, accogliendo per la prima volta il Motomondiale su un tracciato cittadino. Il nuovo percorso riprende alcuni tratti iconici del circuito storico e li integra con sezioni ridisegnate attraverso gli Adelaide Park Lands. Il progetto è stato sviluppato insieme a MotoGP, FIM e alle autorità locali per rispettare gli standard di sicurezza richiesti dalle competizioni motociclistiche.</div>
 </div>
 <div class="circ-section">
 <div class="circ-section-title">🔧 Caratteristiche tecniche</div>
-<div class="circ-prose">Il circuito piu veloce del calendario MotoGP con velocita media di giro oltre 170 km/h. I curvoni ad alta velocita come Stoner Corner richiedono coraggio assoluto. Il vento costante dall'oceano e il fattore piu insidioso: puo cambiare la traiettoria della moto in modo inaspettato nelle curve aperte.</div>
+<div class="circ-prose">Il layout destinato alla MotoGP misura 4,13 chilometri e presenta 15 curve. Tra i tratti che richiamano la storia motoristica di Adelaide figurano Stag Corner, Rundle Road, Brewery Bend e Dequetteville Terrace. Le simulazioni progettuali indicano una velocità massima potenziale di circa 343 km/h lungo Dequetteville Terrace: si tratta di una previsione, che potrà essere verificata soltanto dopo le prime sessioni in pista. Il circuito è temporaneo e attraversa strade urbane e aree degli Adelaide Park Lands; barriere, recinzioni, tribune e strutture di servizio saranno predisposte in occasione degli eventi motoristici.</div>
 </div>
 
-<!-- VIDEO ONBOARD DEL TRACCIATO -->
+<!-- VIDEO ONBOARD DEL TRACCIATO: DISPONIBILE DOPO L'APERTURA DEL CIRCUITO -->
 <div class="circ-video-section">
   <div class="circ-video-card">
     <div class="circ-video-header">
       <span class="circ-video-tag red">MotoGP</span>
       <span class="circ-video-tag outline">Onboard Lap</span>
       <span class="circ-video-tag outline">#AustralianGP</span>
-      <span class="circ-video-title">GIRO 1</span>
+      <span class="circ-video-title">VIDEO IN ARRIVO</span>
     </div>
-    <a href="https://www.youtube.com/watch?v=xdKS7esFWDg" target="_blank" rel="noopener" class="circ-video-thumb">
-      <img src="https://img.youtube.com/vi/xdKS7esFWDg/maxresdefault.jpg" alt="Onboard Phillip Island"/>
-      <div class="circ-play-btn"></div>
-      <div class="circ-cta-text">Clicca per guardare il tracciato su YouTube ▶</div>
-    </a>
+    <div class="circ-video-thumb">
+      <div class="circ-cta-text">Il video del tracciato sarà aggiunto non appena sarà disponibile ▶</div>
+    </div>
   </div>
 </div>
 
 <div class="circ-section">
-<div class="circ-section-title">🏆 Ultimi 5 anni di risultati — <span style="font-size:.75rem;color:var(--muted);">2026 · Round 18 · 25 ottobre · Ultima edizione a Phillip Island (2027 si sposta ad Adelaide)</span></div>
+<div class="circ-section-title">🏆 Risultati 2027 — <span style="font-size:.75rem;color:var(--muted);">12–14 novembre · Round 21 · Prima edizione ad Adelaide</span></div>
 <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="results-table">
-<thead><tr><th>Anno</th><th>🔴 MotoGP</th><th>🟡 Moto2</th><th>🟢 Moto3</th></tr></thead>
+<thead><tr><th>Anno</th><th>🔴 MotoGP</th><th>🟡 Moto2</th><th>🔵 Moto3</th></tr></thead>
 <tbody>
   <tr style="background:rgba(255,107,53,.07);">
-    <td class="year-td" style="color:var(--red);font-weight:700;">2026</td>
-    <td><span class="cat-gp">GARA ANNULLATA</span></td>
-    <td><span class="cat-m2">GARA ANNULLATA</span></td>
-    <td><span class="cat-m3">GARA ANNULLATA</span></td>
-  </tr>
-  <tr>
-    <td class="year-td">2025</td>
-    <td><span class="cat-gp">Raul Fernandez</span></td>
-    <td><span class="cat-m2">Senna Agius</span></td>
-    <td><span class="cat-m3">José Antonio Rueda</span></td>
-  </tr>
-  <tr>
-    <td class="year-td">2024</td>
-    <td><span class="cat-gp">Marc Márquez</span></td>
-    <td><span class="cat-m2">Fermín Aldeguer</span></td>
-    <td><span class="cat-m3">David Alonso</span></td>
-  </tr>
-  <tr>
-    <td class="year-td">2023</td>
-    <td><span class="cat-gp">Johann Zarco</span></td>
-    <td><span class="cat-m2">Tony Arbolino</span></td>
-    <td><span class="cat-m3">Deniz Öncü</span></td>
-  </tr>
-  <tr>
-    <td class="year-td">2022</td>
-    <td><span class="cat-gp">Álex Rins</span></td>
-    <td><span class="cat-m2">Alonso López</span></td>
-    <td><span class="cat-m3">Izan Guevara</span></td>
+    <td class="year-td" style="color:var(--red);font-weight:700;">2027</td>
+    <td><span class="cat-gp">Da disputare</span></td>
+    <td><span class="cat-m2">Da disputare</span></td>
+    <td><span class="cat-m3">Da disputare</span></td>
   </tr>
 </tbody>
 </table>
@@ -437,16 +405,16 @@
 </div>
 <div class="circ-section">
 <div class="circ-section-title">💡 Lo sapevi?</div>
-<ul class="curiosita-list"><li>Phillip Island ha la velocita media di giro piu alta del calendario oltre 170 km/h.</li><li>Le curve Gardner Doohan e Stoner Corner omaggiano tre campioni australiani del Mondiale.</li><li>Il vento oceanico puo superare i 60 km/h cambiando drasticamente la traiettoria nelle curve veloci.</li><li>Marc Marquez detiene il record sul giro dal 2013 uno dei piu vecchi del calendario.</li></ul>
+<ul class="curiosita-list"><li>Il Gran Premio d'Australia 2027 sarà la prima gara del Motomondiale disputata ad Adelaide.</li><li>Adelaide ospitò il Gran Premio d'Australia di Formula 1 dal 1985 al 1995.</li><li>Il nuovo tracciato attraversa le strade cittadine e le aree verdi degli Adelaide Park Lands.</li><li>Le simulazioni indicano una velocità massima potenziale di circa 343 km/h lungo Dequetteville Terrace.</li></ul>
 </div>
 <a class="circ-nav-btn" href="../circuiti.html" style="margin-bottom:3rem;">← Torna a tutti i circuiti</a>
 </div>
 </main>
 <footer>
 <a class="logo" href="index.html">MOTO<span style="color:var(--red)">2026</span></a>
-<p>Il tuo portale di riferimento per il Motomondiale 2026</p>
+<p>Il tuo portale di riferimento per il Motomondiale 2027</p>
 <div class="socials">
-<a href="https://www.instagram.com/moto2026mondiale?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==">📸 Instagram</a>
+<a href="https://www.instagram.com/moto2026mondiale?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==">📸 Instagram</a>
 <a href="https://youtube.com/@moto2026mondiale?si=xc7wpzdm3978Hj7m">▶️ YouTube</a>
 </div>
 <button aria-label="Torna in cima" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:1.5rem;right:1.5rem;width:44px;height:44px;background:var(--red);color:#fff;border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:300;box-shadow:0 2px 12px rgba(232,0,29,.4);">↑</button>
@@ -456,34 +424,27 @@
     <button class="auth-close" onclick="closeAuthModal()">✕</button>
     <div class="auth-modal-title" id="auth-title">Accedi a <span style="color:var(--red)">Moto2026</span></div>
     <div class="auth-error" id="auth-error"></div>
-    
     <div class="auth-field" id="auth-username-wrap" style="display:none;">
       <label>Username</label>
       <input autocomplete="username" id="auth-username" placeholder="Scegli un username" type="text"/>
     </div>
-    
     <div class="auth-field">
       <label>Email</label>
       <input autocomplete="email" id="auth-email" placeholder="La tua email" type="email"/>
     </div>
-    
     <div class="auth-field">
       <label>Password</label>
       <input autocomplete="current-password" id="auth-password" onkeydown="if(event.key==='Enter')submitAuth()" placeholder="•••••••••" type="password"/>
     </div>
-    
     <div class="auth-field" id="auth-confirm-wrap" style="display:none;">
       <label>Conferma password</label>
       <input id="auth-confirm" onkeydown="if(event.key==='Enter')submitAuth()" placeholder="•••••••••" type="password"/>
     </div>
-    
     <button class="auth-submit" id="auth-submit-btn" onclick="submitAuth()">Accedi</button>
-    
-    <div class="auth-switch" id="auth-switch">
-      Non hai un account? <a onclick="switchAuthMode()">Registrati</a>
-    </div>
+    <div class="auth-switch" id="auth-switch">Non hai un account? <a onclick="switchAuthMode()">Registrati</a></div>
   </div>
 </div>
+</footer>
 
 <!-- 1. Carica il file di autenticazione centralizzato -->
 <script src="../auth.js"></script>
@@ -516,7 +477,7 @@ initTheme();
 
 // ── TORNA INDIETRO ──
 (function(){
-  var NAMES = { 'index.html':'Home','motogp.html':'MotoGP','moto2.html':'Moto2','moto3.html':'Moto3','piloti.html':'Piloti','pilota.html':'Pilota','classifica.html':'Classifica','risultati.html':'Risultati','calendario.html':'Calendario','stagione.html':'Stagione','stats.html':'Statistiche','prediction.html':'Prediction','albo_doro.html':"Albo d\'oro",'circuiti.html':'Circuiti','guida.html':'Guida','relazione.html':'Relazione','circuito_thailandia.html':'Chang International Circuit','circuito_brasile.html':'Autodromo Internacional de Goiania','circuito_america.html':'Circuit of the Americas','circuito_jerez.html':'Circuito de Jerez - Angel Nieto','circuito_lemans.html':'Circuit Bugatti','circuito_barcellona.html':'Circuit de Barcelona-Catalunya','circuito_mugello.html':'Autodromo Internazionale del Mugello','circuito_ungheria.html':'Balaton Park Circuit','circuito_brno.html':'Automotodrom Brno','circuito_assen.html':'TT Circuit Assen','circuito_sachsenring.html':'Sachsenring','circuito_silverstone.html':'Silverstone Circuit','circuito_aragon.html':'MotorLand Aragon','circuito_misano.html':'Misano World Circuit Marco Simoncelli','circuito_austria.html':'Red Bull Ring','circuito_motegi.html':'Twin Ring Motegi','circuito_mandalika.html':'Pertamina Mandalika Street Circuit','circuito_phillipisland.html':'Phillip Island Grand Prix Circuit','circuito_sepang.html':'Sepang International Circuit','circuito_qatar.html':'Lusail International Circuit','circuito_portimao.html':'Autodromo Internacional do Algarve','circuito_valencia.html':'Circuit Ricardo Tormo' };
+  var NAMES = { 'index.html':'Home','motogp.html':'MotoGP','moto2.html':'Moto2','moto3.html':'Moto3','piloti.html':'Piloti','pilota.html':'Pilota','classifica.html':'Classifica','risultati.html':'Risultati','calendario.html':'Calendario','stagione.html':'Stagione','stats.html':'Statistiche','prediction.html':'Prediction','albo_doro.html':"Albo d'oro",'circuiti.html':'Circuiti','guida.html':'Guida','relazione.html':'Relazione','circuito_thailandia.html':'Chang International Circuit','circuito_brasile.html':'Autodromo Internacional de Goiania','circuito_america.html':'Circuit of the Americas','circuito_jerez.html':'Circuito de Jerez - Angel Nieto','circuito_lemans.html':'Circuit Bugatti','circuito_barcellona.html':'Circuit de Barcelona-Catalunya','circuito_mugello.html':'Autodromo Internazionale del Mugello','circuito_ungheria.html':'Balaton Park Circuit','circuito_brno.html':'Automotodrom Brno','circuito_assen.html':'TT Circuit Assen','circuito_sachsenring.html':'Sachsenring','circuito_silverstone.html':'Silverstone Circuit','circuito_aragon.html':'MotorLand Aragon','circuito_misano.html':'Misano World Circuit Marco Simoncelli','circuito_austria.html':'Red Bull Ring','circuito_motegi.html':'Twin Ring Motegi','circuito_mandalika.html':'Pertamina Mandalika Street Circuit','circuito_adelaide.html':'Adelaide Street Circuit','circuito_sepang.html':'Sepang International Circuit','circuito_qatar.html':'Lusail International Circuit','circuito_portimao.html':'Autodromo Internacional do Algarve','circuito_valencia.html':'Circuit Ricardo Tormo' };
   var cur = (location.pathname.split('/').pop() || 'index.html');
   var curName = NAMES[cur] || cur;
   function showBackBtn() {
@@ -592,14 +553,14 @@ initTheme();
   var playBtn = document.getElementById('play-btn');
   var volSlider = document.getElementById('vol-slider');
   if (!audio) return;
-  
+
   window.addEventListener('beforeunload', function(){
     try {
       sessionStorage.setItem('audio-time', audio.currentTime);
       sessionStorage.setItem('audio-playing', !audio.paused);
     } catch(e){}
   });
-  
+
   audio.addEventListener('loadedmetadata', function(){
     try {
       var savedTime = parseFloat(sessionStorage.getItem('audio-time')) || 0;
@@ -608,13 +569,13 @@ initTheme();
       if(wasPlaying) audio.play();
     } catch(e){}
   });
-  
+
   audio.addEventListener('timeupdate', function(){
     if(audio.duration) {
       progressSlider.value = (audio.currentTime / audio.duration) * 100;
     }
   });
-  
+
   audio.addEventListener('play', function(){ playBtn.textContent = '⏸'; });
   audio.addEventListener('pause', function(){ playBtn.textContent = '▶'; });
   audio.addEventListener('ended', function(){

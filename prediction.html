@@ -18,7 +18,7 @@
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Prediction GP 2026 — Motomondiale 2026</title>
+<title>Prediction GP 2027 — MOTO2026</title>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -859,9 +859,9 @@
 
 <section class="hero">
 <div class="hero-inner">
-<div class="eyebrow">Pronostici stagione 2026</div>
-<h1>Prediction <span>GP</span></h1>
-<p class="sub">Scegli i tuoi pronostici per i Gran Premi rimanenti. Nessuna scommessa reale: qui si salva solo il tuo tifo, round per round.</p>
+<div class="eyebrow">Pronostici stagione 2027</div>
+<h1>Prediction <span>2027</span></h1>
+<p class="sub">Pronostica tutti i 22 Gran Premi della stagione 2027. Seleziona i piloti di MotoGP, Moto2 e Moto3: nessuna scommessa reale, solo il tuo pronostico round per round.</p>
 <div class="back-btn-wrap"><a class="back-btn" href="index.html">← Torna a Home</a></div>
 <div class="hero-actions">
 <button class="btn primary" onclick="saveAll()">💾 Salva tutto</button>
@@ -872,9 +872,9 @@
   </div>
 </div>
 <div class="meta">
-<span class="pill" id="meta-rounds">0 GP rimanente</span>
+<span class="pill" id="meta-rounds">22 GP in programma</span>
 <span class="pill" id="meta-saved">0 pronostici salvati</span>
-<span class="pill">Dati stagionali già caricati</span>
+<span class="pill">Stagione 2027</span>
 </div>
 </div>
 </section>
@@ -882,18 +882,16 @@
 <br/>
 <div class="container">
 <div class="summary">
-<div class="card"><div class="card-label">Gran Premi rimanenti</div><div class="card-value">0</div><div class="card-desc">Round ancora da correre</div></div>
-<div class="card"><div class="card-label">Round già disputati</div><div class="card-value">22</div><div class="card-desc">Su 22 totali</div></div>
-<div class="card"><div class="card-label">PRIMO IN MotoGP</div><div class="card-value">Marc Márquez</div><div class="card-desc">WORLD CHAMPION 2026</div></div>
-<div class="card"><div class="card-label">PRIMO IN Moto2</div><div class="card-value">Manuel González</div><div class="card-desc">WORLD CHAMPION 2026</div></div>
-<div class="card"><div class="card-label">PRIMO IN Moto3</div><div class="card-value">Máximo Quiles</div><div class="card-desc">WORLD CHAMPION 2026</div></div>
+<div class="card"><div class="card-label">Gran Premi in calendario</div><div class="card-value">22</div><div class="card-desc">Tutti i round della stagione 2027</div></div>
+<div class="card"><div class="card-label">Categorie</div><div class="card-value">3</div><div class="card-desc">MotoGP · Moto2 · Moto3</div></div>
+<div class="card"><div class="card-label">Piloti selezionabili</div><div class="card-value">68</div><div class="card-desc">22 MotoGP · 23 Moto2 · 23 Moto3</div></div>
 </div>
 <div class="layout">
 <main class="panel">
 <div class="panel-head">
 <div>
 <div class="panel-title">Pronostici Gran Premi</div>
-<div class="panel-sub">Salvataggio automatico nel browser</div>
+<div class="panel-sub">Salvataggio dei pronostici nel cloud</div>
 </div>
 <div class="panel-sub" id="saved-count">0 salvati</div>
 </div>
@@ -905,7 +903,7 @@
 <div class="panel-head">
 <div>
 <div class="panel-title">Le tue giocate</div>
-<div class="panel-sub">Riepilogo locale</div>
+<div class="panel-sub">Riepilogo pronostici 2027</div>
 </div>
 </div>
 <div class="panel-body">
@@ -917,7 +915,7 @@
 </div>
 <footer>
 <a class="logo" href="index.html">MOTO<span style="color:var(--red)">2026</span></a>
-<p>Il tuo portale di riferimento per il Motomondiale 2026</p>
+<p>Il tuo portale di riferimento per il Motomondiale</p>
 <div class="socials">
 <a href="https://www.instagram.com/moto2026mondiale?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==">📸 Instagram</a>
 <a href="https://youtube.com/@moto2026mondiale?si=xc7wpzdm3978Hj7m">▶️ YouTube</a>
@@ -964,123 +962,601 @@ document.addEventListener('click', (e) => {
   }
 });
 
-const FUTURE_ROUNDS = [];
+const FUTURE_ROUNDS = [
+  {
+    "num": 1,
+    "name": "GP di Thailandia",
+    "flag": "🇹🇭",
+    "circuit": "Chang International Circuit",
+    "date": "5–7 marzo 2027",
+    "status": "next"
+  },
+  {
+    "num": 2,
+    "name": "GP del Qatar",
+    "flag": "🇶🇦",
+    "circuit": "Lusail International Circuit",
+    "date": "12–14 marzo 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 3,
+    "name": "GP del Brasile",
+    "flag": "🇧🇷",
+    "circuit": "Autódromo Internacional de Goiânia – Ayrton Senna",
+    "date": "2–4 aprile 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 4,
+    "name": "GP d’Argentina",
+    "flag": "🇦🇷",
+    "circuit": "Autódromo Oscar y Juan Gálvez",
+    "date": "9–11 aprile 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 5,
+    "name": "GP degli Stati Uniti",
+    "flag": "🇺🇸",
+    "circuit": "Circuit of the Americas",
+    "date": "23–25 aprile 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 6,
+    "name": "GP di Spagna",
+    "flag": "🇪🇸",
+    "circuit": "Circuito de Jerez – Ángel Nieto",
+    "date": "7–9 maggio 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 7,
+    "name": "GP di Francia",
+    "flag": "🇫🇷",
+    "circuit": "Le Mans",
+    "date": "14–16 maggio 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 8,
+    "name": "GP d’Italia",
+    "flag": "🇮🇹",
+    "circuit": "Autodromo Internazionale del Mugello",
+    "date": "28–30 maggio 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 9,
+    "name": "GP di Catalogna",
+    "flag": "🇪🇸",
+    "circuit": "Circuit de Barcelona-Catalunya",
+    "date": "11–13 giugno 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 10,
+    "name": "GP dei Paesi Bassi",
+    "flag": "🇳🇱",
+    "circuit": "TT Circuit Assen",
+    "date": "25–27 giugno 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 11,
+    "name": "GP di Germania",
+    "flag": "🇩🇪",
+    "circuit": "Sachsenring",
+    "date": "9–11 luglio 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 12,
+    "name": "GP della Repubblica Ceca",
+    "flag": "🇨🇿",
+    "circuit": "Autodrom Brno",
+    "date": "16–18 luglio 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 13,
+    "name": "GP di Gran Bretagna",
+    "flag": "🇬🇧",
+    "circuit": "Silverstone Circuit",
+    "date": "13–15 agosto 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 14,
+    "name": "GP d’Austria",
+    "flag": "🇦🇹",
+    "circuit": "Red Bull Ring – Spielberg",
+    "date": "27–29 agosto 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 15,
+    "name": "GP di San Marino",
+    "flag": "🇸🇲",
+    "circuit": "Misano World Circuit Marco Simoncelli",
+    "date": "10–12 settembre 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 16,
+    "name": "GP d’Aragona",
+    "flag": "🇪🇸",
+    "circuit": "MotorLand Aragón",
+    "date": "17–19 settembre 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 17,
+    "name": "GP del Portogallo",
+    "flag": "🇵🇹",
+    "circuit": "Autódromo Internacional do Algarve",
+    "date": "1–3 ottobre 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 18,
+    "name": "GP del Giappone",
+    "flag": "🇯🇵",
+    "circuit": "Mobility Resort Motegi",
+    "date": "15–17 ottobre 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 19,
+    "name": "GP della Malesia",
+    "flag": "🇲🇾",
+    "circuit": "Petronas Sepang International Circuit",
+    "date": "22–24 ottobre 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 20,
+    "name": "GP d’Indonesia",
+    "flag": "🇮🇩",
+    "circuit": "Pertamina Mandalika International Circuit",
+    "date": "29–31 ottobre 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 21,
+    "name": "GP d’Australia",
+    "flag": "🇦🇺",
+    "circuit": "Adelaide Street Circuit",
+    "date": "12–14 novembre 2027",
+    "status": "upcoming"
+  },
+  {
+    "num": 22,
+    "name": "GP di Valencia",
+    "flag": "🇪🇸",
+    "circuit": "Circuit Ricardo Tormo",
+    "date": "26–28 novembre 2027",
+    "status": "upcoming"
+  }
+];
 const RIDER_OPTIONS = {
   "motogp": [
-    { "name": "Francesco Bagnaia", "flag": "🇮🇹", "team": "Ducati Desmosedici GP26", "note": "⚠️ Assente Round 21-22" },
-    { "name": "Iker Lecuona", "flag": "🇪🇸", "team": "Ducati Desmosedici GP26", "note": "SOSTITUTO R21-R22 Sub. F. Bagnaia ai Round 21-22" },
-    { "name": "Marc Márquez", "flag": "🇪🇸", "team": "Ducati Desmosedici GP26", "note": "" },
-    { "name": "Jack Miller", "flag": "🇦🇺", "team": "Yamaha YZR-M1", "note": "⚠️ Assente Round 20" },
-    { "name": "Toprak Razgatlıoğlu", "flag": "🇹🇷", "team": "Yamaha YZR-M1", "note": "⚠️ Assente Round 21-22" },
-    { "name": "Augusto Fernández", "flag": "🇪🇸", "team": "Yamaha YZR-M1", "note": "SOSTITUTO 21-22 Sub. T. Razgatlıoğlu ai Round 21-22" },
-    { "name": "Álex Márquez", "flag": "🇪🇸", "team": "Ducati Desmosedici GP25", "note": "⚠️ Assente Round 8-20 (infortunio)" },
-    { "name": "Fermín Aldeguer", "flag": "🇪🇸", "team": "Ducati Desmosedici GP25", "note": "⚠️ Assente Round 18-19 (infortunio)" },
-    { "name": "Michele Pirro", "flag": "🇮🇹", "team": "Ducati Desmosedici GP25", "note": "SOSTITUTO R1 Sub. F. Aldeguer al Round 1 - SOSTITUTO R7 Sub. Á. Márquez al Round 7" },
-    { "name": "Iker Lecuona", "flag": "🇪🇸", "team": "Ducati Desmosedici GP25", "note": "SOSTITUTO R20 Sub. A. Márquez ai Round 20" },
-    { "name": "Franco Morbidelli", "flag": "🇮🇹", "team": "Ducati Desmosedici GP25", "note": "" },
-    { "name": "Fabio Di Giannantonio", "flag": "🇮🇹", "team": "Ducati Desmosedici GP25", "note": "" },
-    { "name": "Jorge Martín", "flag": "🇪🇸", "team": "Aprilia RS-GP26", "note": "" },
-    { "name": "Marco Bezzecchi", "flag": "🇮🇹", "team": "Aprilia RS-GP26", "note": "" },
-    { "name": "Lorenzo Savadori", "flag": "🇮🇹", "team": "Aprilia Racing", "note": "Wildcard Round 4" },
-    { "name": "Raúl Fernández", "flag": "🇪🇸", "team": "Aprilia RS-GP25", "note": "" },
-    { "name": "Ai Ogura", "flag": "🇯🇵", "team": "Aprilia RS-GP25", "note": "" },
-    { "name": "Brad Binder", "flag": "🇿🇦", "team": "KTM RC16", "note": "" },
-    { "name": "Pedro Acosta", "flag": "🇪🇸", "team": "KTM RC16", "note": "" },
-    { "name": "Enea Bastianini", "flag": "🇮🇹", "team": "Red Bull KTM Tech3", "note": "" },
-    { "name": "Maverick Viñales", "flag": "🇪🇸", "team": "Red Bull KTM Tech3", "note": "⚠️ Assente Round 21-22" },
-    { "name": "Jonas Folger", "flag": "🇩🇪", "team": "Red Bull KTM Tech3", "note": "Sostituto R5 Sub. M. Viñales al Round 5" },
-    { "name": "Pol Espargaró", "flag": "🇪🇸", "team": "Red Bull KTM Tech3", "note": "SOSTITUTO R21-R22 Sub. M. Viñales ai Round 21-22" },
-    { "name": "Fabio Quartararo", "flag": "🇫🇷", "team": "Yamaha YZR-M1", "note": "⚠️ Assente Round 20" },
-    { "name": "Álex Rins", "flag": "🇪🇸", "team": "Yamaha YZR-M1", "note": "⚠️ Assente Round 20" },
-    { "name": "Augusto Fernández", "flag": "🇪🇸", "team": "Yamaha Racing Factory", "note": "Wildcard Round 10-12" },
-    { "name": "Joan Mir", "flag": "🇪🇸", "team": "Honda RC213V", "note": "⚠️ Assente Round 20-21 (infortunio)" },
-    { "name": "Somkiat Chantra", "flag": "🇹🇭", "team": "Honda RC213V", "note": "SOSTITUTO R16 Sub. J. Mir al Round 16" },
-    { "name": "Jake Dixon", "flag": "🇬🇧", "team": "Honda RC213V", "note": "SOSTITUTO R20-R21 Sub. J. Mir ai Round 20-21" },
-    { "name": "Luca Marini", "flag": "🇮🇹", "team": "Honda RC213V", "note": "" },
-    { "name": "Takaaki Nakagami", "flag": "🇯🇵", "team": "Honda RC213V", "note": "SOSTITUTO R15 Sub. J. Mir al Round 15" },
-    { "name": "Aleix Espargaro", "flag": "🇪🇸", "team": "Honda RC213V", "note": "SOSTITUTO R17 Sub. J. Mir al Round 17" },
-    { "name": "Johann Zarco", "flag": "🇫🇷", "team": "Honda RC213V", "note": "⚠️ Assente Round 11-12 (infortunio)" },
-    { "name": "Cal Crutchlow", "flag": "🇬🇧", "team": "Honda RC213V", "note": "SOSTITUTO R8-R9-R10-R11-R12 Sub. Zarco ai Round 9-10-11-12" },
-    { "name": "Diogo Moreira", "flag": "🇧🇷", "team": "Honda RC213V", "note": "" }
+    {
+      "name": "Marco Bezzecchi",
+      "flag": "🇮🇹",
+      "team": "Aprilia 850cc",
+      "note": ""
+    },
+    {
+      "name": "Francesco Bagnaia",
+      "flag": "🇮🇹",
+      "team": "Aprilia 850cc",
+      "note": ""
+    },
+    {
+      "name": "Enea Bastianini",
+      "flag": "🇮🇹",
+      "team": "Aprilia 850cc",
+      "note": ""
+    },
+    {
+      "name": "Manuel González",
+      "flag": "🇪🇸",
+      "team": "Aprilia 850cc",
+      "note": ""
+    },
+    {
+      "name": "Pedro Acosta",
+      "flag": "🇪🇸",
+      "team": "Ducati 850cc",
+      "note": ""
+    },
+    {
+      "name": "Raúl Fernández",
+      "flag": "🇪🇸",
+      "team": "Ducati 850cc",
+      "note": ""
+    },
+    {
+      "name": "Joan Mir",
+      "flag": "🇪🇸",
+      "team": "Ducati 850cc",
+      "note": ""
+    },
+    {
+      "name": "Daniel Holgado",
+      "flag": "🇪🇸",
+      "team": "Ducati 850cc",
+      "note": ""
+    },
+    {
+      "name": "Fermín Aldeguer",
+      "flag": "🇪🇸",
+      "team": "Ducati 850cc",
+      "note": ""
+    },
+    {
+      "name": "Nicolò Bulega",
+      "flag": "🇮🇹",
+      "team": "Ducati 850cc",
+      "note": ""
+    },
+    {
+      "name": "Álex Márquez",
+      "flag": "🇪🇸",
+      "team": "KTM 850cc",
+      "note": ""
+    },
+    {
+      "name": "Fabio Di Giannantonio",
+      "flag": "🇮🇹",
+      "team": "KTM 850cc",
+      "note": ""
+    },
+    {
+      "name": "Luca Marini",
+      "flag": "🇮🇹",
+      "team": "KTM 850cc",
+      "note": ""
+    },
+    {
+      "name": "Senna Agius",
+      "flag": "🇦🇺",
+      "team": "KTM 850cc",
+      "note": ""
+    },
+    {
+      "name": "Fabio Quartararo",
+      "flag": "🇫🇷",
+      "team": "Honda 850cc",
+      "note": ""
+    },
+    {
+      "name": "Diogo Moreira",
+      "flag": "🇧🇷",
+      "team": "Honda 850cc",
+      "note": ""
+    },
+    {
+      "name": "Johann Zarco",
+      "flag": "🇫🇷",
+      "team": "Honda 850cc",
+      "note": ""
+    },
+    {
+      "name": "David Alonso",
+      "flag": "🇨🇴",
+      "team": "Honda 850cc",
+      "note": ""
+    },
+    {
+      "name": "Jorge Martín",
+      "flag": "🇪🇸",
+      "team": "Yamaha 850cc",
+      "note": ""
+    },
+    {
+      "name": "Ai Ogura",
+      "flag": "🇯🇵",
+      "team": "Yamaha 850cc",
+      "note": ""
+    },
+    {
+      "name": "Toprak Razgatlıoğlu",
+      "flag": "🇹🇷",
+      "team": "Yamaha 850cc",
+      "note": ""
+    },
+    {
+      "name": "Izan Guevara",
+      "flag": "🇪🇸",
+      "team": "Yamaha 850cc",
+      "note": ""
+    }
   ],
   "moto2": [
-    { "name": "Joe Roberts", "flag": "🇺🇸", "team": "Kalex", "note": "" },
-    { "name": "Filip Salač", "flag": "🇨🇿", "team": "Kalex", "note": "" },
-    { "name": "Daniel Holgado", "flag": "🇪🇸", "team": "Kalex", "note": "" },
-    { "name": "David Alonso", "flag": "🇨🇴", "team": "Kalex", "note": "" },
-    { "name": "Izan Guevara", "flag": "🇪🇸", "team": "Boscoscuro", "note": "" },
-    { "name": "Alberto Ferrandez", "flag": "🇪🇸", "team": "Boscoscuro", "note": "⚠️ Assente Round 16" },
-    { "name": "Barry Baltus", "flag": "🇧🇪", "team": "Kalex", "note": "⚠️ Assente Round 10-11 (infortunio)" },
-    { "name": "Jorge Navarro", "flag": "🇪🇸", "team": "Kalex", "note": "SOSTITUTO R10-11 Sub. Baltus ai Round 10-11" },
-    { "name": "Tony Arbolino", "flag": "🇮🇹", "team": "Kalex", "note": "" },
-    { "name": "Sergio García", "flag": "🇪🇸", "team": "Kalex", "note": "⚠️ Assente Round 21-22" },
-    { "name": "Alonso López", "flag": "🇪🇸", "team": "Kalex", "note": "⚠️ Assente Round 10-11" },
-    { "name": "Milan Pawelec", "flag": "🇵🇱", "team":"Kalex","note":"SOSTITUTO R9-R10-11 Sub. A.Lopez al Round 9"},
-    { "name": "Matteo Ferrari", "flag": "🇵🇱", "team":"Kalex","note":"SOSTITUTO R21-22 Sub. S.García al Round 21-22"},
-    { "name": "Mario Aji", "flag": "🇮🇩", "team": "Kalex", "note": "⚠️ Assente Round 8-9 (infortunio)" },
-    { "name": "Jacob Roulstone", "flag": "🇦🇺", "team": "Kalex", "note": "SOSTITUTO R8-9 Sub. Aji ai Round 8-9" },
-    { "name": "Taiyo Furusato", "flag": "🇯🇵", "team": "Kalex", "note": "" },
-    { "name": "Adrián Huertas", "flag": "🇪🇸", "team": "Kalex", "note": "" },
-    { "name": "Daniel Muñoz", "flag": "🇪🇸", "team": "Kalex", "note": "⚠️ Assente Round 11 (infortunio)" },
-    { "name": "Senna Agius", "flag": "🇦🇺", "team": "Kalex", "note": "" },
-    { "name": "Manuel González", "flag": "🇪🇸", "team": "Kalex", "note": "" },
-    { "name": "Aron Canet", "flag": "🇪🇸", "team": "Boscoscuro", "note": "⚠️ Assente Round 19-20" },
-    { "name": "Jacob Roulstone", "flag": "🇦🇺", "team": "Kalex", "note": "SOSTITUTO R19 Sub. Canet al Round 19" },
-    { "name": "Deniz Öncü", "flag": "🇹🇷", "team": "Boscoscuro", "note": "" },
-    { "name": "Iván Ortolá", "flag": "🇪🇸", "team": "Kalex", "note": "" },
-    { "name": "Angel Piqueras", "flag": "🇪🇸", "team": "Kalex", "note": "⚠️ Assente Round 16" },
-    { "name": "Unai Orradre", "flag": "🇪🇸", "team": "Kalex", "note": "SOSTITUTO R6-R7-R16 Sub. Piqueras ai Round 6-7-16" },
-    { "name": "José Antonio Rueda", "flag": "🇪🇸", "team": "Kalex", "note": "" },
-    { "name": "Collin Veijer", "flag": "🇳🇱", "team": "Kalex", "note": "⚠️ Assente Round 16 (infortunio)" },
-    { "name": "Milan Pawelec", "flag": "🇵🇱", "team":"Kalex","note":"SOSTITUTO R16 Sub. C.Veijer al Round 16"},
-    { "name": "Xabi Zurutuza", "flag": "🇪🇸", "team": "Forward", "note": "" },
-    { "name": "Alex Escrig", "flag": "🇪🇸", "team": "Forward", "note": "" },
-    { "name": "Marcos Ramirez", "flag": "🇪🇸", "team": "Forward", "note": "Wildcard R14-15" },
-    { "name": "Celestino Vietti", "flag": "🇮🇹", "team": "Boscoscuro", "note": "" },
-    { "name": "Luca Lunetta", "flag": "🇮🇹", "team": "Boscoscuro", "note": "" },
-    { "name": "Dennis Foggia", "flag": "🇮🇹", "team": "Boscoscuro", "note": "SOSTITUTO R2-R3 Sub. Lunetta ai Round 2-3" },
-    { "name": "Ayumu Sasaki", "flag": "🇯🇵", "team": "Kalex", "note": "" },
-    { "name": "Zonta van den Goorbergh", "flag": "🇳🇱", "team": "Kalex", "note": "" }
+    {
+      "name": "Joe Roberts",
+      "flag": "🇺🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Filip Salač",
+      "flag": "🇨🇿",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Alberto Ferrández",
+      "flag": "🇪🇸",
+      "team": "Boscoscuro",
+      "note": ""
+    },
+    {
+      "name": "Álvaro Carpe",
+      "flag": "🇪🇸",
+      "team": "Boscoscuro",
+      "note": ""
+    },
+    {
+      "name": "Máximo Quiles",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Celestino Vietti",
+      "flag": "🇮🇹",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Alonso López",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "David Muñoz",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Barry Baltus",
+      "flag": "🇧🇪",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Arón Canet",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Álex Escrig",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Daniel Muñoz",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Adrián Huertas",
+      "flag": "🇪🇸",
+      "team": "Forward",
+      "note": ""
+    },
+    {
+      "name": "Tony Arbolino",
+      "flag": "🇮🇹",
+      "team": "Forward",
+      "note": ""
+    },
+    {
+      "name": "David Almansa",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Ángel Piqueras",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Iván Ortolá",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "José Antonio Rueda",
+      "flag": "🇪🇸",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Collin Veijer",
+      "flag": "🇳🇱",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Deniz Öncü",
+      "flag": "🇹🇷",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Milan Pawelec",
+      "flag": "🇵🇱",
+      "team": "Kalex",
+      "note": ""
+    },
+    {
+      "name": "Guido Pini",
+      "flag": "🇮🇹",
+      "team": "Boscoscuro",
+      "note": ""
+    },
+    {
+      "name": "Xabi Zurutuza",
+      "flag": "🇪🇸",
+      "team": "Boscoscuro",
+      "note": ""
+    }
   ],
   "moto3": [
-    { "name": "Cormac Buchanan", "flag": "🇳🇿", "team": "KTM", "note": "⚠️ Assente Round 19-20 (infortunio)" },
-    { "name": "Ruche Moodley", "flag": "🇿🇦", "team": "KTM", "note": "⚠️ Assente Round 11-12 (infortunio)" },
-    { "name": "Eduardo Gutiérrez Cobo", "flag": "🇲🇽", "team": "KTM", "note": "SOSTITUTO R11 Moodley al Round 11" },
-    { "name": "Leonardo Abruzzo", "flag": "🇮🇹", "team": "KTM", "note": "SOSTITUTO R12 Moodley al Round 12" },
-    { "name": "Ryota Ogiwara", "flag": "🇯🇵", "team": "KTM", "note": "SOSTITUTO BUCHANAN ai round 16-17" },
-    { "name": "Marianos Nikolis", "flag": "🇦🇺", "team": "KTM", "note": "SOSTITUTO BUCHANAN al round 18" },
-    { "name": "Kgopotso Mononyane", "flag": "🇿🇦", "team": "KTM", "note": "SOSTITUTO BUCHANAN al round 20" },
-    { "name": "Ryusei Yamanaka", "flag": "🇯🇵", "team": "KTM", "note": "" },
-    { "name": "Hakim Danish", "flag": "🇲🇾", "team": "KTM", "note": "" },
-    { "name": "Joel Kelso", "flag": "🇦🇺", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Eddie O'Shea", "flag": "🇮🇪", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Veda Pratama", "flag": "🇮🇩", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Zen Mitani", "flag": "🇯🇵", "team": "Honda NSF250RW", "note": "⚠️ Assente Round 11-12 (infortunio)" },
-    { "name": "Nicola Carraro", "flag": "🇮🇹", "team": "Honda NSF250RW", "note": "⚠️ Assente Round da 16 a 22 " },
-    { "name": "Kiattisak Singhapong", "flag": "🇹🇭", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Jesús Ríos", "flag": "🇪🇸", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Adrián Cruces", "flag": "🇪🇸", "team": "KTM", "note": "" },
-    { "name": "Scott Ogden", "flag": "🇬🇧", "team": "KTM", "note": "" },
-    { "name": "David Muñoz", "flag": "🇪🇸", "team": "KTM", "note": "⚠️ Assente Round 12-13 (infortunio)" },
-    { "name": "David Almansa", "flag": "🇪🇸", "team": "KTM", "note": "⚠️ Assente Round 3 — Austin (infortunio) Sostituito da M. Uriarte" },
-    { "name": "Marcos Uriarte", "flag": "🇪🇸", "team": "KTM", "note": "SOSTITUTO BUCHANAN ai round 14-15" },
-    { "name": "David González", "flag": "🇪🇸", "team": "KTM", "note": "SOSTITUTO Muñoz ai Round 12-13" },
-    { "name": "Rico Salmela", "flag": "🇫🇮", "team": "KTM", "note": "" },
-    { "name": "Valentin Perrone", "flag": "🇦🇷", "team": "KTM", "note": "" },
-    { "name": "Máximo Quiles", "flag": "🇪🇸", "team": "KTM", "note": "" },
-    { "name": "Marco Morelli", "flag": "🇦🇷", "team": "KTM", "note": "" },
-    { "name": "Guido Pini", "flag": "🇮🇹", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Adrián Fernández", "flag": "🇪🇸", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Álvaro Carpe", "flag": "🇪🇸", "team": "KTM", "note": "" },
-    { "name": "Brian Uriarte", "flag": "🇪🇸", "team": "KTM", "note": "" },
-    { "name": "Joel Esteban", "flag": "🇪🇸", "team": "KTM", "note": "" },
-    { "name": "Matteo Bertelle", "flag": "🇮🇹", "team": "KTM", "note": "⚠️ Assente Round 21 (infortunio)" },
-    { "name": "Beñat Fernandez", "flag": "🇪🇸", "team": "KTM", "note": "SOSTITUTO BERTELLE al round 21" },
-    { "name": "Leo Rammerstorfer", "flag": "🇦🇹", "team": "Honda NSF250RW", "note": "" },
-    { "name": "Casey O'Gorman", "flag": "🇮🇪", "team": "Honda NSF250RW", "note": "" }
+    {
+      "name": "Cormac Buchanan",
+      "flag": "🇳🇿",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Giulio Pugliese",
+      "flag": "🇮🇹",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Hakim Danish",
+      "flag": "🇲🇾",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Valentín Perrone",
+      "flag": "🇦🇷",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Joel Kelso",
+      "flag": "🇦🇺",
+      "team": "Honda NSF250RW",
+      "note": ""
+    },
+    {
+      "name": "Eddie O'Shea",
+      "flag": "🇬🇧",
+      "team": "Honda NSF250RW",
+      "note": ""
+    },
+    {
+      "name": "David Da Costa",
+      "flag": "🇫🇷",
+      "team": "Honda NSF250RW",
+      "note": ""
+    },
+    {
+      "name": "Guillem Planques",
+      "flag": "🇫🇷",
+      "team": "Honda NSF250RW",
+      "note": ""
+    },
+    {
+      "name": "Enzo Bellon",
+      "flag": "🇫🇷",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Jesús Ríos",
+      "flag": "🇪🇸",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Fernando Bujosa",
+      "flag": "🇪🇸",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Adrián Fernández",
+      "flag": "🇪🇸",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Kristian Daniel Jr",
+      "flag": "🇺🇸",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Marco Morelli",
+      "flag": "🇦🇷",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Carlos Cano",
+      "flag": "🇪🇸",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Leonardo Zanni",
+      "flag": "🇮🇹",
+      "team": "Honda NSF250RW",
+      "note": ""
+    },
+    {
+      "name": "David González",
+      "flag": "🇪🇸",
+      "team": "Honda NSF250RW",
+      "note": ""
+    },
+    {
+      "name": "Brian Uriarte",
+      "flag": "🇪🇸",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Rico Salmela",
+      "flag": "🇫🇮",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Beñat Fernández",
+      "flag": "🇪🇸",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Leo Rammerstorfer",
+      "flag": "🇦🇹",
+      "team": "KTM",
+      "note": ""
+    },
+    {
+      "name": "Ruché Moodley",
+      "flag": "🇿🇦",
+      "team": "Honda NSF250RW",
+      "note": ""
+    },
+    {
+      "name": "Casey O'Gorman",
+      "flag": "🇮🇪",
+      "team": "Honda NSF250RW",
+      "note": ""
+    }
   ]
 };
-const STORAGE_KEY = 'motomondiale2026_predictions_v1';
+const STORAGE_KEY = 'racejournal2027_predictions_v1';
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -1144,7 +1620,7 @@ function riderAvailableForRound(r, roundNum) {
   }
   return true;
 }
-function ridersMarkup(cat, roundNum) { const riders = (RIDER_OPTIONS[cat] || []).filter(r => riderAvailableForRound(r, roundNum)); return ['<option value="">Seleziona…</option>'].concat(riders.map(r => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.name)} — ${escapeHtml(r.team || '')}</option>`)).join(''); }
+function ridersMarkup(cat, roundNum) { const riders = (RIDER_OPTIONS[cat] || []).filter(r => riderAvailableForRound(r, roundNum)); return ['<option value="">Seleziona…</option>'].concat(riders.map(r => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.flag || '')} ${escapeHtml(r.name)} — ${escapeHtml(r.team || '')}</option>`)).join(''); }
 function loadPredictions() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } }
 function refreshSidebar() {
   const items = Object.entries(PREDICTIONS_STATE).sort((a,b) => Number(a[0]) - Number(b[0]));
@@ -1190,6 +1666,11 @@ const s = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let PREDICTIONS_STATE = {};
 let CURRENT_USER_PRED = null;
 
+// Gli identificativi includono l'anno: i pronostici 2027 non sovrascrivono quelli 2026.
+function predictionRoundId(num) {
+    return String(202700 + Number(num));
+}
+
 async function loadPredictions() {
     const { data: { session } } = await s.auth.getSession();
     CURRENT_USER_PRED = session?.user || null;
@@ -1202,12 +1683,18 @@ async function loadPredictions() {
 
    const { data, error } = await s.from('predictions')
     .select('round_id, motogp_winner, moto2_winner, moto3_winner, motogp_pole, motogp_p2, motogp_p3, motogp_sprint, moto2_pole, moto2_p2, moto2_p3, moto3_pole, moto3_p2, moto3_p3')
-    .eq('user_id', CURRENT_USER_PRED.id);
+    .eq('user_id', CURRENT_USER_PRED.id)
+    .gte('round_id', '202701')
+    .lte('round_id', '202722');
 
     if (data) {
         PREDICTIONS_STATE = {};
         data.forEach(pred => {
-            PREDICTIONS_STATE[pred.round_id] = {
+            const roundId = String(pred.round_id);
+            if (!roundId.startsWith('2027')) return;
+            const roundNum = Number(roundId.slice(4));
+            if (!Number.isInteger(roundNum) || roundNum < 1 || roundNum > 22) return;
+            PREDICTIONS_STATE[roundNum] = {
                 motogp_pole: pred.motogp_pole,
                 motogp_sprint: pred.motogp_sprint,
                 motogp: pred.motogp_winner,
@@ -1262,7 +1749,7 @@ async function saveRound(num) {
 
     const { error } = await s.from('predictions').upsert({
         user_id: CURRENT_USER_PRED.id,
-        round_id: String(num),
+        round_id: predictionRoundId(num),
         motogp_winner: roundData.motogp || null,
         moto2_winner: roundData.moto2 || null,
         moto3_winner: roundData.moto3 || null,
@@ -1293,7 +1780,7 @@ async function clearRound(num) {
 
     const { error } = await s.from('predictions')
         .delete()
-        .match({ user_id: CURRENT_USER_PRED.id, round_id: String(num) });
+        .match({ user_id: CURRENT_USER_PRED.id, round_id: predictionRoundId(num) });
 
     if (error) {
         alert('Errore nella cancellazione.');
@@ -1323,7 +1810,9 @@ async function clearAll() {
 
     const { error } = await s.from('predictions')
         .delete()
-        .eq('user_id', CURRENT_USER_PRED.id);
+        .eq('user_id', CURRENT_USER_PRED.id)
+        .gte('round_id', '202701')
+        .lte('round_id', '202722');
 
     if (error) {
         showToast('Errore nella cancellazione.', true);
@@ -1347,8 +1836,10 @@ function applyPredictionsToUI() {
 
 function renderRounds() {
   const root = document.getElementById('rounds');
+  const roundsPill = document.getElementById('meta-rounds');
+  if (roundsPill) roundsPill.textContent = `${FUTURE_ROUNDS.length} GP in programma`;
   root.innerHTML = FUTURE_ROUNDS.map(r => `
-    <details class="round" open>
+    <details class="round"${r.num === 1 ? ' open' : ''}>
       <summary class="round-summary">
         <div class="round-left">
           <div class="round-num">${String(r.num).padStart(2,'0')}</div>
@@ -1368,7 +1859,7 @@ function renderRounds() {
       <div class="round-body">
 
         <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
-          <h4 style="color: var(--gp); margin-bottom: .5rem; font-family: 'Barlow Condensed', sans-serif;">🔴 MotoGP</h4>
+          <h4 style="color: var(--gp); margin-bottom: .5rem; font-family: 'Barlow Condensed', sans-serif;">🔴 MotoGP <span style="font-size:.78rem;color:var(--muted);font-weight:400;">22 piloti inseriti</span></h4>
           <div class="choices">
             <div class="field"><label>Pole Position (3pt)</label><select data-round="${r.num}" data-cat="motogp_pole">${ridersMarkup('motogp', r.num)}</select></div>
             <div class="field"><label>Sprint Race (3pt)</label><select data-round="${r.num}" data-cat="motogp_sprint">${ridersMarkup('motogp', r.num)}</select></div>
@@ -1379,7 +1870,7 @@ function renderRounds() {
         </div>
 
         <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
-          <h4 style="color: var(--m2); margin-bottom: .5rem; font-family: 'Barlow Condensed', sans-serif;">🟡 Moto2</h4>
+          <h4 style="color: var(--m2); margin-bottom: .5rem; font-family: 'Barlow Condensed', sans-serif;">🟡 Moto2 <span style="font-size:.78rem;color:var(--muted);font-weight:400;">23 piloti inseriti · 3 TBA (Intact GP: 1; Honda HRC Asia–IDEMITSU: 2)</span></h4>
           <div class="choices">
             <div class="field"><label>Pole Position (3pt)</label><select data-round="${r.num}" data-cat="moto2_pole">${ridersMarkup('moto2', r.num)}</select></div>
             <div class="field"><label>1° Vincitore (5pt)</label><select data-round="${r.num}" data-cat="moto2">${ridersMarkup('moto2', r.num)}</select></div>
@@ -1389,7 +1880,7 @@ function renderRounds() {
         </div>
 
         <div style="margin-bottom: 1.5rem;">
-          <h4 style="color: var(--m3); margin-bottom: .5rem; font-family: 'Barlow Condensed', sans-serif;">🔵 Moto3</h4>
+          <h4 style="color: var(--m3); margin-bottom: .5rem; font-family: 'Barlow Condensed', sans-serif;">🔵 Moto3 <span style="font-size:.78rem;color:var(--muted);font-weight:400;">23 piloti inseriti · 3 TBA (Honda HRC Asia: 2; CIP Green Power: 1)</span></h4>
           <div class="choices">
             <div class="field"><label>Pole Position (3pt)</label><select data-round="${r.num}" data-cat="moto3_pole">${ridersMarkup('moto3', r.num)}</select></div>
             <div class="field"><label>1° Vincitore (5pt)</label><select data-round="${r.num}" data-cat="moto3">${ridersMarkup('moto3', r.num)}</select></div>
@@ -1701,7 +2192,7 @@ async function generateShareCard(roundNum) {
     downloadBtn.onclick = function() {
         var a = document.createElement('a');
         a.href = dataURL;
-        a.download = 'Moto2026-Pronostici.png';
+        a.download = 'Moto2026-Pronostici-2027.png';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

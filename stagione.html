@@ -13,7 +13,7 @@
 </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Stagione 2026 — Riepilogo · Motomondiale 2026</title>
+<title>Stagione 2027 — MOTO2026</title>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
@@ -275,32 +275,6 @@
       -webkit-text-stroke: 1px rgba(232,0,29,.2); text-shadow: 0 0 10px rgba(232,0,29,.2);
     }
 
-
-    /* ══ ROUND RESULTS GRID ══ */
-    .rounds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1rem; margin-bottom: 2rem; }
-    .round-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
-      transition: transform .2s, box-shadow .2s, border-color .2s;
-    }
-    .round-card:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,.45); border-color: rgba(232,0,29,.3); }
-    .round-card-header { padding: .75rem 1rem; display: flex; align-items: center; gap: .6rem; border-bottom: 1px solid var(--border); }
-    .round-card-flag { font-size: 1.2rem; }
-    .round-card-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .95rem; color: var(--white); }
-    .round-card-num { font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; color: var(--muted); margin-left: auto; }
-    .round-podium { padding: .7rem 1rem; }
-    .podium-entry { display: flex; align-items: center; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.04); }
-    .podium-entry:last-child { border-bottom: none; }
-    .podium-medal { font-size: .9rem; width: 22px; text-align: center; }
-    .podium-cat {
-      font-size: .65rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
-      letter-spacing: .08em; padding: .15rem .35rem; border-radius: 3px; text-transform: uppercase;
-    }
-    .cat-gp { background: rgba(255,107,53,.15); color: var(--gp); }
-    .cat-m2 { background: rgba(247,166,0,.15); color: var(--m2); }
-    .cat-m3 { background: rgba(0,180,216,.15); color: var(--m3); }
-    .podium-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .85rem; color: var(--white); }
-    .podium-pf { font-size: .85rem; margin-left: auto; }
 
 
     /* ══ FORMA (race fence left per classe — level-up A) ══ */
@@ -670,14 +644,6 @@
     [data-theme="light"] .vbar-bar { background: linear-gradient(90deg,var(--red),#ff4a4a); }
     [data-theme="light"] .vbar-count { color: #111; -webkit-text-stroke: 1px rgba(232,0,29,.15); text-shadow: none; }
 
-    [data-theme="light"] .round-card { background: #fff; border-color: #d0d0d0; }
-    [data-theme="light"] .round-card:hover { border-color: rgba(232,0,29,.3); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
-    [data-theme="light"] .round-card-header { border-bottom-color: #f0f0f0; }
-    [data-theme="light"] .round-card-name { color: #111; }
-    [data-theme="light"] .round-card-num { color: #999; }
-    [data-theme="light"] .podium-entry { border-bottom-color: #f0f0f0; }
-    [data-theme="light"] .podium-name { color: #111; }
-
     [data-theme="light"] .forma-card { background: #fff; border-color: #d0d0d0; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
     [data-theme="light"] .forma-card.gp { box-shadow: 0 4px 14px rgba(0,0,0,.06), -4px 0 14px rgba(255,107,53,.15); }
     [data-theme="light"] .forma-card.m2 { box-shadow: 0 4px 14px rgba(0,0,0,.06), -4px 0 14px rgba(247,166,0,.15); }
@@ -925,6 +891,10 @@ a.timeline-card { text-decoration: none; color: inherit; display: flex; flex-dir
 [data-theme="light"] .tc-round { color: #888; }
 [data-theme="light"] .tc-name { color: #888; }
 [data-theme="light"] .tc-wname { color: #111; text-shadow: none; }
+
+.empty-state { background:var(--card); border:1px dashed var(--border); border-radius:12px; padding:1.2rem; color:var(--muted); font-family:'Barlow Condensed',sans-serif; font-size:.9rem; text-align:center; }
+.stat-row .stat-card .stat-val.pending { color:var(--muted); -webkit-text-stroke:0; text-shadow:none; font-size:1.55rem; }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -943,7 +913,7 @@ a.timeline-card { text-decoration: none; color: inherit; display: flex; flex-dir
 <div class="mobile-menu" id="mobile-menu"><a class="active" href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></div>
 
 <section class="page-hero">
-<div class="hero-bg-text">2026</div>
+<div class="hero-bg-text">2027</div>
 <div class="page-hero-content">
 <div class="breadcrumb"><a href="index.html">Home</a> › Riepilogo Stagione</div>
 <div class="back-btn-wrap"></div>
@@ -968,8 +938,8 @@ a.timeline-card { text-decoration: none; color: inherit; display: flex; flex-dir
 <button id="backBtnRst" onclick="goBackRst()" style="display:none;margin-top: .8rem;padding: .4rem .9rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:.2s;">
         ← Torna alla pagina dei risultati
       </button>
-<h1>STAGIONE <span>2026</span></h1>
-<p>Statistiche aggregate, vincitori, podii e tendenze dopo 22 round disputati su 22.</p>
+<h1>STAGIONE <span>2027</span></h1>
+<p>Il riepilogo della stagione 2027: classifiche, vittorie e risultati si aggiorneranno con lo svolgimento dei Gran Premi.</p>
 </div>
 </section>
 <div class="container">
@@ -979,370 +949,201 @@ a.timeline-card { text-decoration: none; color: inherit; display: flex; flex-dir
 </div>
 <footer>
 <a class="logo" href="index.html">MOTO<span style="color:var(--red)">2026</span></a>
-<p>Il tuo portale di riferimento per il Motomondiale 2026</p>
+<p>Il tuo punto di riferimento per il Motomondiale</p>
 <div class="socials">
 <a href="https://www.instagram.com/moto2026mondiale?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==">📸 Instagram</a>
 <a href="https://youtube.com/@moto2026mondiale?si=xc7wpzdm3978Hj7m">▶️ YouTube</a>
 </div>
+</footer>
 <script>
-function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+// ── RACEJOURNAL · STAGIONE 2027 ──────────────────────────────────────
+// Il calendario completo è disponibile nella pagina Calendario.
+// Qui i dati sportivi partono vuoti: aggiornare ROUNDS_DONE, CLASSIFICA
+// e SPRINT_WINNERS con i risultati ufficiali, GP dopo GP.
 
-// ── DATI STAGIONE ────────────────────────────────────────────────────
-const ROUNDS_DONE = [
-  { num:1, flag:'🇹🇭', name:'GP Thailandia', circuit:'Buriram', gp:{ winner:'Marco Bezzecchi', flag:'🇮🇹', team:'Aprilia Racing' }, m2:{ winner:'Manuel González', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'David Almansa', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' } },
-  { num:2, flag:'🇧🇷', name:'GP Brasile', circuit:'Goiânia', gp:{ winner:'Marco Bezzecchi', flag:'🇮🇹', team:'Aprilia Racing' }, m2:{ winner:'Daniel Holgado', flag:'🇪🇸', team:'CFMOTO Aspar Team' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:3, flag:'🇺🇸', name:'GP USA', circuit:'Circuit of the Americas', gp:{ winner:'Marco Bezzecchi', flag:'🇮🇹', team:'Aprilia Racing' }, m2:{ winner:'Senna Agius', flag:'🇦🇺', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'Guido Pini', flag:'🇮🇹', team:'Leopard Racing' } },
-  { num:4, flag:'🇪🇸', name:'GP Spagna', circuit:'Jerez', gp:{ winner:'Álex Márquez', flag:'🇪🇸', team:'BK8 Gresini Racing' }, m2:{ winner:'Senna Agius', flag:'🇦🇺', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:5, flag:'🇫🇷', name:'GP Francia', circuit:'Le Mans', gp:{ winner:'Jorge Martín', flag:'🇪🇸', team:'Aprilia Racing' }, m2:{ winner:'Izan Guevara', flag:'🇪🇸', team:'BLU CRU Pramac Yamaha Moto2' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:6, flag:'🇪🇸', name:'GP Catalunya', circuit:'Barcelona', gp:{ winner:'Fabio Di Giannantonio', flag:'🇮🇹', team:'Pertamina Enduro VR46' }, m2:{ winner:'Manuel González', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:7, flag:'🇮🇹', name:'GP Italia', circuit:'Mugello', gp:{ winner:'Marco Bezzecchi', flag:'🇮🇹', team:'Aprilia Racing' }, m2:{ winner:'Manuel González', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'Brian Uriarte', flag:'🇪🇸', team:'Red Bull KTM Ajo' } },
-  { num:8, flag:'🇭🇺', name:'GP Ungheria', circuit:'Balaton Park', gp:{ winner:'Marc Márquez', flag:'🇪🇸', team:'Ducati Lenovo Team' }, m2:{ winner:'Manuel González', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:9, flag:'🇨🇿', name:'GP Repubblica Ceca', circuit:'Brno', gp:{ winner:'Marc Márquez', flag:'🇪🇸', team:'Ducati Lenovo Team' }, m2:{ winner:'Iván Ortolá', flag:'🇪🇸', team:'QJMOTOR – FRINSA – MSI' }, m3:{ winner:'Hakim Danish', flag:'🇪🇸', team:'FRINSA – MT Helmets – MSI' } },
-  { num:10, flag:'🇳🇱', name:'GP Olanda', circuit:'Brno', gp:{ winner:'Ai Ogura', flag:'🇯🇵', team:'SuperFile Trackhouse MotoGP Team' }, m2:{ winner:'David Alonso', flag:'🇨🇴', team:'CFMOTO Aspar Team' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:11, flag:'🇩🇪', name:'GP Germania', circuit:'Sachsenring', gp:{ winner:'Marc Márquez', flag:'🇪🇸', team:'Ducati Lenovo Team' }, m2:{ winner:'Iván Ortolá', flag:'🇪🇸', team:'QJMOTOR – FRINSA – MSI' }, m3:{ winner:'Brian Uriarte', flag:'🇪🇸', team:'Red Bull KTM Ajo' } },
-  { num:12, flag:'🇬🇧', name:'GP Inghilterra', circuit:'Silverstone', gp:{ winner:'Raul Fernández', flag:'🇪🇸', team:'SuperFile Trackhouse MotoGP Team' }, m2:{ winner:'Filip Salač', flag:'🇨🇿', team:'OnlyFans American Racing Team' }, m3:{ winner:'David Almansa', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' } },
-  { num:13, flag:'🇪🇸', name:'GP Aragona', circuit:'MotorLand Aragón', gp:{ winner:'Marc Márquez', flag:'🇪🇸', team:'Ducati Lenovo Team' }, m2:{ winner:'Alonso López', flag:'🇪🇸', team:'ITALJET Gresini Moto2' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:14, flag:'🇮🇹', name:'GP San Marino', circuit:'Misano World Circuit Marco Simoncelli', gp:{ winner:'Marc Márquez', flag:'🇪🇸', team:'Ducati Lenovo Team' }, m2:{ winner:'Manuel González', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:15, flag:'🇦🇹', name:'GP Austria', circuit:'Red Bull Ring', gp:{ winner:'Pedro Acosta', flag:'🇪🇸', team:'Red Bull KTM Factory Racing' }, m2:{ winner:'Izan Guevara', flag:'🇪🇸', team:'BLU CRU Pramac Yamaha Moto2' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:16, flag:'🇯🇵', name:'GP Giappone', circuit:'Twin Ring Motegi', gp:{ winner:'Marc Márquez', flag:'🇪🇸', team:'Ducati Lenovo Team' }, m2:{ winner:'Izan Guevara', flag:'🇪🇸', team:'BLU CRU Pramac Yamaha Moto2' }, m3:{ winner:'David Almansa', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' } },
-  { num:17, flag:'🇮🇩', name:'GP Indonesia', circuit:'Pertamina Mandalika Circuit', gp:{ winner:'Marco Bezzecchi', flag:'🇮🇹', team:'Aprilia Racing' }, m2:{ winner:'Izan Guevara', flag:'🇪🇸', team:'BLU CRU Pramac Yamaha Moto2' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:18, flag:'🇦🇺', name:'GP Australia', circuit:'Phillip Island Grand Prix Circuit', gp:{ winner:'', flag:'', team:'' }, m2:{ winner:'', flag:'', team:'' }, m3:{ winner:'', flag:'', team:'' } },
-  { num:19, flag:'🇲🇾', name:'GP Malesia', circuit:'Sepang International Circuit', gp:{ winner:'Marc Márquez', flag:'🇪🇸', team:'Ducati Lenovo Team' }, m2:{ winner:'David Alonso', flag:'🇨🇴', team:'CFMOTO Aspar Team' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:20, flag:'🇶🇦', name:'GP Qatar', circuit:'Lusail International Circuit', gp:{ winner:'Marco Bezzecchi', flag:'🇮🇹', team:'Aprilia Racing' }, m2:{ winner:'Daniel Holgado', flag:'🇪🇸', team:'CFMOTO Aspar Team' }, m3:{ winner:'David Almansa', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' } },
-  { num:21, flag:'🇵🇹', name:'GP Portogallo', circuit:'Autodromo Internacional do Algarve', gp:{ winner:'Marco Bezzecchi', flag:'🇮🇹', team:'Aprilia Racing' }, m2:{ winner:'Daniel Muñoz', flag:'🇪🇸', team:'Italtrans Racing Team' }, m3:{ winner:'Máximo Quiles', flag:'🇪🇸', team:'CFMOTO Gaviota Aspar Team' } },
-  { num:22, flag:'🇪🇸', name:'GP Valencia', circuit:'Circuit Ricardo Tormo', gp:{ winner:'Raúl Fernández', flag:'🇪🇸', team:'SuperFile Trackhouse MotoGP Team' }, m2:{ winner:'Senna Agius', flag:'🇦🇺', team:'Liqui Moly Dynavolt Intact GP' }, m3:{ winner:'David Almansa', flag:'🇪🇸', team:'Liqui Moly Dynavolt Intact GP' } },
-];
+const TOTAL_ROUNDS = 22;
 
-const SPRINT_WINNERS = [
-  { round:1, flag:'🇪🇸', winner:'Pedro Acosta', team:'Red Bull KTM Factory Racing' },
-  { round:2, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:3, flag:'🇪🇸', winner:'Jorge Martín', team:'Aprilia Racing' },
-  { round:4, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:5, flag:'🇪🇸', winner:'Jorge Martín', team:'Aprilia Racing' },
-  { round:6, flag:'🇪🇸', winner:'Álex Márquez', team:'BK8 Gresini Racing MotoGP' },
-  { round:7, flag:'🇪🇸', winner:'Raúl Fernández', team:'SuperFile Trackhouse MotoGP Team' },
-  { round:8, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:9, flag:'🇮🇹', winner:'Francesco Bagnaia', team:'Ducati Lenovo Team' },
-  { round:10, flag:'🇪🇸', winner:'Raúl Fernández', team:'SuperFile Trackhouse MotoGP Team' },
-  { round:11, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:12, flag:'🇪🇸', winner:'Jorge Martín', team:'Aprilia Racing' },
-  { round:13, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:14, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:15, flag:'🇪🇸', winner:'Jorge Martín', team:'Aprilia Racing' },
-  { round:16, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:17, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:18, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:19, flag:'🇪🇸', winner:'Pedro Acosta', team:'Red Bull KTM Factory Racing' },
-  { round:20, flag:'🇪🇸', winner:'Marc Márquez', team:'Ducati Lenovo Team' },
-  { round:21, flag:'🇮🇹', winner:'Marco Bezzecchi', team:'Aprilia Racing' },
-  { round:22, flag:'🇮🇹', winner:'Marco Bezzecchi', team:'Aprilia Racing' },
-];
 
-const CLASSIFICA = {
-  "motogp": [
-    { pos:1, flag:"🇪🇸", name:"Marc Márquez", team:"Ducati Lenovo Team", pts:459.0 },
-    { pos:2, flag:"🇮🇹", name:"Marco Bezzecchi", team:"Aprilia Racing", pts:419.0 },
-    { pos:3, flag:"🇪🇸", name:"Jorge Martín", team:"Aprilia Racing", pts:416.0 },
-    { pos:4, flag:"🇪🇸", name:"Pedro Acosta", team:"Red Bull KTM Factory Racing", pts:334.0 },
-    { pos:5, flag:"🇯🇵", name:"Ai Ogura", team:"SuperFile Trackhouse MotoGP Team", pts:325.0 },
-    //{ pos:5, flag:"🇮🇹", name:"Fabio Di Giannantonio", team:"Pertamina Enduro VR46", pts:264.0 },
-  ],
-  "moto2": [
-    { pos:1, flag:"🇪🇸", name:"Manuel González", team:"Liqui Moly Dynavolt Intact GP", pts:302.5 },
-    { pos:2, flag:"🇪🇸", name:"Izan Guevara", team:"BLU CRU Pramac Yamaha Moto2", pts:302.0 },
-    { pos:3, flag:"🇪🇸", name:"Iván Ortolá", team:"QJMOTOR – FRINSA – MSI", pts:230.5 },
-    { pos:4, flag:"🇪🇸", name:"Daniel Holgado", team:"CFMOTO Aspar Team", pts:225.0 },
-    { pos:5, flag:"🇪🇸", name:"David Alonso", team:"CFMOTO Aspar Team", pts:217.0 },
-  ],
-  "moto3": [
-    { pos:1, flag:"🇪🇸", name:"Máximo Quiles", team:"CFMOTO Gaviota Aspar Team", pts:433.0 },
-    { pos:2, flag:"🇪🇸", name:"David Almansa", team:"Liqui Moly Dynavolt Intact GP", pts:291.0 },
-    { pos:3, flag:"🇪🇸", name:"Álvaro Carpe", team:"Red Bull KTM Ajo", pts:244.0 },
-    { pos:4, flag:"🇪🇸", name:"Brian Uriarte", team:"Red Bull KTM Ajo", pts:230.0 },
-    { pos:5, flag:"🇪🇸", name:"Adrián Fernández", team:"Leopard Racing", pts:202.0 },
-  ]
-};
 
-// ── RENDERING ────────────────────────────────────────────────────────
+// Inserire qui i risultati dei GP disputati, mantenendo la struttura:
+// { num:1, flag:'🇹🇭', name:'GP Thailandia', circuit:'Buriram',
+//   gp:{winner:'Nome',flag:'🇮🇹',team:'Team'},
+//   m2:{winner:'Nome',flag:'🇪🇸',team:'Team'},
+//   m3:{winner:'Nome',flag:'🇯🇵',team:'Team'} }
+const ROUNDS_DONE = [];
+
+// Vincitori delle Sprint MotoGP: { round:1, flag:'🇮🇹', winner:'Nome', team:'Team' }
+const SPRINT_WINNERS = [];
+
+// Classifiche provvisorie: aggiungere i primi 5 (o più) quando arrivano i punti ufficiali.
+// Struttura: {pos:1,flag:'🇮🇹',name:'Nome',team:'Team',pts:0}
+const CLASSIFICA = { motogp:[], moto2:[], moto3:[] };
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function completedRoundsCount() {
+  return new Set(ROUNDS_DONE.filter(r => ['gp','m2','m3'].every(cat => r[cat]?.winner)).map(r => r.num)).size;
+}
+function getLeader(cat) { return CLASSIFICA[cat]?.[0] || null; }
+function shortName(rider) { return rider?.name ? rider.name.split(' ').pop() : 'Da definire'; }
+function emptyState(message='I dati saranno disponibili dopo l’inizio della stagione.') {
+  return `<div class="empty-state">${escapeHtml(message)}</div>`;
+}
+
 function buildWinsMap(cat) {
   const map = {};
   ROUNDS_DONE.forEach(r => { const w = r[cat]?.winner; if (w) map[w] = (map[w] || 0) + 1; });
-  return Object.entries(map).sort((a,b)=>b[1]-a[1]);
+  return Object.entries(map).sort((a,b) => b[1]-a[1]);
+}
+function buildSprintWinsMap() {
+  const map = {};
+  SPRINT_WINNERS.forEach(s => { if (s.winner) map[s.winner] = (map[s.winner] || 0) + 1; });
+  return Object.entries(map).sort((a,b) => b[1]-a[1]);
+}
+function buildTeamWinsMap(cat) {
+  const map = {};
+  ROUNDS_DONE.forEach(r => { const team = r[cat]?.team; if (team) map[team] = (map[team] || 0) + 1; });
+  return Object.entries(map).sort((a,b) => b[1]-a[1]);
 }
 function buildWinnersTimeline(cat) {
-  return ROUNDS_DONE.map(r => `
+  const rows = ROUNDS_DONE.filter(r => r[cat]?.winner);
+  if (!rows.length) return emptyState('La timeline dei vincitori si popolerà dopo il primo Gran Premio.');
+  return rows.map(r => `
     <a href="risultati.html?round=r${r.num}" class="timeline-card ${cat}">
-      <div class="tc-header">
-        <span class="tc-round">Round ${r.num}</span>
-        <span class="tc-flag">${r.flag}</span>
-      </div>
-      <div class="tc-name">${r.name}</div>
-      <div class="tc-winner">
-        <span class="tc-wflag">${r[cat].flag}</span>
-        <span class="tc-wname">${r[cat].winner.split(' ').pop()}</span>
-      </div>
-    </a>
-  `).join('');
+      <div class="tc-header"><span class="tc-round">Round ${r.num}</span><span class="tc-flag">${escapeHtml(r.flag || '')}</span></div>
+      <div class="tc-name">${escapeHtml(r.name || '')}</div>
+      <div class="tc-winner"><span class="tc-wflag">${escapeHtml(r[cat].flag || '')}</span><span class="tc-wname">${escapeHtml(shortName({name:r[cat].winner}))}</span></div>
+    </a>`).join('');
 }
 function buildWinsBar(winsMap, color) {
-  if (!winsMap.length) return '';
+  if (!winsMap.length) return emptyState('Ancora nessuna vittoria registrata.');
   const max = winsMap[0][1];
-  return winsMap.map(([name, wins])=>`
-    <div class="vbar-row">
-      <div class="vbar-name">${name}</div>
+  return winsMap.map(([name,wins]) => `
+    <div class="vbar-row"><div class="vbar-name">${escapeHtml(name)}</div>
       <div class="vbar-bar-wrap"><div class="vbar-bar" style="width:${Math.round(wins/max*100)}%;background:${color};"></div></div>
       <div class="vbar-count" style="color:${color};">${wins}</div>
     </div>`).join('');
 }
-
 function buildTopTable(data, color) {
-  return `<table class="winners-table">
-    <thead><tr>
-      <th>#</th><th></th><th>Pilota</th><th>Team</th><th style="text-align:right">Pt</th>
-    </tr></thead>
-    <tbody>${data.map(r=>`
-      <tr>
-        <td class="wt-round" style="color:${color};font-family:'Bebas Neue',sans-serif;font-size:1.1rem;">${r.pos}</td>
-        <td class="wt-flag">${r.flag}</td>
-        <td><div class="wt-name">${r.name}</div></td>
-        <td><div class="wt-team">${r.team}</div></td>
-        <td class="wt-pts" style="color:${color};">${r.pts}</td>
-      </tr>`).join('')}
-    </tbody>
-  </table>`;
+  if (!data.length) return emptyState('Classifica in attesa dei primi risultati ufficiali.');
+  return `<table class="winners-table"><thead><tr><th>#</th><th></th><th>Pilota</th><th>Team</th><th style="text-align:right">Pt</th></tr></thead>
+    <tbody>${data.map(r => `<tr><td class="wt-round" style="color:${color};font-family:'Bebas Neue',sans-serif;font-size:1.1rem;">${r.pos}</td>
+      <td class="wt-flag">${escapeHtml(r.flag || '')}</td><td><div class="wt-name">${escapeHtml(r.name)}</div></td>
+      <td><div class="wt-team">${escapeHtml(r.team || '')}</div></td><td class="wt-pts" style="color:${color};">${r.pts}</td></tr>`).join('')}</tbody></table>`;
 }
-
 function buildSprintTable() {
-  const half = Math.ceil(SPRINT_WINNERS.length / 2);
-  const left = SPRINT_WINNERS.slice(0, half);
-  const right = SPRINT_WINNERS.slice(half);
-
-  function sprintRows(arr) {
-    return arr.map(s => `
-      <tr>
-        <td class="wt-round">R${s.round}</td>
-        <td class="wt-flag">${s.flag}</td>
-        <td><div class="wt-name">${s.winner}</div></td>
-        <td><div class="wt-team">${s.team}</div></td>
-      </tr>`).join('');
-  }
-
-  return `
-    <div class="sprint-split-grid">
-      <table class="winners-table">
-        <thead><tr><th>Round</th><th></th><th>Pilota</th><th>Team</th></tr></thead>
-        <tbody>${sprintRows(left)}</tbody>
-      </table>
-      <table class="winners-table">
-        <thead><tr><th>Round</th><th></th><th>Pilota</th><th>Team</th></tr></thead>
-        <tbody>${sprintRows(right)}</tbody>
-      </table>
-    </div>`;
+  if (!SPRINT_WINNERS.length) return emptyState('I vincitori delle Sprint saranno aggiunti round dopo round.');
+  const half = Math.ceil(SPRINT_WINNERS.length/2);
+  const left = SPRINT_WINNERS.slice(0,half), right = SPRINT_WINNERS.slice(half);
+  const sprintRows = arr => arr.map(s => `<tr><td class="wt-round">R${s.round}</td><td class="wt-flag">${escapeHtml(s.flag || '')}</td><td><div class="wt-name">${escapeHtml(s.winner)}</div></td><td><div class="wt-team">${escapeHtml(s.team || '')}</div></td></tr>`).join('');
+  return `<div class="sprint-split-grid"><table class="winners-table"><thead><tr><th>Round</th><th></th><th>Pilota</th><th>Team</th></tr></thead><tbody>${sprintRows(left)}</tbody></table>
+    <table class="winners-table"><thead><tr><th>Round</th><th></th><th>Pilota</th><th>Team</th></tr></thead><tbody>${sprintRows(right)}</tbody></table></div>`;
+}
+function buildLeaderItem(label, className, rider) {
+  return `<div class="leader-item"><div class="leader-circle ${className}">${label}</div>
+    <div class="leader-class">Leader Mondiale</div>
+    <div class="leader-name">${rider ? `${escapeHtml(rider.flag || '')} ${escapeHtml(shortName(rider))}` : 'Da definire'}</div>
+    <div class="leader-pts">${rider ? `${rider.pts} pt` : '0 pt'}</div></div>`;
+}
+function buildBattleCard(className, leader, second) {
+  return `<div class="battle-card ${className}">${leader && second ? `
+    <div class="battle-riders"><span>1° ${escapeHtml(leader.flag || '')} ${escapeHtml(shortName(leader))}</span><span class="battle-vs">VS</span><span>2° ${escapeHtml(second.flag || '')} ${escapeHtml(shortName(second))}</span></div>
+    <div class="battle-gap">Gap: <span>${(leader.pts-second.pts).toFixed(1)} pt</span></div>` : emptyState('La sfida per il titolo apparirà con la prima classifica.')}</div>`;
+}
+function buildLastRoundForm() {
+  const last = [...ROUNDS_DONE].filter(r => ['gp','m2','m3'].some(cat => r[cat]?.winner)).sort((a,b)=>b.num-a.num)[0];
+  if (!last) return emptyState('I vincitori dell’ultimo round compariranno qui dopo il GP inaugurale.');
+  return `<div class="forma-grid">${[
+    ['gp','MotoGP'],['m2','Moto2'],['m3','Moto3']
+  ].map(([cat,label]) => {
+    const result = last[cat];
+    return `<div class="forma-card ${cat}"><div class="forma-cat">${label} — Vincitore</div><div class="forma-name">${result?.winner ? escapeHtml(result.winner) : 'Da definire'}</div><div class="forma-pts">${escapeHtml(result?.team || 'Risultato non ancora inserito')} · ${result?.winner ? '25 pt' : '—'}</div></div>`;
+  }).join('')}</div>`;
 }
 
-// ── RENDER MAIN ──────────────────────────────────────────────────────
-const gpLeader = CLASSIFICA.motogp[0];
-const m2Leader = CLASSIFICA.moto2[0];
-const m3Leader = CLASSIFICA.moto3[0];
+// ── RENDER PAGINA ────────────────────────────────────────────────────
+const roundsCompleted = completedRoundsCount();
+const progressPct = ((roundsCompleted / TOTAL_ROUNDS) * 100).toFixed(1);
+const gpLeader = getLeader('motogp'), m2Leader = getLeader('moto2'), m3Leader = getLeader('moto3');
+const gpWins = buildWinsMap('gp'), m2Wins = buildWinsMap('m2'), m3Wins = buildWinsMap('m3'), sprintWins = buildSprintWinsMap();
 
-// Calcoli Gap per la Battaglia
-const gpGap = (CLASSIFICA.motogp[0].pts - CLASSIFICA.motogp[1].pts).toFixed(1);
-const m2Gap = (CLASSIFICA.moto2[0].pts - CLASSIFICA.moto2[1].pts).toFixed(1);
-const m3Gap = (CLASSIFICA.moto3[0].pts - CLASSIFICA.moto3[1].pts).toFixed(1);
+const main = document.getElementById('main-content');
+main.innerHTML = `
+  <div class="stat-row">
+    <div class="stat-card neutral"><div class="stat-label">Gran Premi disputati</div><div class="stat-val">${roundsCompleted} / ${TOTAL_ROUNDS}</div><div class="stat-sub">Round completati della stagione</div></div>
+    <div class="stat-card gp"><div class="stat-label">Leader MotoGP</div><div class="stat-val ${gpLeader ? '' : 'pending'}">${gpLeader ? `${escapeHtml(gpLeader.flag || '')} ${escapeHtml(gpLeader.name)}` : 'Da definire'}</div><div class="stat-sub">${gpLeader ? `${gpLeader.pts} punti` : 'In attesa della prima classifica'}</div></div>
+    <div class="stat-card m2"><div class="stat-label">Leader Moto2</div><div class="stat-val ${m2Leader ? '' : 'pending'}">${m2Leader ? `${escapeHtml(m2Leader.flag || '')} ${escapeHtml(m2Leader.name)}` : 'Da definire'}</div><div class="stat-sub">${m2Leader ? `${m2Leader.pts} punti` : 'In attesa della prima classifica'}</div></div>
+    <div class="stat-card m3"><div class="stat-label">Leader Moto3</div><div class="stat-val ${m3Leader ? '' : 'pending'}">${m3Leader ? `${escapeHtml(m3Leader.flag || '')} ${escapeHtml(m3Leader.name)}` : 'Da definire'}</div><div class="stat-sub">${m3Leader ? `${m3Leader.pts} punti` : 'In attesa della prima classifica'}</div></div>
+  </div>
 
-const gpWins  = buildWinsMap('gp');
-const m2Wins  = buildWinsMap('m2');
-const m3Wins  = buildWinsMap('m3');
-const sprintWins = buildSprintWinsMap(); // Nuovo grafico sprint
-
-const progressPct = ((ROUNDS_DONE.length / 22) * 100).toFixed(1);
-
-document.getElementById('main-content').innerHTML = `
-
-  <!-- DASHBOARD SNELLO (CERCHI + BARRA) -->
   <div class="season-dashboard">
     <div class="leaders-row">
-      <div class="leader-item">
-        <div class="leader-circle circle-gp">MOTOGP</div>
-        <div class="leader-class">Leader Mondiale</div>
-        <div class="leader-name">${gpLeader.flag} ${gpLeader.name.split(' ').pop()}</div>
-        <div class="leader-pts">${gpLeader.pts} pt</div>
-      </div>
-      <div class="leader-item">
-        <div class="leader-circle circle-m2">MOTO2</div>
-        <div class="leader-class">Leader Mondiale</div>
-        <div class="leader-name">${m2Leader.flag} ${m2Leader.name.split(' ').pop()}</div>
-        <div class="leader-pts">${m2Leader.pts} pt</div>
-      </div>
-      <div class="leader-item">
-        <div class="leader-circle circle-m3">MOTO3</div>
-        <div class="leader-class">Leader Mondiale</div>
-        <div class="leader-name">${m3Leader.flag} ${m3Leader.name.split(' ').pop()}</div>
-        <div class="leader-pts">${m3Leader.pts} pt</div>
-      </div>
+      ${buildLeaderItem('MOTOGP','circle-gp',gpLeader)}
+      ${buildLeaderItem('MOTO2','circle-m2',m2Leader)}
+      ${buildLeaderItem('MOTO3','circle-m3',m3Leader)}
     </div>
-    <div class="season-bar-wrap">
-       <div class="season-bar-label"><span>Progressione Stagione</span><span>${ROUNDS_DONE.length} / 22 Round</span></div>
-       <div class="season-bar-track"><div class="season-bar-fill" style="width: ${progressPct}%"></div></div>
-    </div>
+    <div class="season-bar-wrap"><div class="season-bar-label"><span>Progressione Stagione</span><span>${roundsCompleted} / ${TOTAL_ROUNDS} Round</span></div>
+      <div class="season-bar-track"><div class="season-bar-fill" style="width:${progressPct}%"></div></div></div>
   </div>
-    <!-- BATTAGLIA PER IL TITOLO -->
+
   <h2 class="section-title">Battaglia per il Titolo</h2>
   <div class="title-battle-grid">
-    <div class="battle-card gp">
-      <div class="battle-riders">
-        <span>1° ${gpLeader.flag} ${gpLeader.name.split(' ').pop()}</span>
-        <span class="battle-vs">VS</span>
-        <span>2° ${CLASSIFICA.motogp[1].flag} ${CLASSIFICA.motogp[1].name.split(' ').pop()}</span>
-      </div>
-      <div class="battle-gap">Gap: <span>${gpGap} pt</span></div>
-    </div>
-    <div class="battle-card m2">
-      <div class="battle-riders">
-        <span>1° ${m2Leader.flag} ${m2Leader.name.split(' ').pop()}</span>
-        <span class="battle-vs">VS</span>
-        <span>2° ${CLASSIFICA.moto2[1].flag} ${CLASSIFICA.moto2[1].name.split(' ').pop()}</span>
-      </div>
-      <div class="battle-gap">Gap: <span>${m2Gap} pt</span></div>
-    </div>
-    <div class="battle-card m3">
-      <div class="battle-riders">
-        <span>1° ${m3Leader.flag} ${m3Leader.name.split(' ').pop()}</span>
-        <span class="battle-vs">VS</span>
-        <span>2° ${CLASSIFICA.moto3[1].flag} ${CLASSIFICA.moto3[1].name.split(' ').pop()}</span>
-      </div>
-      <div class="battle-gap">Gap: <span>${m3Gap} pt</span></div>
-    </div>
+    ${buildBattleCard('gp', CLASSIFICA.motogp[0], CLASSIFICA.motogp[1])}
+    ${buildBattleCard('m2', CLASSIFICA.moto2[0], CLASSIFICA.moto2[1])}
+    ${buildBattleCard('m3', CLASSIFICA.moto3[0], CLASSIFICA.moto3[1])}
   </div>
 
-  <!-- TOP 5 CLASSIFICA AFFIANCATE -->
   <h2 class="section-title">Classifica Top 5</h2>
   <div class="top5-grid">
-    <div>
-      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--gp); margin-bottom:.6rem; letter-spacing:.05em;">MotoGP</h3>
-      ${buildTopTable(CLASSIFICA.motogp, 'var(--gp)')}
-    </div>
-    <div>
-      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--m2); margin-bottom:.6rem; letter-spacing:.05em;">Moto2</h3>
-      ${buildTopTable(CLASSIFICA.moto2, 'var(--m2)')}
-    </div>
-    <div>
-      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--m3); margin-bottom:.6rem; letter-spacing:.05em;">Moto3</h3>
-      ${buildTopTable(CLASSIFICA.moto3, 'var(--m3)')}
-    </div>
+    <div><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--gp);margin-bottom:.6rem;letter-spacing:.05em;">MotoGP</h3>${buildTopTable(CLASSIFICA.motogp,'var(--gp)')}</div>
+    <div><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--m2);margin-bottom:.6rem;letter-spacing:.05em;">Moto2</h3>${buildTopTable(CLASSIFICA.moto2,'var(--m2)')}</div>
+    <div><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--m3);margin-bottom:.6rem;letter-spacing:.05em;">Moto3</h3>${buildTopTable(CLASSIFICA.moto3,'var(--m3)')}</div>
   </div>
 
-  <!-- PILOTI IN FORMA -->
-  <h2 class="section-title"><span>🔥</span> Ultimo Round — GP Valencia</h2>
-  <div class="forma-grid">
-    <div class="forma-card gp">
-      <div class="forma-cat">MotoGP — Vincitore</div>
-      <div class="forma-name">Raúl Fernández</div>
-      <div class="forma-pts">SuperFile Trackhouse MotoGP Team · 25 pt</div>
-    </div>
-    <div class="forma-card m2">
-      <div class="forma-cat">Moto2 — Vincitore</div>
-      <div class="forma-name">Senna Agius</div>
-      <div class="forma-pts">Liqui Moly Dynavolt Intact GP · 25 pt</div>
-    </div>
-    <div class="forma-card m3">
-      <div class="forma-cat">Moto3 — Vincitore</div>
-      <div class="forma-name">David Almansa</div>
-      <div class="forma-pts">Liqui Moly Dynavolt Intact GP · 25 pt</div>
-    </div>
-  </div>
+  <h2 class="section-title"><span>🔥</span> Ultimo Round</h2>
+  ${buildLastRoundForm()}
 
-      <!-- VITTORIE MOTOGP (Piloti, Costruttori, Sprint) -->
   <h2 class="section-title"><span class="badge badge-gp">MotoGP</span> Vittorie della Stagione</h2>
   <div class="wins-split-grid">
-    <div class="vbar-wrap">
-      <div class="vbar-header">🏆 Piloti</div>
-      ${buildWinsBar(gpWins, 'var(--gp)')}
-    </div>
-    <div class="vbar-wrap">
-      <div class="vbar-header">🏭 Costruttori</div>
-      ${buildWinsBar(buildTeamWinsMap('gp'), 'var(--gp)')}
-    </div>
-    <!-- Sprint occupa tutta la riga sotto -->
-    <div class="vbar-wrap full-width-grid">
-      <div class="vbar-header">⚡ Vincitori Sprint Race</div>
-      ${buildWinsBar(sprintWins, 'var(--gp)')}
-    </div>
+    <div class="vbar-wrap"><div class="vbar-header">🏆 Piloti</div>${buildWinsBar(gpWins,'var(--gp)')}</div>
+    <div class="vbar-wrap"><div class="vbar-header">🏭 Costruttori</div>${buildWinsBar(buildTeamWinsMap('gp'),'var(--gp)')}</div>
+    <div class="vbar-wrap full-width-grid"><div class="vbar-header">⚡ Vincitori Sprint Race</div>${buildWinsBar(sprintWins,'var(--gp)')}</div>
   </div>
-${buildSprintTable()}
+  ${buildSprintTable()}
 
-  <!-- VITTORIE MOTO2 (Affiancate) -->
   <h2 class="section-title"><span class="badge badge-m2">Moto2</span> Vittorie della Stagione</h2>
-  <div class="wins-split-grid">
-    <div class="vbar-wrap">
-      <div class="vbar-header">🏆 Piloti</div>
-      ${buildWinsBar(m2Wins, 'var(--m2)')}
-    </div>
-    <div class="vbar-wrap">
-      <div class="vbar-header">🏭 Costruttori</div>
-      ${buildWinsBar(buildTeamWinsMap('m2'), 'var(--m2)')}
-    </div>
-  </div>
+  <div class="wins-split-grid"><div class="vbar-wrap"><div class="vbar-header">🏆 Piloti</div>${buildWinsBar(m2Wins,'var(--m2)')}</div>
+    <div class="vbar-wrap"><div class="vbar-header">🏭 Costruttori</div>${buildWinsBar(buildTeamWinsMap('m2'),'var(--m2)')}</div></div>
 
-  <!-- VITTORIE MOTO3 (Affiancate) -->
   <h2 class="section-title"><span class="badge badge-m3">Moto3</span> Vittorie della Stagione</h2>
-  <div class="wins-split-grid">
-    <div class="vbar-wrap">
-      <div class="vbar-header">🏆 Piloti</div>
-      ${buildWinsBar(m3Wins, 'var(--m3)')}
-    </div>
-    <div class="vbar-wrap">
-      <div class="vbar-header">🏭 Costruttori</div>
-      ${buildWinsBar(buildTeamWinsMap('m3'), 'var(--m3)')}
-    </div>
-  </div>
+  <div class="wins-split-grid"><div class="vbar-wrap"><div class="vbar-header">🏆 Piloti</div>${buildWinsBar(m3Wins,'var(--m3)')}</div>
+    <div class="vbar-wrap"><div class="vbar-header">🏭 Costruttori</div>${buildWinsBar(buildTeamWinsMap('m3'),'var(--m3)')}</div></div>
 
-  </div>
-    <!-- TIMELINE VINCITORI -->
   <h2 class="section-title"><span class="badge badge-gp">MotoGP</span> Storia della Stagione</h2>
   <div class="winners-timeline">${buildWinnersTimeline('gp')}</div>
-
   <h2 class="section-title"><span class="badge badge-m2">Moto2</span> Storia della Stagione</h2>
   <div class="winners-timeline">${buildWinnersTimeline('m2')}</div>
-
   <h2 class="section-title"><span class="badge badge-m3">Moto3</span> Storia della Stagione</h2>
   <div class="winners-timeline">${buildWinnersTimeline('m3')}</div>
 `;
-    // === FUNZIONE PER CREARE IL GRAFICO SPRINT ===
-    function buildSprintWinsMap() {
-      const map = {};
-      SPRINT_WINNERS.forEach(s => { const w = s.winner; if (w) map[w] = (map[w] || 0) + 1; });
-      return Object.entries(map).sort((a,b)=>b[1]-a[1]);
-    }
-    function buildTeamWinsMap(cat) {
-  const map = {};
-  ROUNDS_DONE.forEach(r => { 
-    const team = r[cat]?.team; 
-    if (team) map[team] = (map[team] || 0) + 1; 
-  });
-  return Object.entries(map).sort((a,b)=>b[1]-a[1]);
-}
-// ── TEMA ──
-function initTheme() {
-  var t = localStorage.getItem('moto2026-theme') || localStorage.getItem('theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', t);
-  var ic = document.getElementById('theme-icon');
-  if (ic) ic.textContent = t === 'dark' ? '☀️' : '🌙';
-}
 
+// ── TEMA ── (la chiave moto2026-theme resta condivisa con le altre pagine)
+function initTheme() {
+  const theme = localStorage.getItem('moto2026-theme') || localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
 function toggleTheme() {
-  var cur = document.documentElement.getAttribute('data-theme');
-  var next = cur === 'dark' ? 'light' : 'dark';
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
-  // Salva su entrambe le chiavi per essere sicuri che tutte le pagine lo leggano
   localStorage.setItem('moto2026-theme', next);
   localStorage.setItem('theme', next);
-  
-  var ic = document.getElementById('theme-icon');
-  if (ic) ic.textContent = next === 'dark' ? '☀️' : '🌙';
+  const icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
 }
-
-// Applica il tema e l'icona corretta al caricamento della pagina
 initTheme();
 </script>
 <div id="shortcut-toast">⌨️ Premi <kbd style="background:#333;padding:.1rem .3rem;border-radius:3px;border:1px solid #555;font-family:monospace;font-size:.9em;">/</kbd> per cercare un pilota</div>

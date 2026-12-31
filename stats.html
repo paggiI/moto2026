@@ -18,7 +18,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<title>Statistiche 2026 — Motomondiale 2026</title>
+<title>Statistiche 2027 — Motomondiale 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
     /* ════════════════════════════════════════════════════════════════
@@ -340,6 +340,18 @@
     footer .socials a { color: var(--muted); text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 6px; border: 1px solid transparent; transition: color .2s, border-color .2s; }
     footer .socials a:hover { color: var(--white); border-color: var(--border); }
 
+    /* ══ STATISTICHE IN ATTESA DEI RISULTATI 2027 ══ */
+    .stats-empty-state {
+      width: 100%; padding: 1.25rem 1rem; text-align: center;
+      color: var(--muted); font-family: 'Barlow Condensed', sans-serif;
+      font-size: .95rem; line-height: 1.5;
+      background: rgba(128,128,128,.04); border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+    .stats-empty-state.compact { padding: .55rem .75rem; font-size: .8rem; border: 0; background: transparent; }
+    .nation-empty { grid-column: 1 / -1; }
+    [data-theme="light"] .stats-empty-state { background: rgba(0,0,0,.02); }
+
     /* ══ MEDIA QUERIES ══ */
     @media(max-width:600px) { .stat-cards { grid-template-columns:1fr 1fr; } .records-grid { grid-template-columns:1fr; } }
 
@@ -475,8 +487,8 @@
 <div class="container">
 <div class="hero-eyebrow">Analisi dati</div>
 <div class="back-btn-wrap"></div>
-<h1>Statistiche <span>2026</span></h1>
-<p class="hero-sub">Dati, grafici e record della stagione — aggiornati al Round 21 (Portogallo, Portimão)</p>
+<h1>Statistiche <span>2027</span></h1>
+<p class="hero-sub">Dati, grafici e record della stagione 2027. Le statistiche si aggiorneranno con i risultati dei Gran Premi.</p>
 </div>
 </section>
 
@@ -484,13 +496,12 @@
 <div class="container">
 <div class="section-title">📊 Numeri chiave</div>
 <div class="stat-cards">
-<div class="stat-card fade-in"><div class="stat-card-val">22</div><div class="stat-card-lbl">Round disputati</div></div>
-<!-- +3 : MOTO3,MOTO2,MOTOGP -->
-<div class="stat-card fade-in"><div class="stat-card-val">85</div><div class="stat-card-lbl">Gare completate [Gara + Sprint]</div></div> 
-<div class="stat-card fade-in"><div class="stat-card-val">459</div><div class="stat-card-lbl">Punti leader MotoGP</div></div>
-<div class="stat-card fade-in"><div class="stat-card-val">302.5</div><div class="stat-card-lbl">Punti leader Moto2</div></div>
-<div class="stat-card fade-in"><div class="stat-card-val">433</div><div class="stat-card-lbl">Punti leader Moto3</div></div>
-<div class="stat-card fade-in"><div class="stat-card-val">24</div><div class="stat-card-lbl">Nazioni rappresentate</div></div>
+<div class="stat-card fade-in"><div class="stat-card-val">0 / 22</div><div class="stat-card-lbl">Round disputati</div></div>
+<div class="stat-card fade-in"><div class="stat-card-val">0 / 88</div><div class="stat-card-lbl">Gare completate (gare + Sprint)</div></div>
+<div class="stat-card fade-in"><div class="stat-card-val">—</div><div class="stat-card-lbl">Punti leader MotoGP</div></div>
+<div class="stat-card fade-in"><div class="stat-card-val">—</div><div class="stat-card-lbl">Punti leader Moto2</div></div>
+<div class="stat-card fade-in"><div class="stat-card-val">—</div><div class="stat-card-lbl">Punti leader Moto3</div></div>
+<div class="stat-card fade-in"><div class="stat-card-val">0</div><div class="stat-card-lbl">Nazioni con vittorie</div></div>
 </div>
 
 <!-- TABS CATEGORIE -->
@@ -512,23 +523,17 @@
 <div class="section-title">🏭 Classifica Costruttori</div>
 <div class="chart-wrap fade-in" id="costruttori-wrap"></div>
 
-<div class="section-title">🏆 Record stagione 2025-2026</div>
+<div class="section-title">🏆 Record stagione 2027</div>
 <div class="records-grid">
-<div class="record-card fade-in"><div class="record-cat">Vittorie consecutive</div><div class="record-val">3</div><div class="record-desc">Marco Bezzecchi [MOTO GP] - Manuel González [MOTO 2] - Izan Guevara [MOTO 2] - 2 x Máximo Quiles [MOTO 3]</div></div>
-<div class="record-card fade-in"><div class="record-cat">Più pole position</div><div class="record-val">8</div><div class="record-desc">David Almansa [MOTO 3]</div></div>
-<div class="record-card fade-in"><div class="record-cat">Punteggio massimo in un round</div><div class="record-val">37 pt</div><div class="record-desc">Martín · R5 Le Mans (gara+sprint) - Márquez · R8 Balaton (gara+sprint) - Márquez · R11 Sachsenring (gara+sprint) - Márquez · R13 Aragona (gara+sprint) - Márquez · R14 San Marino (gara+sprint) - Márquez · R16 Giappone (gara+sprint) - Bezzecchi · R21 Giappone (gara+sprint)</div></div>
-<div class="record-card fade-in"><div class="record-cat">Più podi</div><div class="record-val">19</div><div class="record-desc">Máximo Quiles [MOTO3]</div></div>
+<div class="record-card fade-in"><div class="record-cat">Vittorie consecutive</div><div class="record-val">—</div><div class="record-desc">Il record verrà definito dopo le prime gare della stagione 2027.</div></div>
+<div class="record-card fade-in"><div class="record-cat">Più pole position</div><div class="record-val">—</div><div class="record-desc">Nessuna pole position ancora registrata.</div></div>
+<div class="record-card fade-in"><div class="record-cat">Punteggio massimo in un round</div><div class="record-val">—</div><div class="record-desc">Il punteggio massimo verrà aggiornato dopo i primi Gran Premi.</div></div>
+<div class="record-card fade-in"><div class="record-cat">Più podi</div><div class="record-val">—</div><div class="record-desc">Nessun podio ancora registrato.</div></div>
 </div>
 
 <div class="section-title">🌍 Vittorie per nazione</div>
 <div class="nations-grid">
-<div class="nation-card fade-in"><div class="nation-flag">🇪🇸</div><div class="nation-wins">46</div><div class="nation-name">Spagna</div></div>
-<div class="nation-card fade-in"><div class="nation-flag">🇮🇹</div><div class="nation-wins">9</div><div class="nation-name">Italia</div></div>
-<div class="nation-card fade-in"><div class="nation-flag">🇦🇺</div><div class="nation-wins">3</div><div class="nation-name">Colombia</div></div>
-<div class="nation-card fade-in"><div class="nation-flag">🇨🇴</div><div class="nation-wins">2</div><div class="nation-name">Australia</div></div>
-<div class="nation-card fade-in"><div class="nation-flag">🇲🇾</div><div class="nation-wins">1</div><div class="nation-name">Malesia</div></div>
-<div class="nation-card fade-in"><div class="nation-flag">🇯🇵</div><div class="nation-wins">1</div><div class="nation-name">Giappone</div></div>
-<div class="nation-card fade-in"><div class="nation-flag">🇨🇿</div><div class="nation-wins">1</div><div class="nation-name">Repubblica Ceca</div></div>
+<div class="stats-empty-state nation-empty">Le vittorie per nazione compariranno dopo il primo Gran Premio.</div>
 </div>
 </div>
 </main>
@@ -623,57 +628,23 @@ document.addEventListener('click', (e) => {
 // ══════════════════════════════════════
 // DATI STATISTICHE (Sostituisci con i reali)
 // ══════════════════════════════════════
+// Dati stagione 2027: compilare progressivamente dopo ogni GP.
+// Per ogni pilota, pts deve contenere il totale progressivo da Start a R22 (23 valori).
+// Esempio: { name:'Nome Pilota', color:'#e8001d', pts:[0, ...] }
+// Per i costruttori: { name:'Costruttore', pts:0, color:'#e8001d' }
 const CHART_DATA = {
-  motogp: {
-    pilots: [
-      { name:'M.Márquez 🏆', color:'#22c55e', pts:[0,9,34,45,57,57,57,71,108,140,153,190,200,237,274,294,331,353,365,399,431,439,459]},
-      { name:'M.Bezzecchi', color:'#e8001d', pts:[0,25,56,81,101,128,142,173,180,180,186,186,209,232,241,264,284,309,315,332,357,394,419]}, 
-      { name:'J.Martín', color:'#f7a600', pts:[0,18,45,77,90,127,127,156,160,172,193,208,240,256,274,306,333,355,355,355,371,396,416]},
-      { name:'P.Acosta', color:'#60b4ff', pts:[0,32,42,60,66,83,92,103,132,132,133,148,163,189,209,234,243,258,263,295,309,315,334]},
-      { name:'Ai Ogura', color:'#a855f7', pts:[0,17,33,37,48,67,77,92,105,134,168,194,203,203,203,222,237,259,263,278,294,309,325]}, 
-      //{ name:'Di Giann.', color:'#a855f7', pts:[0,12,37,50,71,84,116,134,138,157,177,184,199,208,223,230,230,245,252,265,282]},
-      //CAMBIA ULTIMO NUMERO 
-    ],
-    constructors: [
-      {name:'Aprilia', pts:635, color:'#af02ff'}, 
-      {name:'Ducati',  pts:614, color:'#dc2626'},  
-      {name:'KTM',     pts:401, color:'#f97316'}, 
-      {name:'Honda',   pts:203, color:'#ef4444'},
-      {name:'Yamaha',  pts:113, color:'#0502d3'}
-    ]
-  },
-  moto2: {
-    pilots: [
-      { name:'González 🏆', color:'#f7a600', pts:[0,12.5,28.5,39.5,59.5,79.5,104.5,129.5,154.5,165.5,185.5,195.5,197.5,207.5,232.5,245.5,245.5,265.5,265.5,276.5,286.5,286.5,302.5]},
-      { name:'Guevara', color:'#22c55e', pts:[0,10,20,36,45,70,86,95,105,115,128,144,155,175,185,210,235,260,260,273,273,282,302]},
-      { name:'Ortolá', color:'#f97316', pts:[0,6.5,12.5,17.5,23.5,39.5,52.5,52.5,52.5,77.5,88.5,113.5,133.5,144.5,157.5,168.5,181.5,191.5,191.5,199.5,219.5,230.5,230.5]},
-      { name:'Holgado', color:'#60b4ff', pts:[0,8,33,33,38,38,49,65,76,85,95,115,128,137,137,146,154,170,170,190,215,225,225]},
-      { name:'D.Alonso', color:'#ef4444', pts:[0,0,11,24,37,48,58,58,71,91,116,116,116,132,139,155,166,166,166,191,204,217,217]},
-      
-    ],
-    constructors: [
-      {name:'Kalex', pts:492.5, color:'#888'}, 
-      {name:'Boscoscuro', pts:329, color:'#f97316'},
-      {name:'Forward', pts:95, color:'#29a9b3'}, 
-    ]
-  },
-  moto3: {
-    pilots: [
-      { name:'Quiles 🏆', color:'#00b4d8', pts:[0,20,45,65,90,115,140,145,170,186,211,231,231,256,281,306,326,351,351,376,392,417,433]},
-      { name:'Almansa', color:'#e8001d', pts:[0,25,25,25,33,41,54,54,74,87,107,107,132,152,172,172,197,217,217,228,253,266,291]},
-      { name:'Carpe', color:'#f7a600', pts:[0,13,26,42,53,53,73,93,109,119,119,124,144,157,157,173,189,189,189,205,216,224,244]},
-      { name:'B.Uriarte', color:'#a855f7', pts:[0,9,14,23,28,29,29,54,67,87,97,122,122,133,149,169,182,198,198,205,207,217,230]},
-      { name:'A. Fernández', color:'#0f3588', pts:[0,10,18,29,49,69,77,90,96,98,105,115,128,134,136,136,139,148,148,157,177,193,202]},
-    ],
-    constructors: [
-      {name:'KTM', pts:520, color:'#00b4d8'},
-      {name:'Honda', pts:278, color:'#ef4444'}, 
-    ]
-  }
+  motogp: { pilots: [], constructors: [] },
+  moto2:  { pilots: [], constructors: [] },
+  moto3:  { pilots: [], constructors: [] }
 };
-const ROUNDS = ['Start','R1 🇹🇭','R2 🇧🇷','R3 🇺🇸','R4 🇪🇸','R5 🇫🇷','R6 🇪🇸','R7 🇮🇹','R8 🇭🇺',
-                        'R9 🇨🇿','R10 🇳🇱','R11 🇩🇪','R12 🇬🇧','R13 🇪🇸','R14 🇮🇹','R15 🇦🇹',
-                        'R16 🇯🇵','R17 🇮🇩','R18 🇦🇺','R19 🇲🇾','R20 🇶🇦','R21 🇵🇹','R22 🇪🇸'];
+
+// Round 2027 in ordine ufficiale: Start + 22 Gran Premi.
+const ROUNDS = [
+  'Start', 'R1 🇹🇭', 'R2 🇶🇦', 'R3 🇧🇷', 'R4 🇦🇷', 'R5 🇺🇸',
+  'R6 🇪🇸', 'R7 🇫🇷', 'R8 🇮🇹', 'R9 🇪🇸', 'R10 🇳🇱', 'R11 🇩🇪',
+  'R12 🇨🇿', 'R13 🇬🇧', 'R14 🇦🇹', 'R15 🇸🇲', 'R16 🇪🇸', 'R17 🇵🇹',
+  'R18 🇯🇵', 'R19 🇲🇾', 'R20 🇮🇩', 'R21 🇦🇺', 'R22 🇪🇸'
+];
 let activeCat = 'motogp';
 
 // ── TEMA ──
@@ -697,77 +668,102 @@ initTheme();
 // ── RENDERING GRAFICI DINAMICI ──
 function renderChart(cat) {
   var DATA = CHART_DATA[cat];
-  if(!DATA) return;
-  var W=700,H=200,PT={t:30,r:60,b:30,l:45};
-  var cW=W-PT.l-PT.r, cH=H-PT.t-PT.b, maxP=0;
-  
-  // Trova il max punteggio per la scala
-  DATA.pilots.forEach(function(p){ p.pts.forEach(function(v){ if(v>maxP) maxP=v; }); });
-  maxP = Math.ceil(maxP / 50) * 50; // Arrotonda a multiplo di 50
+  if (!DATA) return;
 
+  var W = 700, H = 200, PT = { t: 30, r: 60, b: 30, l: 45 };
+  var cW = W - PT.l - PT.r, cH = H - PT.t - PT.b;
   var svg = document.getElementById('points-chart');
   var leg = document.getElementById('chart-legend');
   if (!svg) return;
-  var out = '';
-  
-  // Griglia Y
-  for (var i=0;i<=4;i++) {
-    var gy = PT.t+(i/4)*cH;
-    var gv = Math.round(maxP*(1-i/4));
-    out += '<line x1="'+PT.l+'" y1="'+gy+'" x2="'+(W-PT.r)+'" y2="'+gy+'" stroke="rgba(128,128,128,.15)" stroke-width="1"/>';
-    out += '<text x="'+(PT.l-5)+'" y="'+(gy+4)+'" text-anchor="end" fill="rgba(128,128,128,.5)" font-family="Barlow Condensed,sans-serif" font-size="10">'+gv+'</text>';
-  }
-  // Griglia X
-  ROUNDS.forEach(function(r,i) {
-    var gx = PT.l+(i/(ROUNDS.length-1))*cW;
-    out += '<text x="'+gx+'" y="'+(H-PT.b+18)+'" text-anchor="middle" fill="rgba(128,128,128,.6)" font-family="Barlow Condensed,sans-serif" font-size="11">'+r+'</text>';
+
+  var hasData = DATA.pilots.some(function(p) {
+    return Array.isArray(p.pts) && p.pts.length > 0;
   });
-  
-  // Linee
-  DATA.pilots.forEach(function(p) {
-    var pts = p.pts.map(function(v,i) {
-      var x=PT.l+(i/(ROUNDS.length-1))*cW;
-      var y=PT.t+(1-v/maxP)*cH;
-      return x+','+y;
-    }).join(' ');
-    out += '<polyline points="'+pts+'" fill="none" stroke="'+p.color+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
-    p.pts.forEach(function(v,i) {
-      var x=PT.l+(i/(ROUNDS.length-1))*cW;
-      var y=PT.t+(1-v/maxP)*cH;
-      out += '<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+p.color+'"><title>'+p.name+' - '+ROUNDS[i]+': '+v+' pt</title></circle>';
+  var maxP = 0;
+  if (hasData) {
+    DATA.pilots.forEach(function(p) {
+      (p.pts || []).forEach(function(v) {
+        if (Number(v) > maxP) maxP = Number(v);
+      });
     });
-    var lx=PT.l+cW, ly=PT.t+(1-p.pts[p.pts.length-1]/maxP)*cH;
-    out += '<text x="'+(lx+6)+'" y="'+(ly+4)+'" fill="'+p.color+'" font-family="Barlow Condensed,sans-serif" font-size="11" font-weight="700">'+p.pts[p.pts.length-1]+'</text>';
+  }
+  maxP = hasData ? Math.max(50, Math.ceil(maxP / 50) * 50) : 50;
+
+  var out = '';
+  // Griglia Y.
+  for (var i = 0; i <= 4; i++) {
+    var gy = PT.t + (i / 4) * cH;
+    var gv = Math.round(maxP * (1 - i / 4));
+    out += '<line x1="' + PT.l + '" y1="' + gy + '" x2="' + (W - PT.r) + '" y2="' + gy + '" stroke="rgba(128,128,128,.15)" stroke-width="1"/>';
+    if (hasData) {
+      out += '<text x="' + (PT.l - 5) + '" y="' + (gy + 4) + '" text-anchor="end" fill="rgba(128,128,128,.5)" font-family="Barlow Condensed,sans-serif" font-size="10">' + gv + '</text>';
+    }
+  }
+
+  // Etichette dei 22 round.
+  ROUNDS.forEach(function(r, i) {
+    var gx = PT.l + (i / (ROUNDS.length - 1)) * cW;
+    out += '<text x="' + gx + '" y="' + (H - PT.b + 18) + '" text-anchor="middle" fill="rgba(128,128,128,.6)" font-family="Barlow Condensed,sans-serif" font-size="11">' + r + '</text>';
   });
-  
+
+  if (!hasData) {
+    out += '<text x="' + (PT.l + cW / 2) + '" y="' + (PT.t + cH / 2) + '" text-anchor="middle" fill="rgba(128,128,128,.8)" font-family="Barlow Condensed,sans-serif" font-size="16">In attesa dei primi risultati 2027</text>';
+    svg.innerHTML = out;
+    if (leg) leg.innerHTML = '<div class="stats-empty-state compact">La classifica Top 5 e le linee dei piloti appariranno dopo le prime gare.</div>';
+    return;
+  }
+
+  // Linee e punti dei piloti inseriti.
+  DATA.pilots.forEach(function(p) {
+    if (!Array.isArray(p.pts) || !p.pts.length) return;
+    var validPts = p.pts.slice(0, ROUNDS.length);
+    var pts = validPts.map(function(v, i) {
+      var x = PT.l + (i / (ROUNDS.length - 1)) * cW;
+      var y = PT.t + (1 - Number(v) / maxP) * cH;
+      return x + ',' + y;
+    }).join(' ');
+    out += '<polyline points="' + pts + '" fill="none" stroke="' + p.color + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    validPts.forEach(function(v, i) {
+      var x = PT.l + (i / (ROUNDS.length - 1)) * cW;
+      var y = PT.t + (1 - Number(v) / maxP) * cH;
+      out += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + p.color + '"><title>' + p.name + ' - ' + ROUNDS[i] + ': ' + v + ' pt</title></circle>';
+    });
+    var lastIndex = validPts.length - 1;
+    var lx = PT.l + (lastIndex / (ROUNDS.length - 1)) * cW;
+    var ly = PT.t + (1 - Number(validPts[lastIndex]) / maxP) * cH;
+    out += '<text x="' + (lx + 6) + '" y="' + (ly + 4) + '" fill="' + p.color + '" font-family="Barlow Condensed,sans-serif" font-size="11" font-weight="700">' + validPts[lastIndex] + '</text>';
+  });
+
   svg.innerHTML = out;
-  
-  // Legenda
-  if(leg) {
+  if (leg) {
     leg.innerHTML = '';
     DATA.pilots.forEach(function(p) {
-      var item=document.createElement('div'); item.className='legend-item'; item.style.color=p.color;
-      item.innerHTML='<div class="legend-dot" style="background:'+p.color+'"></div>'+p.name;
+      var item = document.createElement('div');
+      item.className = 'legend-item';
+      item.style.color = p.color;
+      item.innerHTML = '<div class="legend-dot" style="background:' + p.color + '"></div>' + p.name;
       leg.appendChild(item);
     });
   }
 }
-
 function renderConstructors(cat) {
-  var DATA = CHART_DATA[cat].constructors;
-  var wrap=document.getElementById('costruttori-wrap');
-  if (!wrap) return;
-  var max=DATA[0].pts;
-  wrap.innerHTML=DATA.map(function(c) {
-    var pct=Math.round(c.pts/max*100);
-    return '<div class="costruttore-row">'+
-      '<div class="costruttore-name">'+c.name+'</div>'+
-      '<div class="costruttore-bar-track"><div class="costruttore-bar-fill" style="width:'+pct+'%;background:'+c.color+';"></div></div>'+
-      '<div class="costruttore-pts">'+c.pts+'</div>'+
+  var DATA = CHART_DATA[cat];
+  var wrap = document.getElementById('costruttori-wrap');
+  if (!wrap || !DATA) return;
+  if (!DATA.constructors || DATA.constructors.length === 0) {
+    wrap.innerHTML = '<div class="stats-empty-state">La classifica costruttori sarà disponibile dopo l&#39;inserimento dei primi risultati 2027.</div>';
+    return;
+  }
+  var max = Math.max.apply(null, DATA.constructors.map(function(c) { return Number(c.pts) || 0; })) || 1;
+  wrap.innerHTML = DATA.constructors.map(function(c) {
+    var pct = Math.round((Number(c.pts) || 0) / max * 100);
+    return '<div class="costruttore-row">' +
+      '<div class="costruttore-name">' + c.name + '</div>' +
+      '<div class="costruttore-bar-track"><div class="costruttore-bar-fill" style="width:' + pct + '%;background:' + c.color + ';"></div></div>' +
+      '<div class="costruttore-pts">' + c.pts + '</div>' +
     '</div>';
   }).join('');
 }
-
 // Init Grafici
 renderChart(activeCat);
 renderConstructors(activeCat);
@@ -838,7 +834,7 @@ document.addEventListener('click', function(e) { var wrap=document.getElementByI
       if (!wrap || typeof CHART_DATA === 'undefined' || !CHART_DATA[cat]) return;
       
       const pilots = CHART_DATA[cat].pilots;
-      if (pilots.length < 2) { wrap.innerHTML = ''; return; }
+      if (pilots.length < 2) { wrap.innerHTML = '<div class=\"stats-empty-state\">Confronto diretto disponibile quando almeno due piloti avranno raccolto punti nel 2027.</div>'; return; }
       
       const p1 = pilots[0];
       const p2 = pilots[1];
@@ -876,7 +872,7 @@ document.addEventListener('click', function(e) { var wrap=document.getElementByI
       if (!wrap || typeof CHART_DATA === 'undefined' || !CHART_DATA[cat]) return;
       
       const pilots = CHART_DATA[cat].pilots;
-      if (pilots.length < 2) { wrap.innerHTML = ''; return; }
+      if (pilots.length < 2) { wrap.innerHTML = '<div class=\"stats-empty-state\">Indice di dominanza disponibile dopo l&#39;inizio del campionato.</div>'; return; }
       
       const p1 = pilots[0];
       const p2 = pilots[1];
