@@ -1439,6 +1439,16 @@
 }
 .image-zoom-close:hover { color: #ff4545; transform: rotate(90deg); }
 
+/* FIX HEADER: nav scrollabile orizzontalmente (portatili) */
+nav { overflow-x: auto !important; overflow-y: hidden !important;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+nav a { flex-shrink: 0 !important; }
+nav::-webkit-scrollbar { height: 5px; }
+nav::-webkit-scrollbar-track { background: transparent; }
+nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+nav::-webkit-scrollbar-thumb:hover { background: var(--red); }
+@media (min-width: 1101px) and (max-width: 1919px) { nav a { padding: 0 .45rem !important; } }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1522,6 +1532,20 @@
 </div>
 </header>
 <div class="mobile-menu" id="mobile-menu"><a class="active" href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></div>
+
+<script>
+(function(){
+  var n = document.querySelector('header nav');
+  if(!n) return;
+  n.addEventListener('wheel', function(e){
+    if(n.scrollWidth <= n.clientWidth) return;
+    if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    var before = n.scrollLeft;
+    n.scrollLeft += e.deltaY;
+    if(n.scrollLeft !== before) e.preventDefault();
+  }, {passive:false});
+})();
+</script>
 
 <!-- HERO -->
 <section class="hero">
@@ -1841,7 +1865,7 @@ renderSchedule();
 </div>
 </div>
 <!-- TOP 3 LEADER PER CATEGORIA -->
-<h2 class="section-title">Campione del Mondo 2026</h2>
+<h2 class="section-title">Leader per Categoria 2027</h2>
 <div class="top3-wrap">
 <a class="top3-card"
    href="classifica.html"
@@ -1849,10 +1873,10 @@ renderSchedule();
 <span class="top3-crown">👑</span>
 <div class="top3-cat" style="background:rgba(255,107,53,.15);color:#ff6b35;border:1px solid rgba(255,107,53,.3);">MotoGP</div>
 <div class="top3-flag">🇪🇸</div>
-<div class="top3-name">Marc Márquez · MotoGP 2026 Winner 🏆</div>
-<div class="top3-pts" style="color:#ff6b35;">459</div>
-<div class="top3-pts-label">punti · 22 round</div>
-<div class="top3-gap">+40 su M. Bezzecchi </div>
+<div class="top3-name">Johann Zarco</div>
+<div class="top3-pts" style="color:#ff6b35;">0</div>
+<div class="top3-pts-label">punti · 0 round</div>
+<div class="top3-gap">+0 su T. Razgatlıoğlu </div>
 </a>
 <a class="top3-card"
    href="classifica.html"
@@ -1860,10 +1884,10 @@ renderSchedule();
 <span class="top3-crown">👑</span>
 <div class="top3-cat" style="background:rgba(247,166,0,.15);color:#f7a600;border:1px solid rgba(247,166,0,.3);">Moto2</div>
 <div class="top3-flag">🇪🇸</div>
-<div class="top3-name">Manuel González · Moto2 2026 Winner 🏆</div>
-<div class="top3-pts" style="color:#f7a600;">302.5</div>
-<div class="top3-pts-label">punti · 22 round</div>
-<div class="top3-gap">+0.5 su I. Guevara</div>
+<div class="top3-name">Iván Ortolá</div>
+<div class="top3-pts" style="color:#f7a600;">0</div>
+<div class="top3-pts-label">punti · 0 round</div>
+<div class="top3-gap">+0 su B. Baltus</div>
 </a>
 <a class="top3-card"
    href="classifica.html"
@@ -1871,10 +1895,10 @@ renderSchedule();
 <span class="top3-crown">👑</span>
 <div class="top3-cat" style="background:rgba(0,180,216,.15);color:#00b4d8;border:1px solid rgba(0,180,216,.3);">Moto3</div>
 <div class="top3-flag">🇪🇸</div>
-<div class="top3-name">Máximo Quiles · Moto3 2026 Winner 🏆</div>
-<div class="top3-pts" style="color:#00b4d8;">433</div>
-<div class="top3-pts-label">punti · 22 round</div>
-<div class="top3-gap">+142 su D. Almansa</div>
+<div class="top3-name">Leo Rammerstorfer</div>
+<div class="top3-pts" style="color:#00b4d8;">0</div>
+<div class="top3-pts-label">punti · 0 round</div>
+<div class="top3-gap">+0 su E. O’Shea</div>
 </a>
 
 </div>
@@ -1946,41 +1970,41 @@ renderSchedule();
 
 
 
-<!-- CLASSIFICA PILOTI — dati reali dopo Round 22 -->
-<h2 class="section-title">Classifica Piloti 2026<span style="font-size:.9rem;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;">dopo 22 round</span></h2>
+<!-- CLASSIFICA PILOTI — dati reali dopo Round 0 -->
+<h2 class="section-title">Classifica Piloti 2027<span style="font-size:.9rem;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;">dopo 0 round</span></h2>
 <div class="standings-row">
 <div class="standings-card">
 <div class="sc-header gp">MotoGP</div>
 <table>
 <tr><th class="pos">#</th><th>Pilota</th><th>Pts</th></tr>
-<tr><td class="pos">1</td><td>M. Márquez 🏆</td><td class="pts">459</td></tr>
-<tr><td class="pos">2</td><td>M. Bezzecchi</td><td class="pts">419</td></tr>
-<tr><td class="pos">3</td><td>J. Martín</td><td class="pts">416</td></tr>
-<tr><td class="pos">4</td><td>P. Acosta</td><td class="pts">334</td></tr>
-<tr><td class="pos">5</td><td>Ai Ogura</td><td class="pts">325</td></tr>
+<tr><td class="pos">1</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">2</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">3</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">4</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">5</td><td> </td><td class="pts">0</td></tr>
 </table>
 </div>
 <div class="standings-card">
 <div class="sc-header m2">Moto2</div>
 <table>
 <tr><th class="pos">#</th><th>Pilota</th><th>Pts</th></tr>
-<tr><td class="pos">1</td><td>M. González 🏆</td><td class="pts">302.5</td></tr>
-<tr><td class="pos">2</td><td>I. Guevara</td><td class="pts">300</td></tr>
-<tr><td class="pos">3</td><td>I. Ortolá</td><td class="pts">230.5</td></tr>
-<tr><td class="pos">4</td><td>D. Holgado</td><td class="pts">225</td></tr> 
-<tr><td class="pos">5</td><td>D. Alonso</td><td class="pts">217</td></tr>
-<!--<tr><td class="pos">5</td><td>S. Agius</td><td class="pts">164</td></tr>-->
+<tr><td class="pos">1</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">2</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">3</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">4</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">5</td><td> </td><td class="pts">0</td></tr>
+<!--<tr><td class="pos">5</td><td></td><td class="pts">164</td></tr>-->
 </table>
 </div>
 <div class="standings-card">
 <div class="sc-header m3">Moto3</div>
 <table>
 <tr><th class="pos">#</th><th>Pilota</th><th>Pts</th></tr>
-<tr><td class="pos">1</td><td>M. Quiles 🏆</td><td class="pts">433</td></tr>
-<tr><td class="pos">2</td><td>D. Almansa</td><td class="pts">291</td></tr>
-<tr><td class="pos">3</td><td>A. Carpe</td><td class="pts">244</td></tr>
-<tr><td class="pos">4</td><td>B. Uriarte</td><td class="pts">230</td></tr>
-<tr><td class="pos">5</td><td>A. Fernández</td><td class="pts">202</td></tr>
+<tr><td class="pos">1</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">2</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">3</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">4</td><td> </td><td class="pts">0</td></tr>
+<tr><td class="pos">5</td><td> </td><td class="pts">0</td></tr>
 </table>
 </div>
 </div>
@@ -2354,7 +2378,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--wsbk,#a855f7);">WorldSBK</div>
       <div class="champ-name">Nicolò Bulega</div>
-      <p class="champ-sub">Aruba.it Racing – Ducati · #11<br>726 punti · 32 vittorie su 36 gare</p>
+      <p class="champ-sub">Aruba.it Racing – Ducati · 1° Titolo SBK. 3 Titoli in totale</p>
     </a>
 
     <!-- World Supersport -->
@@ -2363,7 +2387,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--wsbk-ssp,#0aa1dd);">Supersport</div>
       <div class="champ-name">Albert Arenas</div>
-      <p class="champ-sub">AS bLU cRU Racing Team · Yamaha · #75<br>389 punti</p>
+      <p class="champ-sub">AS BLU CRU Racing Team · 1° Titolo SSP. 2 Titoli in totale</p>
     </a>
 
     <!-- World Sportbike -->
@@ -2372,7 +2396,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--wsbk-spb,#22c55e);">Sportbike</div>
       <div class="champ-name">Xavier Artigas</div>
-      <p class="champ-sub">MTM Kawasaki · #34<br>245 punti · prima edizione del campionato</p>
+      <p class="champ-sub">MTM Kawasaki · 1° Titolo SPB. 2 Titoli in totale</p>
     </a>
 
     <!-- WorldWCR (mondiale femminile) -->
@@ -2381,7 +2405,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--wsbk-wcr,#ff5c7a);">WorldWCR</div>
       <div class="champ-name">María Herrera</div>
-      <p class="champ-sub">Terra &amp; Vita GRT Yamaha WorldWCR Team · #6<br>250 punti · secondo titolo consecutivo</p>
+      <p class="champ-sub">Terra & Vita GRT Yamaha WorldWCR Team · 1° Titolo WCR. 2 Titoli in totale</p>
     </a>
 
     <!-- Bagger World Cup -->
@@ -2389,8 +2413,8 @@ renderSchedule();
       <div class="champ-bg-num" style="color:var(--bagger,#14c898);">2026</div>
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--bagger,#14c898);">Bagger</div>
-      <div class="champ-name">Archie McDonald 🇦🇺</div>
-      <p class="champ-sub">Joe Rascal Racing · #69<br>Primo Campione · 202 punti · 9 podi su 12 gare</p>
+      <div class="champ-name">Archie McDonald</div>
+      <p class="champ-sub">Joe Rascal Racing · 1° Titolo Bagger. 1 Titolo in totale</p>
     </a>
 
     <!-- Red Bull Rookies Cup -->
@@ -2399,7 +2423,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--rrc,#325de9);">Rookies Cup</div>
       <div class="champ-name">Beñat Fernandez</div>
-      <p class="champ-sub">KTM RC 250 R<br>1° Titolo Red Bull Rookies Cup</p>
+      <p class="champ-sub">KTM RC 250 R<br>1° Titolo Red Bull Rookies Cup. 1 Titolo in totale</p>
     </a>
 
     <!-- JuniorGP Moto2 -->
@@ -2408,7 +2432,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--jgp-m2,#f7a600);">JuniorGP Moto2</div>
       <div class="champ-name">Milan Pawelec</div>
-      <p class="champ-sub">AGR TEAM<br>2° Titolo FIM JuniorGP Moto2</p>
+      <p class="champ-sub">AGR TEAM<br>2° Titolo FIM JuniorGP Moto2. 2 Titoli in totale</p>
     </a>
 
     <!-- JuniorGP Moto3 -->
@@ -2417,7 +2441,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--jgp-m3,#00b4d8);">JuniorGP Moto3</div>
       <div class="champ-name">Carlos Cano</div>
-      <p class="champ-sub">CFMOTO ASPAR JUNIOR TEAM<br>1° Titolo FIM JuniorGP Moto3</p>
+      <p class="champ-sub">CFMOTO ASPAR JUNIOR TEAM<br>1° Titolo FIM JuniorGP Moto3. 2 Titoli in totale</p>
     </a>
 
     <!-- JuniorGP Moto4 -->
@@ -2426,7 +2450,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--jgp-m4,#ff6b35);">JuniorGP Moto4</div>
       <div class="champ-name">Álvaro Lucas</div>
-      <p class="champ-sub">CFMOTO ASPAR JUNIOR TEAM<br>1° Titolo FIM JuniorGP Moto4</p>
+      <p class="champ-sub">CFMOTO ASPAR JUNIOR TEAM<br>1° Titolo FIM JuniorGP Moto4. 1 Titolo in totale</p>
     </a>
 
     <!-- JuniorGP Stock -->
@@ -2435,7 +2459,7 @@ renderSchedule();
       <div style="font-size: 2rem; margin-bottom: .5rem; position: relative; z-index: 1;">🏆</div>
       <div class="champ-cat" style="color:var(--jgp-stk,#128a46);">JuniorGP Stock</div>
       <div class="champ-name">Lorenzo Fellon</div>
-      <p class="champ-sub">SF RACING · Yamaha<br>1° Titolo FIM Stock European Championship</p>
+      <p class="champ-sub">SF RACING · Yamaha<br>1° Titolo FIM Stock European Championship. 1 Titolo in totale</p>
     </a>
 
   </div>
