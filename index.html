@@ -1522,18 +1522,19 @@ nav::-webkit-scrollbar-thumb:hover { background: var(--red); }
 -->
 <!-- HEADER -->
 <header>
-<a class="logo" href="index.html">MOTO<span>2026</span></a>
+<a class="logo" href="index.html">RACE<span>JOURNAL</span></a>
 <nav><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></nav>
 <div class="header-right">
-  <button aria-label="Cambia tema" id="theme-toggle" onclick="toggleTheme()"><span id="theme-icon">☀️</span></button>
+  <button aria-label="Cambia tema" id="theme-toggle"><span id="theme-icon">☀️</span></button>
   <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
     <span></span><span></span><span></span>
   </div>
 </div>
 </header>
-<div class="mobile-menu" id="mobile-menu"><a class="active" href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></div>
-
+<!-- MOBILE MENU — allineato a index.html (WSBK + Bagger dopo Moto3, + Junior GP, attiva Guida) -->
+<div class="mobile-menu" id="mobile-menu" role="navigation"><a href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a class="active" href="guida.html">Guida</a><a href="relazione.html">Relazione</a></div>
 <script>
+
 (function(){
   var n = document.querySelector('header nav');
   if(!n) return;
@@ -1549,9 +1550,9 @@ nav::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
 <!-- HERO -->
 <section class="hero">
-<div class="hero-number">26</div>
+<div class="hero-number">27</div>
 <div class="hero-content">
-<span class="hero-badge">🏁 Stagione 2026</span>
+<span class="hero-badge">🏁 Stagione 2027</span>
 <h1>IL MOTOMONDIALE<br/><span>È QUI.</span></h1>
 <p>Notizie in tempo reale, classifiche aggiornate e tutto ciò che succede in pista — MotoGP, Moto2, Moto3, RedBull MotoGP Rookies Cup e FIM MotoJunior World Championship</p>
 </div>
@@ -1609,7 +1610,7 @@ nav::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
 <!-- FINE BANNER LIVE -->
   <!-- BANNER JUNIOR & ROOKIES -->
-<!-- Cambia var(--gp) in var(--rrc) -->
+<!--
 <div style="background: linear-gradient(135deg, var(--card) 0%, var(--mid) 100%); border: 1px solid var(--border); border-left: 4px solid var(--rrc); border-radius: 8px; padding: 1.2rem 1.5rem; margin-bottom: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">      <div>
         <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: .04em; color: var(--black); margin-bottom: .2rem;">Classifiche Junior & Rookies 🏆</h3>
         <p style="font-size: .9rem; color: var(--muted); margin: 0;">Scopri i campioni del futuro: Red Bull Rookies Cup e FIM JuniorGP (Moto2, Moto3, Moto4).</p>
@@ -1618,6 +1619,7 @@ nav::-webkit-scrollbar-thumb:hover { background: var(--red); }
         Vedi Classifiche Complete
       </a>
 </div>
+-->
 <!-- ULTIME NOTIZIE -->
 <h2 class="section-title">Ultime Notizie</h2>
 <div class="news-grid" id="news-container"></div>

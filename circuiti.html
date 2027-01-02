@@ -560,18 +560,46 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+<style>
+/* FIX HEADER: nav scrollabile orizzontalmente (portatili) */
+nav { overflow-x: auto !important; overflow-y: hidden !important;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+nav a { flex-shrink: 0 !important; }
+nav::-webkit-scrollbar { height: 5px; }
+nav::-webkit-scrollbar-track { background: transparent; }
+nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+nav::-webkit-scrollbar-thumb:hover { background: var(--red); }
+@media (min-width: 1101px) and (max-width: 1919px) { nav a { padding: 0 .45rem !important; } }
+</style>
+
 <!-- HEADER -->
 <header>
-<a class="logo" href="index.html">MOTO<span>2026</span></a>
+<a class="logo" href="index.html">RACE<span>JOURNAL</span></a>
 <nav><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></nav>
 <div class="header-right">
-<button aria-label="Cambia tema" id="theme-toggle" onclick="toggleTheme()"><span id="theme-icon">☀️</span></button>
-<div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
-<span></span><span></span><span></span>
-</div>
+  <button aria-label="Cambia tema" id="theme-toggle"><span id="theme-icon">☀️</span></button>
+  <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
 </div>
 </header>
-<div class="mobile-menu" id="mobile-menu"><a class="active" href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a href="guida.html">Guida</a><a href="relazione.html">Relazione</a></div>
+<!-- MOBILE MENU — allineato a index.html (WSBK + Bagger dopo Moto3, + Junior GP, attiva Guida) -->
+<div class="mobile-menu" id="mobile-menu" role="navigation"><a href="index.html">Home</a><a href="motogp.html">MotoGP</a><a href="moto2.html">Moto2</a><a href="moto3.html">Moto3</a><a href="worldsbk.html">World SBK</a><a href="bagger.html">Bagger World Cup</a><a href="classifica-jgprcc.html">Junior GP</a><a href="calendario.html">Calendario</a><a href="piloti.html">Piloti</a><a href="team.html">Team</a><a href="classifica.html">Classifica</a><a href="risultati.html">Risultati</a><a href="valencia-test-2026.html">Test Valencia</a><a href="stagione.html">Stagione</a><a href="prediction.html">Prediction</a><a href="stats.html">Statistiche</a><a href="circuiti.html">Circuiti</a><a href="albo_doro.html">Albo d'oro</a><a class="active" href="guida.html">Guida</a><a href="relazione.html">Relazione</a></div>
+<script>
+
+(function(){
+  var n = document.querySelector('header nav');
+  if(!n) return;
+  n.addEventListener('wheel', function(e){
+    if(n.scrollWidth <= n.clientWidth) return;
+    if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    var before = n.scrollLeft;
+    n.scrollLeft += e.deltaY;
+    if(n.scrollLeft !== before) e.preventDefault();
+  }, {passive:false});
+})();
+</script>
+
 <section class="page-hero">
 <div class="hero-bg-text">TRACKS</div>
 <div class="container">
